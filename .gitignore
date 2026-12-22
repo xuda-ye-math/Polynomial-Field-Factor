@@ -30,3 +30,6 @@ lakefile.toml
 *.toc
 *.pdf
 !/Paper/main.pdf
+
+# Website build dependencies
+node_modules/

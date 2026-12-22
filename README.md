@@ -3,7 +3,7 @@
 **Xuda Ye** · **Zhihan Zhang**<br>
 December 2026 · Research draft
 
-[Paper (PDF)](Paper/main.pdf) · [LaTeX source](Paper/main.tex) · [Proof guide](Pseudo-Proofs/README.md) · [Main theorem](Pseudo-Proofs/28_factorization/3_main.md) · [BibTeX](citation.bib)
+[Project page](https://xuda-ye-math.github.io/Polynomial-Field-Factor/) · [中文主页](https://xuda-ye-math.github.io/Polynomial-Field-Factor/index-zh.html) · [Paper (PDF)](Paper/main.pdf) · [LaTeX source](Paper/main.tex) · [Interactive proofs](https://xuda-ye-math.github.io/Polynomial-Field-Factor/Pseudo-Proofs/dependencies.html) · [Theorem 1](https://xuda-ye-math.github.io/Polynomial-Field-Factor/Pseudo-Proofs/dependencies.html#28_factorization/3_main::thm::factorization) · [Proof guide](Pseudo-Proofs/README.md) · [BibTeX](citation.bib)
 
 [English](#english) · [中文](#中文)
 

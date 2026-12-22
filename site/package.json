@@ -1,0 +1,7 @@
+{
+  "name": "finite-field-factorization-site",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "katex": "0.16.47", "marked": "17.0.5" }
+}
