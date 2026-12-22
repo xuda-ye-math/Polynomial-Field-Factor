@@ -1,0 +1,787 @@
+\section{Coprime parameters and signed counts}\label{sec:counts}
+
+After Proposition~\ref{prop:no-triples} the main parameters have
+at most two prime factors. The case of a prime parameter depends on
+whether it has a coprime semiprime partner. We also record the equations
+for the counts when three distinct products occur in each list.
+
+\subsection{A prime and a coprime semiprime}
+
+Consider returns with a prime parameter coprime to a semiprime parameter.
+The particular pair may change.
+
+% PP 20_single/1_exact.md#20_single/1_exact::def::single
+Choose main parameters $p$ and $h=rs$ with $p,r,s$ prime, $r\Le s$ and $p\nmid
+h$. Set $N=ph$. With $P,R,S$ the logarithms of $p,r,s$ to base $n$,
+respectively, put
+\begin{equation*}
+  H=R+S,\qquad U=P+H,\qquad \lambda=\min(P,R).
+\end{equation*}
+
+In particular $N\mid G$, $H<x$ and $P>H_0$.
+
+% PP 20_single/1_exact.md#20_single/1_exact::lem::semiprime_margin
+\begin{lemma}\label{lem:semiprime-margin}
+We have
+\begin{equation*}
+  z+H+R>1,\qquad 2.5z+7.5H>3.9 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:factor-test},
+\begin{equation*}
+  3z+H+7.5R>3.1\quad\text{or}\quad 4z+3.5H>3.1\ \ (r=s).
+\end{equation*}
+
+The first left side is at most $3.1(z+H+R)$ since $2R\Le H\Le z$. In the second
+case $4z+6H>4$ for $H\Ge0.36$. When $H<0.36<\sigma$,
+Proposition~\ref{prop:semiprime-test} gives $3z+4.5H>3.1$ for a square. This
+proves the first estimate.
+
+For $H\Le0.390$ we have $2z+5.75H>3.1$ or $3z+4.5H>3.1$ by
+Proposition~\ref{prop:semiprime-test}. Thus
+\begin{equation*}
+  2.5z+7.5H>\min\{(5/4)3.1+(5/16)\sigma_0,(5/6)3.1+(15/4)\sigma_0\}>3.9 .
+\end{equation*}
+
+For larger $H$ use $3z+4.75H>3.1$ or $4z+3.5H>3.1$ from the start of the proof.
+The lower bound is now
+\begin{equation*}
+  \min\{(5/6)3.1+(85/24)0.390,(5/8)3.1+(85/16)0.390\}>3.9 .
+\end{equation*}
+\end{proof}
+
+% PP 20_single/1_exact.md#20_single/1_exact::prop::exact_single
+\begin{proposition}\label{prop:exact-single}
+We may require
+\begin{equation*}
+  \begin{gathered}
+  t_C=t_D=G=N,\qquad U+\lambda\Le U+R\Le1 ,\\
+  u+\delta+2U+7.5\lambda>4.1,\qquad
+  5.5\lambda>\max(1.6-x,2.1-u-\delta),\\
+  x>32/75,\quad \lambda>0.2,\quad x+\lambda>0.64,\quad
+  x+2\lambda>1-\beta,\quad U>3.1/4.5 .
+  \end{gathered}
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+\emph{Too large a product.} Suppose $U+R>1$. Then $P>S$ since $2H<1$. At
+$F=C,D$ of index $q$ compare any main or partner degree $qw$ with $t_F$ using
+Lemma~\ref{lem:mixed-rows}. Write $g=\gcd(N,w)$, $t_F=Nu_0$, $w=gv_0$ and
+$d_0=\gcd(u_0,v_0)$. Since $q\nmid t_F$, the comparison term is
+$(qN/g)(u_0/d_0)(v_0/d_0)$. Thus
+\begin{equation*}
+  n\Ge qN/\gcd(N,w),\qquad \gcd(N,w)\Ge qN/n>h/r=s,
+\end{equation*}
+by $q>h$. Hence $p\mid w$ or $h\mid w$. But Lemma~\ref{lem:two-moduli} gives
+$a^2\Ge N\min(p,h)>n$, impossible.
+
+\emph{The first quotient.} Write $V=\log_n(t_C/N)$. Comparison with $cp$ gives
+$V\Le1-z-H<0.2$ by Proposition~\ref{prop:semiprime-test}, and $V<R$ by
+Lemma~\ref{lem:semiprime-margin}. Since $V<P$, the quotient is prime to $N$. If
+it exceeds one, use part 1 of Lemma~\ref{lem:factors} on any of its primes,
+adding $\delta$ by Lemma~\ref{lem:tracking}. As $u+\delta\Le z+0.5$ and $U+V\Le
+u\Le2z$, the ordinary total is at most
+\begin{equation*}
+  u+\delta+2(U+V)+7.5V\Le8-2.5z-7.5H<4.1 .
+\end{equation*}
+
+The second total is at most $3+3(0.2)$. Hence $t_C=N=G$.
+
+\emph{A lower bound for the factors.} Cut $t_C$ on its least prime by part 2 of
+Lemma~\ref{lem:factors}. Its multiplicity is at most two. Since
+$U+\lambda\Le1$, the term with $3U$ is at most four including $u+\delta$. The
+second cost is smaller. Thus we can require $u+\delta+2U+7.5\lambda>4.1$.
+Substituting $U\Le1-\lambda$ and $u+\delta\Le x+0.5$ gives both bounds on
+$5.5\lambda$. Use $2\lambda\Le H<x\Le1/2$ to obtain the displayed bounds on
+$x,\lambda$ and their sums. Also $3\lambda\Le U$ gives $4.5U>3.1$.
+
+\emph{The other quotient.} Comparing $t_D$ with $bp$ gives
+$\log_n(t_D/N)\Le1-y-H<\beta$. As $y+U>1$ and $\beta<\lambda$, part 3 of
+Lemma~\ref{lem:tracking} applies to any prime of the quotient. For multiplicity
+$j$ in it the full power has logarithm below $\beta$, and $(6.5+j)/j\Le7.5$.
+This leaves $t_D=N$.
+\end{proof}
+
+\subsection{The range near the direction threshold}
+
+Take Proposition~\ref{prop:exact-single}. We first handle a range in which the
+bounds of Lemma~\ref{lem:positives} might be insufficient. Here the two coprime
+moduli $p,h$ force a small cofactor in one of the partner cells.
+
+% PP 20_single/2_narrow.md#20_single/2_narrow::lem::narrow_bounds
+\begin{lemma}\label{lem:narrow-bounds}
+If $x+4u\Le4.001$ then
+\begin{equation*}
+  x\Le x_0=4.001/9,\qquad
+  \lambda=R>0.210,\quad S<0.235,\quad U>0.744,\quad P>0.299 .
+\end{equation*}
+
+In addition
+\begin{equation*}
+  u+2z+9.5S<4.03\quad\text{if }z\Le1-U+S,\qquad
+  L+9.5S<4.03 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Use $u\Ge2x$ and Proposition~\ref{prop:exact-single}. Then
+\begin{equation*}
+  \lambda>(1.6-x)/5.5,\quad S<x-\lambda,\quad
+  2U>3.6-x-7.5\lambda\Ge3.6-4.75x_0,\quad P>U-x .
+\end{equation*}
+
+These give all the bounds in the first line. For the last two,
+\begin{equation*}
+  \begin{aligned}
+  u+2z+9.5S&\Le u+2-2U+11.5S
+  <u-1.6+12.5x-4\lambda\quad(z\Le1-U+S),\\
+  L+9.5S&<1+u-2\delta+9.5x-(19/11)(2.1-u-\delta).
+  \end{aligned}
+\end{equation*}
+
+Indeed $y+z\Le1-2\delta$. Replace $u$ by $(4.001-x)/4$, $\lambda$ by $0.210$
+and $\delta$ by zero. At $x=x_0$ the increasing bounds are below $4.01$ and
+$4.03$, respectively.
+\end{proof}
+
+% PP 20_single/2_narrow.md#20_single/2_narrow::prop::single_gap
+\begin{proposition}\label{prop:single-gap}
+We may require $x+4u>4.001$.
+\end{proposition}
+
+\begin{proof}
+On returns with $x+4u\Le4.001$, check all main and partner degrees $qw$ at
+$F=C,D$ where neither $p$ nor $h$ divides $w$. Set $g=\gcd(w,N)$. By
+Lemma~\ref{lem:mixed-rows} and $qN>n$ we have $g=r$ or $s$ and
+\begin{equation*}
+  \log_n(w/g)\Le1-Z-U+S\Le1-U-\lambda<0.046 .
+\end{equation*}
+
+Here $q=n^Z$ and $Z\Ge x>R+S$. Main parameters already divide $N$. If $w/g>1$
+in a partner cell, each of its prime factors is prime to $qN$ by
+Lemma~\ref{lem:narrow-bounds}. Apply Lemma~\ref{lem:other-rows} with at most
+$n^{1-\kappa}$ colors by Lemma~\ref{lem:short-rows}. Both exponents are at most
+$4-\kappa+7.5(0.046)<4$.
+
+Thus an examined $w$ is $r$ or $s$. It cannot be a main parameter since
+$L+9.5S<4.1$ contradicts Lemma~\ref{lem:main-lower}.
+
+For partner rows at $C$, comparison with $N$ gives $z\Le1-U+S$. Cut $qw$ on the
+prime $w$ by part 1 of Lemma~\ref{lem:factors}. By
+Lemma~\ref{lem:narrow-bounds} both ordinary costs are below $4.03$, using
+$u+2z$ at $C$ and $L$ at $D$ before the term $9.5S$. The second costs save at
+least $4.5\lambda$.
+
+Always cut a smallest multiple of $q$ in this cell. It is among those examined
+whenever one remains since $s<\min(p,h)$. As in Lemma~\ref{lem:other-rows}, the
+new $G$ satisfies $qG>n$ at the next such return. Thus an old multiple produces
+only multiples. The minimum at least halves after a cut, so each cell costs
+only logarithmically many cuts. Now Lemma~\ref{lem:two-moduli} gives $a^2\Ge
+N\min(p,h)>n$ since $H>\sigma_0$ and $P>0.299$. This excludes the range.
+\end{proof}
+
+\subsection{Nonmultiples missing a factor}
+
+Use Proposition~\ref{prop:exact-single} and Proposition~\ref{prop:single-gap},
+with the lists and cells of Definition~\ref{def:targets}. At $C,D$ the list
+consists of main parameters. At $E$ we first show that every entry of its list
+divides $N$.
+
+% PP 20_single/3_missing.md#20_single/3_missing::lem::single_list
+\begin{lemma}\label{lem:single-list}
+We may require $w\mid N$ for every entry between $C,E$.
+\end{lemma}
+
+\begin{proof}
+Put $g=\gcd(N,w)$. If $g$ contains at most one factor, the comparison
+$(N/g)c(w/g)\Le n$ by Lemma~\ref{lem:mixed-rows} gives
+$\log_n(w/g)\Le1-z-2\lambda$. Otherwise use $w\Le b\Le n^{1-z}$. Thus in both
+cases
+\begin{equation*}
+  \log_n(w/g)\Le1-z-2\lambda<\beta .
+\end{equation*}
+
+This quotient is prime to $cN$. As in Lemma~\ref{lem:other-rows} we can charge
+at most $(1-U)/2<0.156$ for repetitions. Use part 1 of Lemma~\ref{lem:factors}
+on a prime of the quotient if it exceeds one. Keeping the actual width and
+$W=\log_n w\Le y$ gives the ordinary bound
+\begin{equation*}
+  0.156+u+2(z+W)+7.5(1-z-2\lambda)
+  \Le0.156+7.5-1.5x-15\lambda<4 .
+\end{equation*}
+
+The last step uses $5.5\lambda>1.6-x$ and $x\Le1/2$. The second bound is at
+most $3+0.156+3\beta<4$.
+\end{proof}
+
+% PP 20_single/3_missing.md#20_single/3_missing::lem::single_missing
+\begin{lemma}\label{lem:single-missing}
+At the indicated sources we can require the following of every examined
+$t=n^B$. If $K\nmid t$ then
+\begin{equation*}
+  K=N,\qquad t=pr\ \text{or}\ ps,\qquad qt>n .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{A missing factor.} We have $K\mid N$. Every $w$ is greater than one by
+Lemma~\ref{lem:short-rows} in the direction of the smaller index, $b$ between
+$C,D$ and $a$ between $C,E$, and has at most two factors since $W\Le y\Le1/2$.
+Each $t$ shares a prime with every $w$ by Lemma~\ref{lem:mixed-rows} since both
+$t$ and $qw$ exceed $\sqrt n$. The entries have gcd one, so $t$ is not a prime
+power.
+
+For $w\nmid t$, $g=\gcd(t,w)$ and $w/g$ are both prime. Comparison with $qw$
+gives
+\begin{equation*}
+  \log_n(t/g)\Le1-x-\lambda,\qquad B\Le1-x+W-2\lambda .
+\end{equation*}
+
+\emph{Three or more factors.} Cut all such failures on the smallest prime of
+$t$, of logarithm $l\Le(1-x-\lambda)/2$. Count cuts by the number of colors at
+a return. The source times the number of targets is at most $n$. By
+Lemma~\ref{lem:short-rows}, adding the number of colors per cell gives a charge
+of $1.5$, or $2-\kappa$ at $E$.
+
+If $W\Le x$, then $B<0.6$ and $l<0.18$ by Proposition~\ref{prop:exact-single}.
+If $W>x$, we are at $E$ and $p\mid w$ since $rs<a$. The other factor gives
+$P\Le y-\lambda$ and $U\Le u-\lambda$. Thus
+\begin{equation*}
+  4.1<3u+\delta+5.5\lambda\Le1.5+5.75x,\qquad x>2.6/5.75 .
+\end{equation*}
+
+Here $5.5\lambda>1.6-x$ gives $1-x-\lambda<0.34$, $B\Le1.5-x-2\lambda<0.632$.
+
+For exactly three factors the ordinary cost before the charge is at most
+$\max(2B+7.5l,3B+3l)$ by Lemma~\ref{lem:factors}. For at least four use
+Lemma~\ref{lem:power-cost}. Thus in the two cases the totals are at most
+\begin{equation*}
+  \begin{aligned}
+  &1.5+\max\{2(0.6)+7.5(0.18),3(0.6)+3(0.18),4.125(0.6)\}<4.1,\\
+  &2-\kappa+\max\{2(0.632)+7.5(0.17),3(0.632)+3(0.17),4.125(0.632)\}<4.1 .
+  \end{aligned}
+\end{equation*}
+
+Both second costs are at most $1.5+3(0.632)<4$.
+
+\emph{Two factors.} Again let $l$ be the logarithm of the least prime factor of
+$t$. Now a failure $t$ has two distinct prime factors, both in $K$ since the
+list has gcd one. Thus $t\mid K\mid N$, and $K\nmid t$ requires $K=N$. As
+$t>\sqrt n>rs$ we have $t=pr$ or $ps$.
+
+On returns with $K=N$ use Lemma~\ref{lem:many-chains} to cut all examined $t\Le
+n/q$. Each must be a failure since $qN>n$. The missing factor of $N$ has
+logarithm at most $x-l$ and at least $\lambda$. Therefore
+\begin{equation*}
+  U\Le1-x+x-l=1-l,\qquad
+  4.1<u+\delta+2U+7.5\lambda\Le2.5+8.5x-9.5l .
+\end{equation*}
+
+By part 1 of Lemma~\ref{lem:factors} the ordinary total is at most
+\begin{equation*}
+  1.5-x+2(1-x)+7.5\min\{(1-x)/2,(8.5x-1.6)/9.5\}<4.02 .
+\end{equation*}
+
+The maximum occurs at $x=12.7/26.5$. The second total is at most $5-4.5x<4$.
+\end{proof}
+
+\subsection{Eliminating the coprime pair}
+
+All examined rows satisfy Lemma~\ref{lem:single-missing}. The last step uses
+the direction tests at the positive indices, followed by a sum over all targets
+of one negative index.
+
+% PP 20_single/4_signs.md#20_single/4_signs::lem::single_positive
+\begin{lemma}\label{lem:single-positive}
+All tests at positive indices pass, and $d_a=1$, $d_b,d_c<0$.
+\end{lemma}
+
+\begin{proof}
+At a designated positive source, suppose there is an internal nonmultiple. If
+all such degrees are divisible by $K$, choose a proper divisor $w$ of $K$ from
+the list. This is possible by its gcd. By Lemma~\ref{lem:positive-test} we have
+$q^2 K\Le nw$, impossible since $2x+\lambda>1$.
+
+Otherwise $K=N$. All failures must have the same degree. Indeed if both $pr$
+and $ps$ occur with $r<s$, a list entry missing from $pr$ must contain $s$ and
+have two factors. It cannot be $ps>\sqrt n$ and therefore is $rs$. Comparing
+$ps$ with $qrs$ gives $qpr\Le n$ by Lemma~\ref{lem:mixed-rows}, contradicting
+Lemma~\ref{lem:single-missing}.
+
+The one exceptional degree now divides all internal nonmultiples. Its product
+with $q$ exceeds $n$, again impossible by Lemma~\ref{lem:positive-test}. Thus
+the tests pass by Definition~\ref{def:main}. Use Lemma~\ref{lem:positives} with
+Proposition~\ref{prop:exact-single} and Proposition~\ref{prop:single-gap} to
+exclude two positive indices. Apply Lemma~\ref{lem:negative-choice}.
+\end{proof}
+
+% PP 20_single/4_signs.md#20_single/4_signs::prop::no_single
+\begin{proposition}\label{prop:no-single}
+Within the local budget we can exclude a main prime parameter coprime to a main
+semiprime parameter.
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{prop:exact-single}, Proposition~\ref{prop:single-gap},
+Lemma~\ref{lem:single-list}, Lemma~\ref{lem:single-missing} and
+Lemma~\ref{lem:single-positive}. By Lemma~\ref{lem:negative-choice} take $F=C$
+or $D$ with index $q$ and $d_q=-j\Le-3$, where $j<q/a$.
+
+\emph{The exceptional degree.} If $pr$ is exceptional to some target, compare
+it with $qrs$ by Lemma~\ref{lem:mixed-rows}. We get $qps\Le n$ and hence
+$qpr\Le n$, impossible. Only $ps$ with $s>r$ can remain.
+
+In the notation of Definition~\ref{def:coefficients} write the total of
+nonmatching nonmultiples to $J$ as $i_J N+v_J ps$, counting just the exceptions
+in the second term. There are none to the partner by
+Proposition~\ref{prop:divides}. Write $i=i_{F'}$. From $T_q\equiv iN\equiv
+e_J+i_JN+v_J ps$ and $-jT_q\equiv1\bmod q$ we get
+\begin{equation*}
+  v_J\equiv r\big((1+j e_J)i-i_J\big)\bmod q .
+\end{equation*}
+
+\emph{Lifting.} Compare with $qp$ to bound $i_J\Le n/(qrs)$ and $ji\Le
+n/(ars)$. Compare each exception with $qrs$ to get $v_J\Le n/(qrp)<r$ since
+$x+3\lambda>1$. Thus the left side is $o(q)$ since $R\Le x/2$, and the right
+side has absolute value at most $3n/(as)=o(q)$ by $2x+\lambda>1$ with a fixed
+gap. This is an equality, so $r\mid v_J$ and $v_J=0$ for every $J$.
+
+\emph{The full sum.} Now $N$ divides all the required degrees. Apply
+Lemma~\ref{lem:mixed-rows} to $qp$ and all these rows together. In
+Lemma~\ref{lem:negative-total} we have
+\begin{equation*}
+  I\Le n/(qrs),\qquad jI^2/q\Le n^{2-3x-2H}=o(1),
+\end{equation*}
+since $3x+2H\Ge x+2(x+2\lambda)>32/75+2(1-\beta)>2$. This contradicts $j\Ge3$.
+\end{proof}
+
+\subsection{Two primes and their product}
+
+After Proposition~\ref{prop:no-single}, if any main prime parameters occur then
+each divides every main semiprime. There is at least one semiprime by
+Proposition~\ref{prop:prime-exit}. The list has gcd one, so the only remaining
+case with primes is the following.
+
+% PP 21_two/1_changes.md#21_two/1_changes::def::two_values
+\begin{definition}\label{def:two-values}
+The distinct main parameters are $r,s,N=rs$ for primes $r<s$. Put $R=\log_n
+r$, $S=\log_n s$ and $H=R+S$. We have $N=G$. At $F=C,D$ write
+$t_F=Nd_F$ and use $P=\log_n d_F$ for that set.
+\end{definition}
+
+% PP 21_two/1_changes.md#21_two/1_changes::lem::two_sizes
+\begin{lemma}\label{lem:two-sizes}
+We have
+\begin{equation*}
+  x>0.452,\quad y>0.459,\quad 0.468<z<0.541,\quad
+  0.221<R<S<0.279,\quad H>0.442 .
+\end{equation*}
+
+At either set $0<P<0.32$.
+\end{lemma}
+
+\begin{proof}
+Use $4.1<L+9.5R$ by Lemma~\ref{lem:main-lower} with $L\Le\min(1+x+y,4z)$ and
+$2R<H<x$. This gives $2.6<5.75x$, $3.1<6.75y$, $4.1<8.75z$ and $2.1<9.5R$. Also
+$S<x-R$. The quotient exceeds one since $t_F>n^{2/3}$, and comparison with $qr$
+in Lemma~\ref{lem:mixed-rows} gives $P\Le1-Z-S<0.32$.
+\end{proof}
+
+% PP 21_two/1_changes.md#21_two/1_changes::lem::two_changes
+\begin{lemma}\label{lem:two-changes}
+The value of $N$ changes at most $O(\log^2 n)$ times, and either tracked row
+changes at most $O(\log^3 n)$ times.
+\end{lemma}
+
+\begin{proof}
+Compare $t_C$ with all degrees $cr,cs$ in the main cell. By
+Lemma~\ref{lem:mixed-rows} the sum of all prime parameters, including
+repetitions, is at most
+\begin{equation*}
+  \frac{n(r^2+s^2)}{ct_C}\Le2n^{1/3-z+2S}=o(n^{0.442}),
+\end{equation*}
+by Lemma~\ref{lem:two-sizes}. A prime parameter can only leave prime
+descendants on these returns, since each product exceeds $n^{0.442}$. Follow
+one such parameter, always taking a smallest descendant. It changes by
+halvings.
+
+With its value $p$ fixed, let the other prime change from $v$ to $v'$. Some
+descendant of $v$ must equal $v'$ since $p\nmid v$. If $v/2<v'<v$, then $p\mid
+v-v'$. An old parameter $pv$ must have a descendant $pv'$ by the bound on the
+sum of primes. It has only one, leaving prime parameters of total $p(v-v')\Ge
+p^2>n^{0.442}$, a contradiction. Thus changes of the other prime also halve its
+value.
+
+While $N$ stays fixed, examine the descendants of a tracked row. Its degree is
+less than $qN$ by Lemma~\ref{lem:two-sizes}. The total of the multiples of $q$
+is divisible by $N$ since all nonmultiples in that partner cell are divisible
+by $N$. Thus the total is zero. Within a dyadic interval $[A,2A)$ the parent
+used by Lemma~\ref{lem:chain-count} stays fixed. Any split of the tracked row
+would give a nonmultiple descendant below $A$ on the next return. Thus each
+change descends at least one interval.
+\end{proof}
+
+\subsection{The remaining cofactors}
+
+In Definition~\ref{def:two-values} we can work with fixed tracked rows by
+Lemma~\ref{lem:two-changes}. A simple count permits cutting rows with a common
+divisor even when the intermediate refinements lose that divisor.
+
+% PP 21_two/2_lists.md#21_two/2_lists::lem::fixed_divisor
+\begin{lemma}\label{lem:fixed-divisor}
+In a cell of target size $M$ the number of strict cuts of colors having degree
+divisible by a fixed integer $g>0$ is at most $2M/g$.
+\end{lemma}
+
+\begin{proof}
+Use containment of the cut colors to form a forest, with the largest colors as
+roots. Give each node weight equal to its degree divided by $g$. These are
+positive integers. The child weights sum to at most the parent's weight,
+strictly less for a single child. By induction a subtree of root weight $v$ has
+at most $2v-1$ nodes. The roots are disjoint and their weights sum to at most
+$M/g$.
+\end{proof}
+
+% PP 21_two/2_lists.md#21_two/2_lists::lem::two_lists
+\begin{lemma}\label{lem:two-lists}
+For both $F=C,D$ we may require $d_F$ prime and $0.221<P<0.32$. In both cells
+from $F$ to $F'$ and $E$, every degree $qw$ can be required to have $1<w\mid
+t_F$.
+\end{lemma}
+
+\begin{proof}
+\emph{The quotient.} If $d_F$ is composite, its least prime has logarithm at
+most $P/2<0.16<R$ by Lemma~\ref{lem:two-sizes}. Its full power divides $d_F$.
+Cut $t_F$ by part 1 of Lemma~\ref{lem:factors}, at costs bounded by
+\begin{equation*}
+  T+2H+6.25P<4,\qquad T+2H+5P<4 .
+\end{equation*}
+
+If $d_F$ is prime and $P\Le0.221$, it is prime to $N$, and $T+2H+9.5P<4.1$
+suffices with the same second bound. All repetitions are covered by
+Lemma~\ref{lem:two-changes}.
+
+\emph{The cofactor.} Write $g=\gcd(w,t_F)$. We have $w\Le c$ by
+Lemma~\ref{lem:other-rows}. If $g$ contains at least two factors,
+$\log_n(w/g)<0.541-2(0.221)=0.099$. Otherwise use
+\begin{equation*}
+  (t_F/g) q(w/g)\Le n,
+\end{equation*}
+by Lemma~\ref{lem:mixed-rows} to get the same bound. Also $g>1$ by $qt_F>n$. If
+$w/g>1$, it is prime to $qt_F$ and we cut $qw$ on any prime of $w/g$.
+
+With $t_F$ fixed, $g$ has boundedly many choices. Apply
+Lemma~\ref{lem:fixed-divisor} to $qg$, with target size at most $qc$ since the
+targets are $F'$ and $E$. The charge for repetitions is at most $z-\log_n
+g<0.32$. Thus the ordinary and second totals are at most
+\begin{equation*}
+  3+0.32+7.5(0.099)<4.1,\qquad 3+0.32+3(0.099)<4 .
+\end{equation*}
+
+This leaves the claimed divisibility.
+\end{proof}
+
+\subsection{Passing divisibility to the other rows}
+
+Continue from Lemma~\ref{lem:two-lists}. Each $t_F$ is a product of three
+primes whose logarithms all exceed $0.221$. In particular $t_F$ exceeds every
+cofactor $w\Le c$ under consideration.
+
+% PP 21_two/3_directions.md#21_two/3_directions::lem::two_positive
+\begin{lemma}\label{lem:two-positive}
+We may require $d_a=1$, $d_b,d_c<0$, with the test at $a$ passing.
+\end{lemma}
+
+\begin{proof}
+\emph{At the three sources.} As in Lemma~\ref{lem:single-missing} each examined
+nonmultiple $t=n^B$ shares a prime with each entry of the list at that source,
+and cannot be a prime power. At $C,D$ this gives $N\mid t$ since $r,s$ occur.
+At $E$ write $K=G_b$. We have $K\mid t_C$ by Lemma~\ref{lem:two-lists}. If $K$
+has only two factors, they must be distinct primes each occurring alone, so
+$K\mid t$.
+
+\emph{The third factor at $E$.} Take returns with $K=t_C$. If $w\nmid t$ for
+some entry, the missing part has logarithm at least $0.221$, so
+Lemma~\ref{lem:mixed-rows} and Lemma~\ref{lem:two-sizes} give
+\begin{equation*}
+  B\Le1-x+y-2(0.221)<0.606 .
+\end{equation*}
+
+Use Lemma~\ref{lem:many-chains} to cut all examined $t$ at $E$ up to this
+threshold. They are smaller than $t_C$. Two factors would give $t\mid t_C$
+since both must occur among the $w$. We have $t>rs$ by
+Lemma~\ref{lem:short-rows}. Thus $t=rd_C$ or $sd_C$. But comparison of $t_C$
+with $cr$ gives $sd_C\Le n/c<n^{0.532}$, contrary to $B>\kappa$.
+
+Thus the degrees have at least three factors. Including repetitions,
+Lemma~\ref{lem:local-bounds} gives ordinary and second costs at most
+\begin{equation*}
+  1.048+4.5(0.606)<4.1,\qquad 1.048+3(0.606)<4 .
+\end{equation*}
+
+\emph{The tests.} At a positive source each internal nonmultiple is now
+divisible by the least common multiple of its list. A proper divisor occurs as
+an entry by the gcd condition. By Lemma~\ref{lem:positive-test} and
+$2x+0.221>1$ there is no such nonmultiple, so all required tests pass. Use
+Lemma~\ref{lem:positives} with $x+4u\Ge9x>4.068$ and apply
+Lemma~\ref{lem:negative-choice}.
+\end{proof}
+
+% PP 21_two/3_directions.md#21_two/3_directions::lem::two_extra
+\begin{lemma}\label{lem:two-extra}
+For both $F=C,D$ each cofactor $w$ of Lemma~\ref{lem:two-lists} divides $N$
+after further affordable tests.
+\end{lemma}
+
+\begin{proof}
+Suppose $w\nmid N$ at $F$ of index $q$. Then $\operatorname{lcm}(w,N)=t_F$. For
+an examined degree $t=n^B$ at $F$, we already have $N\mid t$. If $w\nmid t$,
+the missing part equals the prime $d_F$ and the common divisor equals $r$ or
+$s$ since $qw$ and $t$ share a factor. By Lemma~\ref{lem:mixed-rows} and
+Lemma~\ref{lem:two-sizes},
+\begin{equation*}
+  B\Le1-Z+S-P<1-R-P<0.558,\qquad
+  0<B-H<0.116 .
+\end{equation*}
+
+The strict lower bound uses $t>\sqrt n>N$. Cut on a prime of $t/N$ with its
+full multiplicity by Lemma~\ref{lem:factors}. By Lemma~\ref{lem:short-rows} the
+source, targets and number of colors cost at most $1.5$ in exponents, so both
+totals are at most
+\begin{equation*}
+  1.5+2(0.558)+7.5(0.116)<4 .
+\end{equation*}
+
+This gives divisibility by $t_F$ at every target of the source index. By
+Lemma~\ref{lem:two-positive} we may apply Lemma~\ref{lem:large-quotient} with
+this common divisor and main parameter $r$. But
+$3x+2(S+P)>3(0.452)+4(0.221)>2.2$. This excludes the extra cofactor.
+\end{proof}
+
+\subsection{Three terms in each sum}
+
+Use Lemma~\ref{lem:two-extra}. All cofactors in the relevant cells are $r,s$ or
+$N$. We compare the coefficients on $r,s$ by congruences and those on $N$ by
+the size of the other terms.
+
+% PP 21_two/4_counts.md#21_two/4_counts::lem::three_terms
+\begin{lemma}\label{lem:three-terms}
+For an integer vector $A$ put $[A]=A_1r+A_2s+A_3N$. There are nonnegative
+integer vectors $A,B,C_0,X,Y$, with all entries of $A,B,C_0$ positive, such
+that
+\begin{equation*}
+  a=[A],\qquad b=[B],\qquad c=[C_0],\qquad
+  ac=b[X]+iN,\qquad ab=c[Y]+jN ,
+\end{equation*}
+where $1\Le i,j<n^{0.32}$. The first two entries of each vector are at most
+$n^{0.099}$.
+\end{lemma}
+
+\begin{proof}
+Use the counts in Definition~\ref{def:three-lists} and the two partner cells at
+$D,C$. The nonmultiples are divisible by $N$ by Proposition~\ref{prop:divides},
+giving $i,j>0$. Compare these nonmultiples with the incident main degree $qr$
+by Lemma~\ref{lem:mixed-rows} to get bounds $n/(qs)<n^{0.32}$ by
+Lemma~\ref{lem:two-sizes}.
+
+At $F=C,D$ compare $t_F$ with all listed rows of degree $qr$ or $qs$. Each
+contributes at least $qrd_F$ in Lemma~\ref{lem:mixed-rows}. This bounds each
+count by $n^{1-Z-R-P}<n^{0.099}$ using Lemma~\ref{lem:two-lists}. The first two
+entries of each mixed vector are positive by reduction modulo $s,r$. Also
+$2n^{0.099+0.279}=o(a)$, so each third entry is positive.
+\end{proof}
+
+% PP 21_two/4_counts.md#21_two/4_counts::prop::only_semiprimes
+\begin{proposition}\label{prop:only-semiprimes}
+Within the local budget we may assume every main parameter is a semiprime,
+allowing squares.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:no-triples}, Proposition~\ref{prop:prime-exit} and
+Proposition~\ref{prop:no-single} it remains to exclude
+Definition~\ref{def:two-values}. Apply Lemma~\ref{lem:two-lists},
+Lemma~\ref{lem:two-positive} and Lemma~\ref{lem:two-extra}, and use
+Lemma~\ref{lem:three-terms}. Write $C_k$ for the entries of $C_0$.
+
+Reducing the two partner equations modulo $s$ for $k=1$ and $r$ for $k=2$ gives
+\begin{equation*}
+  A_k C_k=B_k X_k,\qquad A_k B_k=C_k Y_k,
+\end{equation*}
+since products of counts are at most $n^{0.198}<r$. For $k=3$ expand $ac$ and
+$b[X]$. Removing the terms $A_3 C_3 N^2$ and $B_3 X_3 N^2$ leaves errors $O(c
+n^{0.099+S})$ since $[X]\Le ac/b<c$. The same bound works for $ab,c[Y]$.
+Subtract and divide by $N$ to get
+\begin{equation*}
+  N\max\{|A_3 C_3-B_3 X_3|,|A_3 B_3-C_3 Y_3|\}
+  =O(n^{z+0.099-R}+n^{0.32})=o(N),
+\end{equation*}
+by Lemma~\ref{lem:two-sizes}. Thus both equalities hold also for $k=3$.
+Consequently $X_k Y_k=A_k^2$ for every $k$. Cauchy--Schwarz gives the
+contradiction
+\begin{equation*}
+  a^2>[X][Y]\Ge[A]^2=a^2 .
+\end{equation*}
+\end{proof}
+
+\subsection{Three lists with the same products}
+
+Use Proposition~\ref{prop:only-semiprimes}. Before analyzing the tracked rows
+we prove a test for the case where all three lists consist of the same products
+of two primes. Here one equation involving a signed count supplies additional
+vectors for the linear system of Definition~\ref{def:pencil}.
+
+% PP 22_signed_counts/1_lift.md#22_signed_counts/1_lift::def::common_lists
+\begin{definition}\label{def:common-lists}
+Take $d=3$ in Definition~\ref{def:complements}. Suppose each of the three lists
+consists of the $h_i=G/p_i$, all present, with the following convention. An
+actual parameter $h_i d'$ between $D,E$ may be counted as $d'$ occurrences of
+$h_i$, all with its actual orientation. Let the counts be $A_i,B_i,C_i$ in the
+order of Definition~\ref{def:three-lists}. Thus
+\begin{equation*}
+  a=\sum A_i h_i,\quad b=\sum B_i h_i,\quad c=\sum C_i h_i.
+\end{equation*}
+
+Put $H=\min_i\log_n h_i=P_1+P_2$. Write $A_i^\pm$ for the number of colors of
+parameter $h_i$ directed from $C$ to $D$ minus the number in the reverse
+direction. Put
+\begin{equation*}
+  \Delta=\sum A_i^\pm h_i,\qquad
+  f(X,Y,Z)=d_aYZ+d_bXZ+d_cXY .
+\end{equation*}
+
+We have $f(a,b,c)=1$ by Lemma~\ref{lem:unique}. The integer $\Delta$ is odd
+since it is congruent to $a$ modulo two. Moreover $bc\,\Delta^2\Le n$ by
+Lemma~\ref{lem:square}, since an entry of the normalized matrix is
+$\sqrt{bc}\,\Delta$ up to sign.
+\end{definition}
+
+% PP 22_signed_counts/1_lift.md#22_signed_counts/1_lift::lem::counts_lift
+\begin{lemma}\label{lem:counts-lift}
+If $H+\Lambda>1+\epsilon_0$ for a fixed $\epsilon_0>0$, there are nonzero
+integers $w_i$ such that
+\begin{equation*}
+  \sum w_i h_i=1,\quad |w_i|\Le a/h_i,\qquad
+  f(A_i,B_i,C_i)=w_i^2 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Reduce the count equation modulo $p_i$. Since $h_j$ vanishes there for $j\ne
+i$, we obtain
+\begin{equation*}
+  \Delta^2 f(A_i,B_i,C_i)\equiv(A_i^\pm)^2\bmod p_i .
+\end{equation*}
+
+Each $|d_q|T_q$ is at most $2bc$ since all positive coefficients are one and
+there are at most two. The sum of the absolute values on the two sides is
+therefore at most
+\begin{equation*}
+  \frac{6bc\,\Delta^2+a^2}{h_i^2}\Le7n/h_i^2<p_i,
+\end{equation*}
+for large $n$ by $p_i h_i^2=G h_i$. The congruence is an equality, so the
+rational number $w_i=A_i^\pm/\Delta$ has integral square and is an integer. It
+satisfies the first two assertions and $w_i h_i\equiv1\bmod p_i$, in particular
+$w_i\ne0$.
+\end{proof}
+
+% PP 22_signed_counts/1_lift.md#22_signed_counts/1_lift::lem::counts_negative
+\begin{lemma}\label{lem:counts-negative}
+With the conclusion of Lemma~\ref{lem:counts-lift} we cannot have just one
+positive coefficient.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:negative-choice} this would give $d_a=1$, $d_b,d_c<0$.
+Then $f=Q$ in Definition~\ref{def:count-form}. The positive vectors
+$h_i(A_i,B_i,C_i)$ sum to $(a,b,c)$ and their $Q$-values are
+$h_i^2w_i^2>0$. Applying Lemma~\ref{lem:cone} twice yields
+\begin{equation*}
+  1=\sqrt{Q(a,b,c)}\Ge\sum_i h_i|w_i|>1 .
+\end{equation*}
+\end{proof}
+
+\subsection{The count vectors in the block equations}
+
+In the case of two positive coefficients, each product gives a vector in the
+kernel of the block equations. This supplies the two inputs of
+Lemma~\ref{lem:signed-end} without the gap estimates in
+Definition~\ref{def:sign-data}.
+
+% PP 22_signed_counts/2_kernel.md#22_signed_counts/2_kernel::lem::kernel_points
+\begin{lemma}\label{lem:kernel-points}
+Assume $H+\Lambda>1+\epsilon_0$ for a fixed $\epsilon_0>0$. Assume also
+Definition~\ref{def:signed-classes} with $\eta=1$. Reorder $a,b,c$ as $p,v,Q$
+there, and correspondingly reorder $A_i,B_i,C_i$ as $a_i,b_i,c_i$. With $w_i$
+of Lemma~\ref{lem:counts-lift}, put
+\begin{equation*}
+  v_i=(w_i,a_i,b_i,c_i).
+\end{equation*}
+
+Then $v_i\in\mathcal L$ and $w_i^2=(a_i+b_i)c_i-s a_i b_i$.
+\end{lemma}
+
+\begin{proof}
+The quadratic identity follows from Lemma~\ref{lem:counts-lift}. Also
+$v_i\equiv w_i(1,p,v,Q)\bmod p_i$ since $w_i h_i\equiv1$. So each equation of
+Definition~\ref{def:pencil} holds modulo $p_i$ by Lemma~\ref{lem:equations}.
+
+By Lemma~\ref{lem:column-sizes}, the absolute value of any entry of the system
+evaluated at $v_i$ is
+\begin{equation*}
+  O\Bigl(\frac{n}{p\sqrt{vQ}}\frac{a}{h_i}
+  +\frac n{p^2}\frac p{h_i}+\frac n{pv}\frac v{h_i}
+  +\frac n{pQ}\frac Q{h_i}\Bigr)
+  =O\Bigl(\frac n{p h_i}\Bigr)=o(p_i),
+\end{equation*}
+since $p\Ge a>n^H$ and $p_i h_i=G$. This gives all equations over the integers.
+\end{proof}
+
+% PP 22_signed_counts/2_kernel.md#22_signed_counts/2_kernel::lem::count_plane
+\begin{lemma}\label{lem:count-plane}
+Under the hypotheses of Lemma~\ref{lem:kernel-points}, the coordinates
+are pairwise independent on $\mathcal L$. In dimension two the identities of
+Lemma~\ref{lem:plane} hold for nonzero $\rho,\sigma$ of the same sign.
+\end{lemma}
+
+\begin{proof}
+For any two coordinates, projection of $(1,p,v,Q)$ and any $v_i$ gives two
+nonproportional vectors. Indeed distinct primes are coprime, and $0<a_i<p$,
+$0<b_i<v$, $0<c_i<Q$. This also works for a pair containing the first
+coordinate since $w_i$ is integral.
+
+In dimension two use $A,B$ as coordinates. Some two of the $v_i$ have
+nonproportional projections on $A,B$. Otherwise their positive linear
+combination $\sum h_i v_i=(1,p,v,Q)$ would have this same ratio. Thus
+the binary quadratic $(A+B)C-sAB-w^2$ vanishes on three distinct lines by
+Lemma~\ref{lem:kernel-points}, Lemma~\ref{lem:equations} and
+Definition~\ref{def:signed-classes}. It vanishes identically. Write $w=\rho
+A-\sigma B$. Pairwise independence gives $\rho\sigma\ne0$, and $w_i$ must have
+both signs since $\sum h_i w_i=1$ and $h_i>1$. As $a_i,b_i>0$, $\rho,\sigma$
+have the same sign. Comparing the three coefficients gives $C=\rho^2 A+\sigma^2
+B$, $s=(\rho+\sigma)^2$.
+\end{proof}
+
+% PP 22_signed_counts/2_kernel.md#22_signed_counts/2_kernel::prop::static_counts
+\begin{proposition}\label{prop:static-counts}
+Assume Definition~\ref{def:common-lists}. Suppose $x>0.38$,
+$u>0.84$ and at each designated source $C,D,E$ all internal
+nonmultiples are divisible by $G$. For fixed $\epsilon_0>0$ and
+sufficiently large $n$,
+\begin{equation*}
+  H+\Lambda\Le1+\epsilon_0 .
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Otherwise Lemma~\ref{lem:counts-lift} and Lemma~\ref{lem:counts-negative} force
+two positive indices. Since $qG\Ge aG>n$, all their tests pass by
+Lemma~\ref{lem:positive-test} and the choice in Definition~\ref{def:main}.
+Order those two indices increasingly and use $\eta=1$. We have
+$2-2u-x<2-2(0.84)-0.38<0$, so Definition~\ref{def:signed-classes} holds. By
+Lemma~\ref{lem:count-plane} we can apply Lemma~\ref{lem:signed-end}, a
+contradiction.
+\end{proof}

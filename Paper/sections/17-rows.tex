@@ -1,0 +1,1169 @@
+\section{Products of two primes in the three lists}\label{sec:rows}
+
+We now work with the two tracked rows of
+Definition~\ref{def:three-lists}. Each main parameter divides both
+degrees and has two prime factors. This restricts the primes that
+can occur in the other two cells involving $E$. When a parameter has
+a repeated contribution to a count, we keep its weight separate
+from the entry used in a divisibility test.
+
+\subsection{Rows with semiprime parameters}
+
+Use Proposition~\ref{prop:only-semiprimes}. We count prime factors with
+multiplicity. The next tests treat both sides of the main cell, starting at
+$C$.
+
+% PP 23_rows/1_shapes.md#23_rows/1_shapes::def::all_pairs
+\begin{definition}\label{def:all-pairs}
+Write
+\begin{equation*}
+  H=\min_h\log_n h,\qquad U=\log_n t_C,\quad V=\log_n t_D .
+\end{equation*}
+
+Thus $H$ is a minimum over the main list. For $F=C,D$ we continue to use
+$T=\log_n|F|$, $Z=\log_n q$ and $U_F=U,V$ respectively. By
+Lemma~\ref{lem:main-shapes}, Lemma~\ref{lem:eligible} and
+Proposition~\ref{prop:semiprime-test}, every prime in $G$ exceeds $n^\beta$ and
+\begin{equation*}
+  x>21/55,\quad H>\sigma_0,\quad y+H>0.8 .
+\end{equation*}
+\end{definition}
+
+% PP 23_rows/1_shapes.md#23_rows/1_shapes::lem::pair_cases
+\begin{lemma}\label{lem:pair-cases}
+One of the following holds.
+\begin{enumerate}
+\item There are two coprime main parameters. Then $G$ has at least four factors
+and $\Lambda\Ge2H$.
+\item We have Definition~\ref{def:complements} with $d=3$. Thus $G=p_1p_2p_3$
+for increasing distinct primes, with main values $h_i=G/p_i$. We have
+$H=P_1+P_2>\sigma$, $P_2+P_3<x$, and we may require
+\begin{equation*}
+  L+2H+7.5P_1>4.1 .
+\end{equation*}
+
+\end{enumerate}
+In both cases
+\begin{equation*}
+  y+\Lambda>1,\qquad U_F\Le\min(T,1-Z+H),\qquad 2z\Le1+u-U .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Coprime values.} Their product divides $G$, so
+$\Lambda\Ge2H$ and $G$ has at least four prime factors. In particular
+$y+\Lambda\Ge y+2H>1$.
+
+\textup{(2)} \emph{Intersecting values.} If every two entries intersect in a
+prime, a square would give a common prime. Starting from an entry $rs$, the gcd
+condition gives entries $rp,st$ missing $s,r$, respectively. They must meet, so
+$p=t$, and only the three pairwise products can meet all three. The bounds on
+their sizes follow from Proposition~\ref{prop:semiprime-test}.
+
+Here Lemma~\ref{lem:eligible} gives $3y+4.75H>3.1$ and hence $y>0.4$. If
+$y+\Lambda\Le1$, then $H\Le2(1-y)/3$ and $3y+4.75H\Le19/6-y/6<3.1$. Thus
+Lemma~\ref{lem:complement-count} applies. Cut $bh_3$ from $D$ using $p_1$ by
+Lemma~\ref{lem:factors} if the required bound fails. The second exponent is at
+most $L+2H+3P_1<3.75$ and repetitions are logarithmic powers.
+
+In both cases comparing $t_F$ with the smallest main degree gives $U_F\Le1-Z+H$
+by Lemma~\ref{lem:mixed-rows}. There must be a multiple $cw$ in the partner
+cell at $C$, since otherwise $G\mid ab$. Use $cw\Le ab$ and $ct_C/w\Le n$ to
+get the last bound.
+\end{proof}
+
+% PP 23_rows/1_shapes.md#23_rows/1_shapes::lem::four_cost
+\begin{lemma}\label{lem:four-cost}
+Suppose the source and repetition charge is $T_0\Le1$. Let a row of exponent
+$B$ have four factors, with least prime of logarithm $l$ and multiplicity at
+most two. Write $\lambda=\log_n4$. A cut is available unless
+\begin{equation*}
+  \begin{aligned}
+  T_0+2B+7.5l&>4.1+4\lambda \qquad\text{or}\\
+  T_0+3B+3l&>4.1+4\lambda\qquad\text{with the least prime repeated}.
+  \end{aligned}
+\end{equation*}
+
+Either alternative implies
+\begin{equation*}
+  T_0+3.875B>4.1+4\lambda,\quad B>0.8+\lambda,\quad B+l>1+\lambda .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Use part 1 of Lemma~\ref{lem:factors} for multiplicity one and part 2
+otherwise. The extra $4\lambda$ only costs a constant factor, and the second
+cost is at most $3+3/4$. As $l\Le B/4$, both expressions are at most
+$T_0+3.875B$. For the last bound in the first alternative use
+$7.5(B+l)>3.1+4\lambda+5.5B$. In the second use $3(B+l)>3.1+4\lambda$.
+\end{proof}
+
+\subsection{Tests for the least prime and the extra powers}
+
+Throughout Lemma~\ref{lem:pair-cases} use the name extra factors for the
+factors of $t_F/G$. When $G$ has three factors the two tracked rows change only
+logarithmically many times up to powers, by Lemma~\ref{lem:complement-count}.
+Otherwise Lemma~\ref{lem:tracking} is available on both sides.
+
+% PP 23_rows/2_tests.md#23_rows/2_tests::lem::small_powers
+\begin{lemma}\label{lem:small-powers}
+If $G$ has at least four factors we can require all prime factors of $t_F$ to
+exceed $n^\beta$ on each side. If $G$ has three factors we can require this
+with the following possible exceptions, writing $l=\log_n\ell$.
+\begin{equation*}
+  t_F=G\ell^2,\quad \alpha<l\Le\beta,\qquad\text{or}\qquad
+  t_F=G\ell^3,\quad 1.1/9.5<l<0.4/3 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For $\ell^j\parallel t_F$ with $l\Le\beta$ we have $\ell\nmid G$. Use part 3 of
+Lemma~\ref{lem:tracking}, possible since $qG>n$. This removes $j=1$. When
+$\Lambda\Ge2H$ we have $jl\Le1-Z-H<0.2$, so for $j\Ge2$,
+\begin{equation*}
+  (6.5+j)l<4.25(0.2),\qquad (2+j)l<2(0.2).
+\end{equation*}
+
+In the other case
+\begin{equation*}
+  jl\Le U_F-\Lambda\Le1-Z-P_3<0.4,
+\end{equation*}
+since $y+H>0.8$, $y\Ge H$, $P_3\Ge H/2$. For $j\Ge4$ use $2.625(0.4)<1.1$. For
+$j=2,3$ this removes all but the stated ranges, with second increment below
+$0.8$. In either remaining range all other extra factors would have total
+logarithm less than $0.4-2\alpha<\beta$. Any prime among them would be
+removable by the same test, using $(6.5+j')/j'\Le4.25$ for multiplicity
+$j'\Ge2$.
+\end{proof}
+
+% PP 23_rows/2_tests.md#23_rows/2_tests::lem::row_tests
+\begin{lemma}\label{lem:row-tests}
+After further tests the following hold.
+\begin{enumerate}
+\item If $t_F$ has three factors, then $t_F=G$ and
+\begin{equation*}
+  2\Lambda+7.5P_1>3.1,\quad \Lambda>31/45,\quad
+  x>0.459,\quad 0.221<P_1<P_3<0.279,\quad z<0.541 .
+\end{equation*}
+
+\item If $t_F$ has four factors, impose the alternatives of
+Lemma~\ref{lem:four-cost} with $B=U_F$ and $T_0=T$ when $G$ has three factors.
+When $G$ has at least four, impose them only on side $C$, taking
+$T_0=u+\delta$.
+\item The cube exception in Lemma~\ref{lem:small-powers} is absent. For a
+square exception we have $T+2U_F+8.5l>4.1$. On side $C$ this gives $H>0.426$
+and $H+4l>1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Three factors.} Since $G\mid t_F$ we must have $t_F=G$. Use
+Lemma~\ref{lem:factors} on $p_1$ with source $T$, counting changes by
+Lemma~\ref{lem:complement-count}. We have $3P_1\Le\Lambda<x+P_1<1/2+P_1$, so
+$P_1<1/4$, $\Lambda<3/4$, and the second cost is at most $1+2(0.75)+3(0.25)$.
+The ordinary test leaves $2\Lambda+7.5P_1>3.1$.
+
+Hence $4.5\Lambda>3.1$, $9.5P_1>2.1$ and $x>P_2+P_3\Ge2\Lambda/3$. Use
+$P_3<x-P_2$ and $z\Le1-y$.
+
+\textup{(2)} \emph{Four factors.} The least prime has multiplicity at most two
+by Lemma~\ref{lem:pair-cases}. Apply Lemma~\ref{lem:four-cost}. For $G$ with
+three factors use Lemma~\ref{lem:complement-count} at both sources. Otherwise
+Lemma~\ref{lem:tracking} gives the charge $u+\delta\Le1$ at $C$.
+
+\textup{(3)} \emph{Small powers.} For an extra small square use part 1 of
+Lemma~\ref{lem:factors} on $\ell$, at second cost at most $3+4\beta$. At $C$,
+$4.1<u+2U+8.5l\Le2+2H+8.5l$ gives $H>1.05-4.25l>0.426$ and $H+4l>1.05-0.25l>1$.
+
+For a cube at $C$ we have
+\begin{equation*}
+  z\Le1-P_3-3l<1-\sigma/2-3(1.1/9.5)<0.471 .
+\end{equation*}
+
+A cut on $\ell$ has ordinary total at most $6(0.471)+9.5(0.4)/3<4.1$, since
+$U\Le u\Le2z$. The second total is below $3+5(0.4)/3$.
+
+For a cube at $D$ use the same cut. By $P_3\Ge H/2$ and $H\Le y$, its ordinary
+cost is at most
+\begin{equation*}
+  x+z+2(1-y+H)+(19/6)(1-y-H/2)
+  \Le x+z+2+(19/6)(1-1.5y).
+\end{equation*}
+
+For $t_C=G$ with three factors use $x+z\Le1$ and $y>0.459$. Otherwise
+\begin{equation*}
+  2y+3.875U>4.1,\qquad y>4.1/9.75 .
+\end{equation*}
+
+For four factors this follows from Lemma~\ref{lem:four-cost}, since $G$ has
+three factors here. With at least five, $U>1.5\sigma+2\beta>4.1/4.875$ or
+$U>1.5(0.426)+2\alpha$ by the square test, and $U\Le2y$.
+
+Substitute $z\Le0.5+y-U/2$ by Lemma~\ref{lem:pair-cases}, and
+$U>(4.1-2y)/3.875$. The resulting affine upper bound decreases with $y$ and at
+$4.1/9.75$ is $319/78<4.1$. Again the second total is below $3+5(0.4)/3$.
+\end{proof}
+
+\subsection{A tracked row with three factors}
+
+Here one of $t_C,t_D$ equals $G=p_1p_2p_3$. The lower bounds of
+Lemma~\ref{lem:row-tests} will allow us to work at both negative indices at
+once.
+
+% PP 23_rows/3_three.md#23_rows/3_three::lem::three_lists_exact
+\begin{lemma}\label{lem:three-lists-exact}
+If either tracked row has three factors, every row of degree $qw$ from $F=C,D$
+to $F'$ or to $E$ can be required to have $1<w\mid t_F$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:other-rows} with $J=z$. If $t_F=G$, then
+$V_0\Le1-y-\Lambda/2<0.197$. Put $g=\gcd(w,t_F)$. We have $g>1$ since $qG>n$.
+If $g$ has at most one factor use $(t_F/g)q(w/g)\Le n$. If it has two or more
+use $w\Le c\Le n^{1-y}$. In either case
+\begin{equation*}
+  \log_n(w/g)\Le1-y-2P_1<0.099 .
+\end{equation*}
+
+The quotient is prime to $qt_F$. Thus the two costs to remove a nontrivial
+quotient are at most $3+0.197+7.5(0.099)<4.1$ and $3+0.197+3(0.099)<4$.
+
+On a side with extra factors, $U_F>\Lambda+\beta$ by
+Lemma~\ref{lem:small-powers} and Lemma~\ref{lem:row-tests}. Now
+$V_0\Le1-y-(\Lambda+\beta)/2<0.124<\alpha$ and the least prime logarithm in
+$qt_F$ exceeds $\alpha$. Thus the first test of Lemma~\ref{lem:other-rows}
+works.
+\end{proof}
+
+% PP 23_rows/3_three.md#23_rows/3_three::lem::three_sources
+\begin{lemma}\label{lem:three-sources}
+In this case we may require that $G$ divides every nonmatching nonmultiple from
+$C,D$ to any set of the respective source index, that $d_a=1$, $d_b,d_c<0$ and
+that the test at $a$ passes.
+\end{lemma}
+
+\begin{proof}
+Examine the cells in Definition~\ref{def:targets}. At $C,D$ use the main
+parameters. At $E$ use the list between $E$ and the side with three factors.
+Every entry $w$ used in these lists divides $G$ and has at most two factors by
+Lemma~\ref{lem:three-lists-exact} and $z<0.541<\Lambda$.
+
+Each examined $t=n^B$ shares a prime with each $w$ by
+Lemma~\ref{lem:short-rows} and Lemma~\ref{lem:mixed-rows}. Thus $t$ contains at
+least two distinct primes of $G$ by the list gcd. If some $w\nmid t$,
+comparison with $qw$ gives
+\begin{equation*}
+  B<1-0.459+0.279-0.221=0.599 .
+\end{equation*}
+
+Write $t=h_i d$ for a pair of primes present. We have $t>\sqrt n>h_i$ and
+$0<\log_n d<0.157$ since $H>0.442$. Apply part 1 of Lemma~\ref{lem:factors} to
+a prime of $d$, with full multiplicity since $d<p_1$. As in
+Lemma~\ref{lem:single-missing}, charge $1.5$ for source, targets and colors per
+cell. Both totals are at most $1.5+2(0.599)+7.5(0.157)<4$.
+
+Now the least common multiple of each list divides every examined degree at its
+source. At each positive index use Lemma~\ref{lem:positive-test} with an entry
+strictly dividing this least common multiple, since $2x+P_1>1$. Thus the
+direction tests pass and Lemma~\ref{lem:positives} applies since $x>0.459$. Use
+Lemma~\ref{lem:negative-choice}.
+\end{proof}
+
+% PP 23_rows/3_three.md#23_rows/3_three::prop::no_three_rows
+\begin{proposition}\label{prop:no-three-rows}
+Within the local budget neither tracked row can have just three factors.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:three-lists-exact} and Lemma~\ref{lem:three-sources}. Fix
+either $F=C,D$ at its negative index $q$. For a cofactor $w$ on this side in
+Lemma~\ref{lem:three-lists-exact} suppose $w\nmid G$. Then $\gcd(w,G)$ has at
+most one factor since $W=\log_n w<0.541$ and $2P_1+\alpha>0.541$. Every
+prime of $w$ has logarithm above $\alpha$.
+
+If $t$ is an examined nonmultiple at $F$ and $w\nmid t$, the quotient
+$t/\gcd(t,w)$ contains at least two factors of $G$ by
+Lemma~\ref{lem:three-sources}. Thus Lemma~\ref{lem:mixed-rows} gives $1\Ge
+x+2P_1+\alpha$, impossible. Hence $\operatorname{lcm}(G,w)$ divides all these
+$t$. Apply Lemma~\ref{lem:large-quotient} with $h=h_3$ since
+\begin{equation*}
+  3x+2(P_3+\alpha)>3(0.459)+2(0.221+\alpha)>2.07 .
+\end{equation*}
+
+This excludes $w\nmid G$.
+
+If $w=p_i$ we can apply Lemma~\ref{lem:large-quotient} with common divisor $G$
+and $h=p_i$, using $3x+2H>2.2$. Thus every such $w$ is one of the $h_i$. The
+gcd condition now forces all three lists to contain all three products. Since
+$H+\Lambda>0.442+31/45>1.1$, apply Lemma~\ref{lem:counts-lift} and
+Lemma~\ref{lem:counts-negative}. This contradicts the single positive index.
+\end{proof}
+
+\subsection{Two coprime main parameters}
+
+Consider case 1 of Lemma~\ref{lem:pair-cases}. Here only the tracked row at $C$
+is needed. Its size constrains the number of prime factors of $G$ and the list
+of sum $b$.
+
+% PP 23_rows/4_coprime.md#23_rows/4_coprime::lem::coprime_four
+\begin{lemma}\label{lem:coprime-four}
+Here we can require $t_C=G$ with exactly four factors. Thus $G$ is a
+product of two coprime main parameters, $\Lambda=U>0.8$, and $U+p>1+\log_n4$
+for the least prime logarithm $p$ in $G$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:small-powers} all factors of $t_C$ have logarithm above
+$\beta$. Remove two coprime main parameters. At most one factor remains since
+$2\sigma_0+2\beta>1$. Suppose there is one, of logarithm $l$. We have $2H+l\Le
+U\Le\min(2z,1-z+H)$ and hence
+\begin{equation*}
+  H+l/2\Le z\Le1-H-l,\qquad H\Le0.5-0.75l<0.390.
+\end{equation*}
+
+Using $x,y\Le1-H-l$ in Proposition~\ref{prop:semiprime-test} gives
+\begin{equation*}
+  H>\min\{(1.1+2l)/3.75,(0.1+3l)/1.5\}.
+\end{equation*}
+
+Combining the bounds on $H$ gives $l<0.162$.
+
+If the remaining prime divides any main parameter, it occurs there just once since
+$2l<\sigma_0$. Thus Lemma~\ref{lem:factor-test} gives
+\begin{equation*}
+  4.1<1+4z+7.5l\Le5-4H+3.5l .
+\end{equation*}
+
+With either lower bound for $H$ the right side is below $4.1$ at
+$l=\beta,0.162$, hence throughout. Otherwise the remaining prime occurs just once
+in $t_C$. Cut it using Lemma~\ref{lem:factors} and Lemma~\ref{lem:tracking},
+with ordinary total
+\begin{equation*}
+  u+\delta+2U+7.5l\Le3+2H-2z+7.5l\Le3+6.5l<4.1,
+\end{equation*}
+and second total at most $3+3l<4$. Thus $t_C=G$ and Lemma~\ref{lem:row-tests}
+with Lemma~\ref{lem:four-cost} gives the asserted bounds.
+\end{proof}
+
+% PP 23_rows/4_coprime.md#23_rows/4_coprime::lem::coprime_list
+\begin{lemma}\label{lem:coprime-list}
+In case 1 every entry between $C,E$ can be required to divide $G$ and have two
+factors. The number $G_b$ has three or four factors. With three, the entries
+are all three pairwise products of distinct primes.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:other-rows} at $C$ since $V_0\Le(1-U)/2<0.1$. By
+Lemma~\ref{lem:coprime-four}, the logarithm $A$ of any product of three factors
+of $G$ satisfies $A\Ge\max(H+p,3p)$. In particular $A>\sigma_0+\beta>1/2$. We
+show $z+A>1$. It suffices to consider $0.4<z\Le1/2$, since $2z\Ge U>0.8$. By
+Proposition~\ref{prop:semiprime-test},
+\begin{equation*}
+  H>b(z)=\min\{0.390,(3.1-2z)/5.75,(3.1-3z)/4.5\}.
+\end{equation*}
+
+\emph{The first alternative of Lemma~\ref{lem:four-cost}.} Since $u+\delta\Le
+z+0.5$, we have $7.5p>3.6-5z$. Now
+\begin{equation*}
+  z+A>z+b(z)+(3.6-5z)/7.5>1 ,
+\end{equation*}
+checking all three affine bounds at $0.4,0.5$.
+
+\emph{Only the second alternative.} The least prime is repeated and its square
+is a main parameter, so $2p\Ge H$. If $z+3p\Le1$ then $4.1<0.5+7z+3p\Le1.5+6z$,
+giving $z>13/30$. Hence $z+A>z+1.5 b(z)>1$ by checking the endpoints
+$13/30,1/2$.
+
+Every entry $w\mid G$ is at most $b$ and $cG/w\Le n$ by
+Lemma~\ref{lem:mixed-rows}. Neither $w$ nor $G/w$ can have three factors. Thus
+$w$ has two. The conclusions on $G_b$ follow by the same gcd argument as in
+Lemma~\ref{lem:pair-cases}.
+\end{proof}
+
+\subsection{One or two extra factors}
+
+Take the second case of Lemma~\ref{lem:pair-cases}, using
+Proposition~\ref{prop:no-three-rows}. Both tracked rows have at least four
+factors. Lemma~\ref{lem:complement-count} controls changes of all
+three main values and both tracked rows.
+
+% PP 24_lists/1_extra.md#24_lists/1_extra::def::extras
+\begin{definition}\label{def:extras}
+When $t_C$ has four factors write it as $G p_4$, and when $t_D$ has four write
+it as $G p_5$. As usual $P_j=\log_n p_j$. The extra prime can repeat one of the
+first three.
+
+A side with $t_F=G r s$ for primes $r\Le s$ uses $l=\log_n r$, $l'=\log_n s$.
+Call the square case $r=s$ with $\alpha<l\Le\beta$ a small square. Otherwise
+both logarithms exceed $\beta$ by Lemma~\ref{lem:row-tests}.
+\end{definition}
+
+% PP 24_lists/1_extra.md#24_lists/1_extra::lem::extra_bounds
+\begin{lemma}\label{lem:extra-bounds}
+The number of extra factors on each side is one or two. We have
+\begin{equation*}
+  \begin{gathered}
+  U,V>0.8,\quad 2y+3.875U>4.1,\quad u>164/195,\quad
+  z-y<0.089,\quad z<\Lambda,\\
+  U_F-\Lambda<x .
+  \end{gathered}
+\end{equation*}
+
+On a side with five factors $U_F>0.84$. With four factors $G p_j$ we have
+\begin{equation*}
+  P_j>16/95,\qquad x+H+P_j>1+\log_n4 .
+\end{equation*}
+
+When $t_C=G p_4$ put $J=x+P_1+P_4$. Then $J>3.6/4.375$.
+\end{lemma}
+
+\begin{proof}
+\emph{All rows.} Use $U_F-\Lambda\Le1-y-P_3<0.4$ by
+Lemma~\ref{lem:small-powers}. Thus Lemma~\ref{lem:row-tests} leaves at most two
+extra factors. With five factors outside the small square case
+$U_F>1.5\sigma+2\beta>164/195$. For a small square $U_F>(3.1-8.5\beta)/2>0.84$,
+and on side $C$ we have $U>1.5(0.426)+2\alpha$.
+
+With four factors use Lemma~\ref{lem:four-cost}. Thus $2y+3.875U>4.1$ and
+$u>164/195=4.1/4.875$ since $U\Le u$. For $y>0.4555$ use $z\Le1-y$. Otherwise
+\begin{equation*}
+  z-y\Le(1-U)/2<0.5-(4.1-2y)/7.75<0.089,
+\end{equation*}
+by Lemma~\ref{lem:pair-cases}. Hence $z<0.5445<1.5\sigma<\Lambda$. Finally
+$u+P_3>164/195+\sigma/2>1$, giving the last bound on the extra product.
+
+\emph{Four factors.} Write $p$ for the least prime logarithm in $t_F$. Since
+$\Lambda<0.75$, the first expression of Lemma~\ref{lem:four-cost} is at most
+$2.5+9.5P_j$. When the least prime repeats we have $P_j=P_1=p$ and
+$\Lambda<x+P_j$, so the second expression is at most $2.5+9P_j$. This gives
+$P_j>16/95$. Also $x+H\Ge\Lambda+P_2$ and $U_F+p>1+\log_n4$.
+
+On side $C$ we have $U\Le J$, $x\Le J-2p$ and $4p\Le J$. Thus the two
+expressions are at most $0.5+3J+5.5p$ and $0.5+4J+p$, giving $4.1<0.5+4.375J$.
+\end{proof}
+
+\subsection{Bounds for two extra primes}
+
+Take Definition~\ref{def:extras}. When $t_F=Grs$ and $l>\beta$ we want the
+inequality $y+H+l>1$. In the few remaining cases the bounds below give an
+affordable cut. In each
+of the three tables expand $Df+A$ and divide the resulting constant by $D$.
+
+% PP 24_lists/2_estimates.md#24_lists/2_estimates::def::five_gaps
+Use $p=P_1$, $t=P_3$, $j=U-\Lambda$. On a side with two extra primes of
+logarithms $\beta<l\Le l'$ put
+\begin{equation*}
+  \begin{aligned}
+  (g_0,\ldots,g_3)&=(y-x,H-2p,t-H+p,L+2H+7.5p-4.1),\\
+  (g_4,\ldots,g_7)&=(l-\beta,l'-l,u-U,1-z-t-j),\\
+  (g_8,g_9,g_{10})&=(1-y-t-l-l',x+z-V,1+u-U-2z),\\
+  (g_{11},g_{12})&=(u+2U+7.5p-4.1,u+2U+7.5j-4.1),\\
+  g_{13}&=1-y-H-l .
+  \end{aligned}
+\end{equation*}
+
+Quantities independent of $l,l'$ are also used for small squares. The first
+eight are nonnegative in the stated range by Lemma~\ref{lem:pair-cases}. With
+$r,s$ on side $D$, $g_8,g_9,g_{10}$ are also nonnegative. We will specify when
+the last three are used.
+
+% PP 24_lists/2_estimates.md#24_lists/2_estimates::lem::five_c
+\begin{lemma}\label{lem:five-c}
+If $t_C=Grs$, we may require $y+H+l>1$ unless it is a small square. In both
+cases $l'<P_1$ and we may require $g_{11}>0$.
+\end{lemma}
+
+\begin{proof}
+Outside a small square suppose $g_{13}\Ge0$. Then
+\begin{equation*}
+  7.5p>3.1-2y-2H\Ge1.1+2l,\qquad p>0.185 .
+\end{equation*}
+
+As $0.75H+l\Le U/2\Le z\Le1-H/2-2l$, we have $l\Le(1-1.25H)/3<0.182<p$. Thus
+$r$ occurs at most twice. With $j=l+l'$ the table gives the cost bound
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$u+2U+8.5l$ & $212$ & $< 4.04$ & $703g_{0}+1016g_{1}+67g_{2}+262g_{3}+67g_{5}+229g_{6}+262g_{7}+1668g_{13}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+so cut $t_C$ on $r$ by part 1 of Lemma~\ref{lem:factors}, with second cost
+below $3+4(0.182)<4$.
+
+Now $y+t+l+l'\Le1$ and $y+H+l>1$ give $l'<H-t\Le p$. For a small square use
+$l'\Le\beta<p$. Hence $p_1$ occurs just once, and we can test it by part 1 of
+Lemma~\ref{lem:factors} at second cost below $3+3/4$. This gives $g_{11}>0$.
+All repetitions here and below use Lemma~\ref{lem:complement-count}.
+\end{proof}
+
+% PP 24_lists/2_estimates.md#24_lists/2_estimates::lem::five_d
+\begin{lemma}\label{lem:five-d}
+Suppose $t_D=Grs$. We can require $l'<P_1$, and also $l'<P_4$ if $t_C=Gp_4$.
+Either $y+H+l>1$ or $r=s$.
+
+If $l>\beta$ and $y+H+l\Le1$, we can further require
+\begin{equation*}
+  l\Le1/6,\qquad z<l+H,\qquad
+  (x+z)+(y+z)+y+P_3+8.5l<4 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For a small square $l=l'\Le\beta$ gives the result by
+Lemma~\ref{lem:extra-bounds}. Assume henceforth $l>\beta$, so $V=H+t+l+l'$.
+
+\textup{(1)} \emph{Comparing the extra primes.} When $t_C=Gp_4$ and the first
+alternative of Lemma~\ref{lem:four-cost} holds, $j=P_4$ and $g_{11},g_{12}>0$.
+The following bound uses no assumption about $g_{13}$.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$l'-j$ & $3270$ & $< 0$ & $1635g_{0}+2250g_{1}+2415g_{2}+3270g_{4}+2580g_{8}+690g_{9}+345g_{10}+278g_{11}+322g_{12}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+If only the second alternative holds, $P_4=p$ and $U\Le x+H$. Then $g_{13}\Ge0$
+would give
+\begin{equation*}
+  4.1<u+3U+3p\Le5y+4.5H\Le4.75-4.5\beta<4.1 .
+\end{equation*}
+
+When $g_{13}<0$, we have $l'<H-t\Le p$ as at $C$, proving the remaining
+assertions in this case.
+
+\textup{(2)} \emph{When the desired inequality fails.} Now $g_{13}\Ge0$ and
+$p>0.185$ as in Lemma~\ref{lem:five-c}. We have $g_{11}>0$, either from step 1
+or from Lemma~\ref{lem:five-c} when $t_C$ has five factors. Thus a single table
+applies to both cases.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$l$ & $54$ & $\Le 1/6$ & $21g_{0}+40g_{1}+5g_{2}+7g_{3}+5g_{5}+5g_{9}+6g_{10}+3g_{11}+44g_{13}$ \\
+$z-l-H$ & $39$ & $< 0$ & $23g_{0}+60g_{1}+85g_{4}+25g_{7}+7g_{10}+16g_{11}+46g_{13}$ \\
+$x+z+2V+7.5l$ & $758$ & $< 4.08$ & $3717g_{0}+3960g_{1}+525g_{3}+675g_{8}+841g_{9}+1062g_{10}+531g_{11}+5685g_{13}$ \\
+$x+2y+2z+t+8.5l$ & $386$ & $< 4$ & $1171g_{0}+1830g_{1}+167g_{3}+386g_{5}+345g_{7}+386g_{8}+297g_{10}+321g_{11}+2509g_{13}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+Hence $l<p$. If $r<s$, cut $t_D$ on $r$ by part 1 of Lemma~\ref{lem:factors}
+using the third row, with second cost below $3+3/6$. Thus $l'=l<p$, and the
+other rows give the retained bounds.
+\end{proof}
+
+\subsection{Entries at the third set}
+
+We need the two mixed lists meeting $E$. The list at $C$ will consist of
+divisors of $t_C$. At $D$ one small factor may remain, and we keep it as a
+weight in sums.
+
+% PP 24_lists/3_weights.md#24_lists/3_weights::def::weighted
+\begin{definition}\label{def:weighted}
+For $F=C,D$ write an actual parameter $w_0$ between $F,E$ as
+\begin{equation*}
+  w_0=wd,\qquad w=\gcd(w_0,t_F).
+\end{equation*}
+
+Use the name entry for $w$ and weight for $d$. In sums of parameters and signed
+sums we may count $w$ with multiplicity $d$ in the direction of the actual
+color. Write $K_c$ for the least common multiple of the entries between $D,E$.
+The gcd of the entries in each list is one since the actual parameters have gcd
+one.
+\end{definition}
+
+% PP 24_lists/3_weights.md#24_lists/3_weights::lem::weights
+\begin{lemma}\label{lem:weights}
+We may require $d=1$ throughout the list between $C,E$, and between $D,E$
+except possibly when $t_D$ has four factors and $V\Le0.84$. Then
+$d<n^{0.1445}$ and $\gcd(d,t_D)=1$. In all cases
+\begin{equation*}
+  w\Le n^{1-y},\qquad t_F/w\Le n^{1-y}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+At $C$ apply Lemma~\ref{lem:other-rows} with $V_0\Le(1-U)/2<0.1$. At $D$ use
+\begin{equation*}
+  V_0=(1+z-y-V)/2<(1.089-V)/2,
+\end{equation*}
+by Lemma~\ref{lem:extra-bounds}. For $V>0.84$ this is below $0.1245<\alpha$.
+All primes of both tracked degrees exceed $n^\alpha$. Thus the indicated cuts
+are available. For $V\Le0.84$ we have four factors and $V_0<0.1445<\beta$, so
+$\gcd(d,t_D)=1$. The last bounds use $w\Le w_0\Le c$ and $(t_F/w)qd\Le n$ by
+Lemma~\ref{lem:mixed-rows}.
+
+When comparing $t_F$ with this row in Lemma~\ref{lem:mixed-rows} the summand is
+exactly $d$ times the one for cofactor $w$. For another degree $t$, use the
+actual $wd$ in the gcd. In particular $d$ cannot cancel any prime above
+$n^\beta$ in $t$.
+\end{proof}
+
+% PP 24_lists/3_weights.md#24_lists/3_weights::lem::list_shapes
+\begin{lemma}\label{lem:list-shapes}
+If $t_F=Gp_j$, all entries at this side have two prime factors. If $t_F=Grs$,
+we can require
+\begin{equation*}
+  w=h_i\quad\text{or}\quad w=rsp_i,
+\end{equation*}
+for some $i$. On side $C$ in the latter case we can exclude $rsp_i$ altogether.
+\end{lemma}
+
+\begin{proof}
+\emph{Four factors.} Any three factors have product greater than $n^{1-y}$.
+Indeed $y+\Lambda>1$, and $x+H+P_j>1$ by Lemma~\ref{lem:extra-bounds}. Apply
+Lemma~\ref{lem:weights} to $w$ and $t_F/w$.
+
+\emph{Five factors.} Use Lemma~\ref{lem:five-c} and Lemma~\ref{lem:five-d}. We
+have $s<p_1$. The two complementary divisors $w,t_F/w$ must each contain at
+least one of $p_1,p_2,p_3$ since $z<\Lambda$ and $y+\Lambda>1$. If $y+H+l>1$,
+the divisor with two main primes cannot also contain an extra factor.
+
+Otherwise $r=s$ and $l\Le1/6$. Cut all entries containing exactly one copy of
+$r$. In a period with fixed $t_F$ there are boundedly many values of $w$, and
+the actual weight is one. Cuts at the same value are disjoint. The row exponent
+is $B=Z+\log_n w$ and the target has size $bc$. By Lemma~\ref{lem:factors} and
+Lemma~\ref{lem:complement-count} the two totals are at most
+\begin{equation*}
+  T+y+z+B+7.5l,\qquad T+y+z+B+3l .
+\end{equation*}
+
+The second is at most $3+3/6$, and the first fits when $l\Le\beta$. For
+$l>\beta$ only $D$ occurs by Lemma~\ref{lem:five-c}. Then $z<l+H$ by
+Lemma~\ref{lem:five-d}, so $B\Le y+l+P_3$. The last bound of
+Lemma~\ref{lem:five-d} gives the ordinary cost. This leaves the two copies
+together. They cannot lie with two main primes since $y+H+2\alpha>1$.
+
+\emph{The first source.} If $rsp_i$ occurs at $C$, then $l+l'+P_i\Le y$ and
+$z+P_3+l+l'\Le1$. Thus $H+2(l+l')\Le1$, excluding a small square by
+Lemma~\ref{lem:row-tests}. Otherwise $l\Le(1-H)/4<0.159$. Cut $t_C$ on $r$ by
+part 1 of Lemma~\ref{lem:factors}, using $s<p_1$. The ordinary bound is
+\begin{equation*}
+  u+2U+8.5l\Le2+2H+8.5l\Le4+0.5l<4.1,
+\end{equation*}
+and the second bound is at most $3+4(0.159)<4$.
+\end{proof}
+
+\subsection{Divisibility on the source side}
+
+Assume Definition~\ref{def:weighted} and Lemma~\ref{lem:list-shapes}. At $C$
+use $G_b$ and keep $K_c$ from
+Definition~\ref{def:weighted} at $D$. Here the subscript refers to the sum of
+the actual parameters.
+
+% PP 24_lists/4_local.md#24_lists/4_local::lem::five_margin
+\begin{lemma}\label{lem:five-margin}
+Whenever $t_F=Grs$ we have
+\begin{equation*}
+  U_F+P_2>1.0003 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+If $l>0.135$, use $\Lambda+P_2\Ge2H$ and $2\sigma+0.27>1.0003$. Otherwise the
+small square test of Lemma~\ref{lem:row-tests} gives $U_F>(3.1-8.5l)/2>0.976$,
+and $P_2>\sigma/2$.
+\end{proof}
+
+% PP 24_lists/4_local.md#24_lists/4_local::lem::local_list
+\begin{lemma}\label{lem:local-list}
+We may require every partner nonmultiple at $C$ to be divisible by
+$\operatorname{lcm}(G,G_b)$ and every partner nonmultiple at $D$ to be
+divisible by $\operatorname{lcm}(G,K_c)$.
+\end{lemma}
+
+\begin{proof}
+Each such degree $t=n^B$ is divisible by $G$ by Proposition~\ref{prop:divides}.
+Suppose an entry $w$ at this side does not divide it.
+
+\emph{Four factors.} For $t_F=Gp_j$, the entry must contain the extra copy of
+$p_j$ by Lemma~\ref{lem:list-shapes}. After cancelling the gcd of $t$ and $wd$,
+a copy of $p_j$ remains in the latter and at least two factors of $G$ in the
+former. Indeed $w$ has just two factors, and the weight is prime to all these
+primes by Lemma~\ref{lem:weights}. This includes a repeated prime $p_j$. Thus
+Lemma~\ref{lem:mixed-rows} gives $Z+H+P_j\Le1$, contrary to
+Lemma~\ref{lem:extra-bounds}.
+
+\emph{Five factors.} The entry must be $rsp_i$ and has weight one. After
+cancellation at least the two primes of $h_i$ remain on the side of $t$. Hence
+$Z+H+l\Le1$. By Lemma~\ref{lem:five-d} we are at $D$ with $r=s$, $l\Le1/6$.
+Since $y+H+2\alpha>1$, $t$ contains exactly one copy of $r$, giving
+\begin{equation*}
+  B\Le1-Z+P_i\Le1-P_2<0.818 .
+\end{equation*}
+
+Thus $t<t_F$ by Lemma~\ref{lem:five-margin}.
+
+When a failure exists a smallest partner nonmultiple is also a failure, since
+all successes have degree divisible by $t_F$. Cut that minimum on $r$ with
+ordinary and second totals at most
+\begin{equation*}
+  1+2(0.818)+7.5/6<4.1,\qquad 1+2(0.818)+3/6<4 .
+\end{equation*}
+
+Indeed while the main values are fixed, a partner nonmultiple leaves only
+nonmultiples on these returns since $qG>n$. After a cut the minimum at least
+halves. Apply Lemma~\ref{lem:complement-count} for changes of the main list. We
+retain the previous tracked row separately and never restart it simply because
+the minimum changes.
+\end{proof}
+
+% PP 24_lists/4_local.md#24_lists/4_local::prop::third_list
+\begin{proposition}\label{prop:third-list}
+We may require every entry between $C,E$ to have exactly two prime factors,
+each above $n^\beta$, and to divide $t_C$ with weight one. Moreover $G_b$ has
+three or four factors. In the case of three, all three pairwise products of
+distinct primes occur. We have the following additional conclusions.
+\begin{enumerate}
+\item If $G$ has at least four factors, $G=t_C$ has four and is a product of
+two coprime main parameters.
+\item If $G$ has three factors, Definition~\ref{def:extras},
+Lemma~\ref{lem:extra-bounds}, Lemma~\ref{lem:weights},
+Lemma~\ref{lem:list-shapes} and Lemma~\ref{lem:local-list} apply. When $t_C$
+has five factors, $G_b=G$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(1)} \emph{At least four factors.} Apply Lemma~\ref{lem:coprime-four}
+and Lemma~\ref{lem:coprime-list}.
+
+\textup{(2)} \emph{Three factors.} Apply Proposition~\ref{prop:no-three-rows},
+Lemma~\ref{lem:extra-bounds}, Lemma~\ref{lem:weights},
+Lemma~\ref{lem:list-shapes} and Lemma~\ref{lem:local-list}. For $t_C=Grs$ only
+the $h_i$ remain in the list of sum $b$, and all occur by its gcd. In the other
+cases three or four factors and the pairwise product description follow from
+the gcd as in Lemma~\ref{lem:pair-cases}.
+\end{proof}
+
+\subsection{Divisibility at the third source}
+
+Use Proposition~\ref{prop:third-list}. The remaining test at $E$ concerns the
+entries from $C$ to $E$. When $G$ has three factors we also test all three
+internal cells. We first handle a nonmultiple with only two factors.
+
+% PP 25_third/1_exception.md#25_third/1_exception::def::last_cells
+\begin{definition}\label{def:last-cells}
+At a source of index $q=n^Z$ examine nonmultiples of degree $t=n^B$ in the
+following cells, omitting the diagonal. The last column is the least common
+multiple of the list used at the source.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+When & Source and target & List & $K$ \\
+\midrule
+Always & $E,E'$ & $C,E$ & $G_b$ \\
+$G$ has three factors & $E,E$ & $C,E$ & $G_b$ \\
+$G$ has three factors & $C,C$ and $D,D$ & $C,D$ & $G$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If $t_C$ has four factors, let $p$ be the least prime logarithm in $t_C$. When
+$t_C$ has five, let $p=P_1$. Every entry used here has two prime factors, both
+of logarithm at least $p>\beta$.
+\end{definition}
+
+% PP 25_third/1_exception.md#25_third/1_exception::lem::missing_entry
+\begin{lemma}\label{lem:missing-entry}
+Each $t$ has $B>\kappa$ and contains at least two different primes of $K$.
+Whenever $K\nmid t$, choose an entry $rs\nmid t$ with $r=\gcd(t,rs)$. Then
+$r,s$ are prime, possibly equal. Put $R=\log_n r$, $S=\log_n s$. We have
+\begin{equation*}
+  B-R\Le1-Z-S .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+All entries divide $t_C$ by Proposition~\ref{prop:third-list} and
+Proposition~\ref{prop:divides}. With five factors at $C$ all entries are main
+values by Lemma~\ref{lem:list-shapes} and the gcd condition. Thus the
+definition of $p$ works. Each examined degree shares a prime with each entry by
+Lemma~\ref{lem:short-rows} and Lemma~\ref{lem:mixed-rows}. Use the gcd of the
+list. In the indicated comparison $(t/r)qs\Le n$, proving the bound.
+\end{proof}
+
+% PP 25_third/1_exception.md#25_third/1_exception::def::exception
+\begin{definition}\label{def:exception}
+Suppose an examined $t$ has only two factors. Write $t=fg$ with different
+primes and put $A=\log_n f$, $J=\log_n g$.
+\end{definition}
+
+% PP 25_third/1_exception.md#25_third/1_exception::lem::exception_source
+\begin{lemma}\label{lem:exception-source}
+In this case
+\begin{equation*}
+  G=G_b=t_C,\qquad U>0.8907 ,
+\end{equation*}
+and $fg$ divides all nonmultiples between $E,E'$.
+\end{lemma}
+
+\begin{proof}
+\emph{The list.} By Lemma~\ref{lem:missing-entry}, $fg\mid K$. A list of three
+pairwise products is impossible, since then $fg$ itself is an entry at most
+$b<\sqrt n$. Hence we are at $E$ with $K=G_b=t_C$ of four factors by
+Proposition~\ref{prop:third-list}.
+
+If $G$ has three factors then one of $f,g$ is the extra prime $p_4$ outside
+$G$, since two main primes have product below $a$. Thus $U\Ge B+H$, giving
+$z+B\Le1$ by Lemma~\ref{lem:pair-cases}. Yet that lemma gives
+\begin{equation*}
+  4.1<L+2H+7.5P_1\Le4(1-\kappa)+5.75H,\qquad H>0.392 .
+\end{equation*}
+
+Then $U>\kappa+0.392>2-2\kappa>2z$, impossible. Hence $G=t_C$ and $t$ occurs in
+the partner cell.
+
+\emph{The size.} We have $U\Ge B+2p$. Use Lemma~\ref{lem:row-tests}. In the
+first alternative of Lemma~\ref{lem:four-cost}, take $p\Le(U-\kappa)/2$. In the
+second $2p>\sigma_0$, since the square is a main parameter by
+Lemma~\ref{lem:coprime-four}. Thus
+\begin{equation*}
+  U>\min\{(3.1+3.75\kappa)/5.75,\kappa+\sigma_0\}=2356/2645>0.8907 .
+\end{equation*}
+
+\emph{Other nonmultiples.} If another nonmultiple $t'$ misses $fg$, exchange
+$f,g$ so that $f\nmid t'$. As $t,t'$ share a prime, $g\mid t'$. Take an entry
+$fr$ of the list at $E$. Then $r\ne f,g$ since it must meet $t'$ and $fg>b$.
+Thus $r\mid t'$.
+
+Since $\gcd(t',afr)=r$ and $gr\mid t'$, comparison with $afr$ gives $afg\Le
+af(t'/r)\Le n$ and
+\begin{equation*}
+  \kappa<\log_n t'\Le1-x+y-2A\Le1.5-B-A-p .
+\end{equation*}
+
+Indeed $J+p\Le x$ since $g$ occurs in a main parameter. Now $x\Le1-B$ gives
+$A\Ge2B-1+p$, whence $p<1.25-2\kappa$. This excludes a repeated least prime as
+$2(1.25-2\kappa)<\sigma_0$.
+
+Since $G$ is a product of two coprime main parameters, $U\Le2x$. Only the first
+alternative of Lemma~\ref{lem:four-cost} is left, giving the contradiction
+\begin{equation*}
+  4.1<u+\delta+2U+7.5p
+  \Le0.5+5(1-\kappa)+7.5(1.25-2\kappa)=4.1-7/920 .
+\end{equation*}
+\end{proof}
+
+\subsection{The cells needed for the exceptional degree}
+
+Under Definition~\ref{def:exception} we return to sources $C,D$ and all sets of
+their respective indices. A degree $fg$ may be too costly to cut directly. We
+separate this one value from the others.
+
+% PP 25_third/2_cost.md#25_third/2_cost::lem::exception_sizes
+\begin{lemma}\label{lem:exception-sizes}
+In the notation of Lemma~\ref{lem:exception-source},
+\begin{equation*}
+  \begin{gathered}
+  0.8907<U<0.922,\qquad x>0.445,\quad z<0.528,\quad p>0.1675,\\
+  0.245<A,J<0.294 .
+  \end{gathered}
+\end{equation*}
+
+The two remaining factors of $G$ both have logarithm below $0.216$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:common-moduli} with $H_b=H_c=G$, $H_a=fg$ and a smallest
+main parameter. By Lemma~\ref{lem:exception-source},
+\begin{equation*}
+  U+B\Le1+H+\log_n3,\qquad H\Le U/2,\qquad
+  U\Le2-2\kappa+o(1).
+\end{equation*}
+
+Thus $U<0.922$, $x\Ge U/2>0.445$, and $4z\Le3-U$ by Lemma~\ref{lem:pair-cases}
+and $u\Le2-2z$.
+
+If Lemma~\ref{lem:row-tests} gives the first alternative of
+Lemma~\ref{lem:four-cost},
+\begin{equation*}
+  p>(3.1-2U)/7.5\Ge(3.1-4+4\kappa)/7.5-o(1)>0.1675 .
+\end{equation*}
+
+Otherwise $2p>\sigma_0$. The two remaining logarithms sum to $U-B$ and each is
+below $2-3\kappa-0.1675+o(1)<0.216$. The two coprime main parameters giving $G$
+must contain one each of $f,g$ since $fg>a$. Each has logarithm at most
+$U-H\Le1-B+o(1)$. Thus $A,J<1-\kappa-0.1675+o(1)<0.294$ and $A+J>\kappa$ gives
+both lower bounds.
+\end{proof}
+
+% PP 25_third/2_cost.md#25_third/2_cost::lem::exception_cuts
+\begin{lemma}\label{lem:exception-cuts}
+For each $F=C,D$ and every target of its index $q$ we can require all
+nonmatching nonmultiples to equal $fg$ or to be divisible by $G$.
+\end{lemma}
+
+\begin{proof}
+\emph{Sizes.} A degree $t'=n^{B'}$ to be cut has $B'>0.5$ by
+Lemma~\ref{lem:short-rows}. It meets all main parameters and thus contains at
+least two different primes of $G$. For any main value $rs\nmid t'$ with
+$r=\gcd(t',rs)$, Lemma~\ref{lem:mixed-rows} gives
+\begin{equation*}
+  B'<1-0.445+0.294-0.1675<0.682,\qquad B'-R<0.388 .
+\end{equation*}
+
+\emph{Counting the cuts.} Fix $t_C=G$, the set of distinct main values, the
+cell, a dyadic interval for $t'$ and two different primes $r_1,r_2$ in $G$
+dividing $t'$. After fixing $t_C$ the choices other than the cell cost
+logarithmic factors. Consider just the cuts in this group, and the state before
+its last cut.
+
+In that state all nonmatching nonmultiples smaller than $G$ miss some main
+value. For a fixed missed $rs$ and choice of $r$ as above, their total degree
+is at most $nr/(qs)<n^{0.682}$ by summation in Lemma~\ref{lem:mixed-rows}. Thus
+there are $O(n^{0.182})$ such rows, and at most one matching.
+
+The maximal cut colors in the group are disjoint. Inside any one of them the
+cut colors form a chain by containment, since two disjoint descendants cannot
+both remain in the same dyadic interval. Each successive difference in the
+chain has positive degree divisible by $r_1r_2$ and smaller than $q r_1r_2$
+because
+\begin{equation*}
+  n^{0.682}<n^{0.445+2(0.1675)}<q r_1 r_2 .
+\end{equation*}
+
+So each difference must contain a nonmultiple at the last state. The smallest
+color of each chain also contains a nonmultiple there. These parts are all
+disjoint and smaller than $G$, so the number of cuts in the group is
+$O(n^{0.182})$.
+
+\emph{Costs.} Add $\delta<0.055$ for changes of $t_C$ by
+Lemma~\ref{lem:tracking} and one for the source times number of targets. The
+total charge before cutting is below $1.237$. For two factors, both divide $G$
+and the pair differs from $fg$. Thus $B'<0.510$ and the lesser logarithm is
+below $0.216$. For three factors the least logarithm is below $0.388/2=0.194$.
+Apply Lemma~\ref{lem:factors} in these two cases and Lemma~\ref{lem:power-cost}
+for four or more. The ordinary total is bounded by
+\begin{equation*}
+  1.237+\max\{2(0.510)+7.5(0.216),2(0.682)+7.5(0.194),
+  3(0.682)+3(0.194),4.125(0.682)\}<4.1 .
+\end{equation*}
+
+The second cost is at most $1.237+\max\{2(0.510)+3(0.216),3(0.682)\}<4$.
+\end{proof}
+
+\subsection{Counting the exceptional degree}
+
+The error from a matching can be handled in the same congruence as the
+diagonal. Use Lemma~\ref{lem:exception-cuts} at both sources.
+
+% PP 25_third/3_count.md#25_third/3_count::prop::no_exception
+\begin{proposition}\label{prop:no-exception}
+Within the local budget, every degree examined in
+Definition~\ref{def:last-cells} has at least three factors.
+\end{proposition}
+
+\begin{proof}
+Suppose Definition~\ref{def:exception} holds. Apply
+Lemma~\ref{lem:exception-source}, Lemma~\ref{lem:exception-sizes} and
+Lemma~\ref{lem:exception-cuts}.
+
+\emph{The count modulo the index.} Fix $F=C$ or $D$ of index $q$ and write
+$T_q=ad$ where $d$ is the other index in $\{b,c\}$. In a cell to a target of
+the same index let $e$ count matchings, including the diagonal. Let $m_0$ count
+degrees equal to $fg$ and let $iG$ be the sum of all other nonmatching
+nonmultiples. At the partner $e=m_0=0$ and the sum is $i_*G$, with $i_*>0$ by
+Proposition~\ref{prop:divides}. Thus
+\begin{equation*}
+  T_q\equiv i_*G\equiv e+m_0fg+iG,\qquad d_q i_*G\equiv1\bmod q,
+\end{equation*}
+by Lemma~\ref{lem:unique}. With $g_0=G/(fg)$ we obtain
+\begin{equation*}
+  g_0(i-i_*+e d_q i_*)+m_0\equiv0\bmod q .
+\end{equation*}
+
+By Lemma~\ref{lem:negative-choice} and Lemma~\ref{lem:signs}, $|d_q|<2q/a$. The
+absolute value on the left is at most
+\begin{equation*}
+  (3+2q/a)T_q/(fg)\Le5qd/(fg)=o(q),
+\end{equation*}
+since $z<0.528<\kappa$. Thus $g_0\mid m_0$. Take a main parameter $fr$.
+Comparing $qfr$ with all degrees $fg$ by Lemma~\ref{lem:mixed-rows} gives
+\begin{equation*}
+  m_0\Le n/(qgr)<n^{1-0.445-0.245-0.1675}<n^{0.335}<g_0 .
+\end{equation*}
+
+Hence $m_0=0$.
+
+\emph{The signs.} If $d_a=1$, choose $q$ with $d_q=-j\Le-3$ by
+Lemma~\ref{lem:negative-choice}. Apply Lemma~\ref{lem:negative-total} with
+divisor $G$. Since the target sets are disjoint,
+\begin{equation*}
+  I\Le n/G,\qquad jI^2/q\Le 2n^{2-x-2U}=o(1),
+\end{equation*}
+by Lemma~\ref{lem:exception-sizes}. This contradicts $j\Ge3$.
+
+If $d_a<0$, both other coefficients are one. Their direction tests pass by
+Lemma~\ref{lem:positive-test} since $qG>n$. But $x>0.445$ gives
+$x+4u\Ge9x>4.005$, contradicting Lemma~\ref{lem:positives}.
+\end{proof}
+
+\subsection{Bounds for a failure of divisibility}
+
+Assume Proposition~\ref{prop:no-exception}. We estimate the size and least
+prime of a degree missing a required factor. We use these estimates in a
+test with a fixed threshold even when the lists change.
+
+% PP 25_third/4_failures.md#25_third/4_failures::lem::least_size
+\begin{lemma}\label{lem:least-size}
+In the notation of Definition~\ref{def:last-cells} we have $x+2p>0.76$.
+\end{lemma}
+
+\begin{proof}
+If a prime of logarithm $p$ occurs singly in a main entry, then $3x+7.5p>2.6$
+by Lemma~\ref{lem:factor-test}. The same holds if it lies outside $G$. Indeed
+in this case $t_C$ has four factors with this prime occurring just once. Use
+Lemma~\ref{lem:row-tests} and the first alternative of
+Lemma~\ref{lem:four-cost} with $T_0\Le x+0.5$, $U\Le x+0.5$.
+
+Otherwise its square is a main entry. By Proposition~\ref{prop:semiprime-test}
+we have
+\begin{equation*}
+  2p>\min\{0.390,(2.6-x)/5.75,(2.1-x)/4.5\}.
+\end{equation*}
+
+After adding $x$ the three bounds, and also $x+2(2.6-3x)/7.5$, are increasing
+and exceed $0.76$ at $x=21/55$.
+\end{proof}
+
+% PP 25_third/4_failures.md#25_third/4_failures::lem::failure_sizes
+\begin{lemma}\label{lem:failure-sizes}
+Take $t=n^B$ with $K\nmid t$, and let $l$ be the logarithm of its least prime.
+Write $k$ for the logarithm of the least prime of $K$. Put $T_0=1.5-x$.
+\begin{enumerate}
+\item If some missed entry $rs$ as in Lemma~\ref{lem:missing-entry} has $r\mid
+G$, then $B\Le1-p-k\Le1-2p<0.707$. When $k>0.2$ we have $B<0.654$.
+\item Otherwise take any missed entry $rs$ with $r=\gcd(t,rs)$. Then $r=p_4$,
+$s\mid G$, $K=t_C$ has four factors, $B<0.731$ and
+\begin{equation*}
+  t=(G/s)p_4 d,\qquad 0\Le\log_n d<0.0704,
+\end{equation*}
+with $G$ of three factors and $d$ prime to $t_C$.
+
+\end{enumerate}
+In either case, for $t$ of exactly three factors,
+\begin{equation*}
+  T_0+2B+7.5l<4.08 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{A shared main prime.} In the first case $R\Le x-p$ since $r$
+occurs in a main entry. Use $S\Ge k$ and Lemma~\ref{lem:missing-entry}. For
+three factors $2l\Le B-R\Le1-x-p$, so by Lemma~\ref{lem:least-size}
+\begin{equation*}
+  T_0+2B+7.5l\Le7.25-4.75x-7.75p
+  <7.25-0.875(0.38)-3.875(0.76)<4 .
+\end{equation*}
+
+\textup{(2)} \emph{A shared prime outside $G$.} In the second case take a
+missed entry $rs$. By Proposition~\ref{prop:third-list} this is possible only
+at $E$ with $t_C=Gp_4$, $r=p_4$ outside $G$ and $s\mid G$ missing from $t$.
+Some entry omits $r$ by the gcd condition. It divides $t$ by the case
+assumption and thus must be $G/s$.
+
+Hence $K=t_C$ and $(G/s)r\mid t$. Substitute $t=(G/s)rd$ in $(t/r)as\Le
+n$ to get $aGd\Le n$. Thus
+\begin{equation*}
+  \log_n d\Le1-x-\Lambda<1-21/55-1.5\sigma<0.0704<\beta .
+\end{equation*}
+
+By Lemma~\ref{lem:factor-test} on $p_1$ we have $7.5P_1>2.6-3x$. Since $R+S\Le
+y$,
+\begin{equation*}
+  B\Le1.5-x-2P_1<1.5-x-2(2.6-3x)/7.5<0.731 .
+\end{equation*}
+
+\emph{Three factors in the second case.} Now $d=1$ and $l\Le P_2$ since $G/s$
+is present. We have
+\begin{equation*}
+  2P_2\Le P_2+P_3\Le\min(x,1-x-P_1),
+\end{equation*}
+by $aG\Le n$. With $P=(2.6-3x)/7.5$ we get
+\begin{equation*}
+  T_0+2B+7.5l\Le4.5-3x-4P+3.75\min(x,1-x-P)\Le391/96 .
+\end{equation*}
+
+The first affine expression increases, the second decreases, and they meet at
+$x=49/120$.
+\end{proof}
+
+\subsection{Fixed thresholds for three tests}
+
+The bound for one cut must also hold for later descendants. The tests below use
+only the number of factors of $K$ and the size of its least prime to choose the
+threshold. They can continue after the parameters have changed.
+
+% PP 25_third/5_thresholds.md#25_third/5_thresholds::prop::third_divides
+\begin{proposition}\label{prop:third-divides}
+We can require $K\mid t$ throughout Definition~\ref{def:last-cells}. Thus $G_b$
+divides every partner nonmultiple at $E$. When $G$ has three factors the
+internal nonmultiples at $C,D,E$ are divisible by $G,G,G_b$ respectively.
+\end{proposition}
+
+\begin{proof}
+Restore Proposition~\ref{prop:no-exception}. Use Lemma~\ref{lem:many-chains}
+with three separate histories per cell. At the first failure in a class of
+returns, start cutting nonmultiples with $B$ at most the specified threshold.
+At later returns of this class continue the test below the same threshold,
+including equality. Let $k$ be as in Lemma~\ref{lem:failure-sizes}.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cc@{}}
+\toprule
+Class & Threshold \\
+\midrule
+$K$ has four factors & $0.731$ \\
+$K$ has three factors and $k>0.2$ & $0.654$ \\
+$K$ has three factors and $k\Le0.2$ & $0.707$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every failure is included by Lemma~\ref{lem:failure-sizes}. Even if the current
+$K$ divides a descendant, the following bounds cover its cut. The charge for
+source and repetitions is at most $T_0=1.5-x<1.12$ since $Z\Ge x$. Every degree
+has at least three factors and is not a prime power.
+
+\emph{Three factors.} Use part 2 of Lemma~\ref{lem:factors} on the least prime
+with logarithm $l$. Its multiplicity is at most two. The term with $3B$ costs
+at most $1.12+4(0.731)<4.1$, using $3l\Le B$. The other term is below $4.08$ at
+a failure by Lemma~\ref{lem:failure-sizes}. If $K\mid t$, only the last two
+classes occur. The ordinary bounds for the other term in these classes are
+\begin{equation*}
+  1.12+4.5(0.654)<4.1,\qquad 1.12+2(0.707)+7.5(0.2)<4.1,
+\end{equation*}
+since $l\Le k$.
+
+\emph{At least four factors.} For $B\Le0.707$ apply Lemma~\ref{lem:power-cost}
+with total $1.12+4.125(0.707)<4.1$. For $B>0.707$ only the first class occurs
+and $K=t_C$ since $K\mid t_C$ and $t_C$ has four factors whenever $K$ does. By
+Lemma~\ref{lem:coprime-four} or Lemma~\ref{lem:extra-bounds} we have
+$B\Le0.731<U$. Thus we have a failure of the second kind in
+Lemma~\ref{lem:failure-sizes}. Then $d>1$. Cut on a prime of $d$ with full
+multiplicity at ordinary total at most
+\begin{equation*}
+  1.12+2(0.731)+7.5(0.0704)<4.1 .
+\end{equation*}
+
+All second costs are at most $1.12+3(0.731)<4$. The thresholds stay fixed on
+their respective subsequences, which proves the total bound.
+\end{proof}

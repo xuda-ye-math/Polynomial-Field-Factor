@@ -1,0 +1,469 @@
+\section{Auxiliary fields and balanced splitting}\label{sec:fields}
+
+An orientation of the roots must be computed in the algebra of
+ordered pairs. In odd characteristic we raise the difference of
+the roots to the odd part of the group order. The top digit of its
+exponent in the $2$-primary subgroup distinguishes the two orders
+of the pair. The same digit calculation for an odd prime will
+give consistent choices of roots for the divisor calculations. All
+coordinates use a single table constructed over the input field.
+
+\subsection{Extracting roots of powers}
+
+Let $K$ have order $p^h$ in a monic tower, and let the other variables form a
+family of copies of $K$. Let $w$ be the full absolute
+dimension. The required value at a coordinate will depend only on the input
+there and on common field data.
+
+% PP 1_arithmetic/5_powers.md#1_arithmetic/5_powers::def::primary
+\begin{definition}\label{def:primary}
+For a prime $\ell\mid p^h-1$, set
+\begin{equation*}
+  s=v_\ell(p^h-1),\qquad T=(p^h-1)/\ell^s.
+\end{equation*}
+
+The \emph{primary data} consist of the field, $\ell$, and an element $u$ of
+order $\ell^s$. We
+call $x^T$ the cofactor power. On $K^\times$ this homomorphism has image
+$\langle u\rangle$ and is an automorphism on that subgroup.
+\end{definition}
+
+% PP 1_arithmetic/5_powers.md#1_arithmetic/5_powers::lem::cofactor
+\begin{lemma}\label{lem:cofactor}
+Given a unit $x$ in the family, compute $T\bmod\ell$ and the powers $x^T$ and
+$x^{\lfloor T/\ell\rfloor}$ in $\widetilde O_\delta(\ell w^{1+\delta}M^2)$
+bits. The generator is unnecessary for these computations.
+\end{lemma}
+
+\begin{proof}
+\emph{Factor the exponent.} For odd $\ell$ take $f$ to be the order of $p$
+modulo $\ell$. For $\ell=2$ use $f=2$ if $h$ is even and $f=1$ otherwise. Write
+$h=f\ell^a b$ with $\ell\nmid b$, $Q=p^f$ and $s_0=v_\ell(Q-1)$.
+
+Then $s=s_0+a$. Indeed, a power prime to $\ell$ preserves the valuation of
+$Q-1$, and the $\ell$th power increases it by one by binomial expansion. In the
+even prime case where this step occurs, $Q\equiv1\bmod4$. With the sums of
+Lemma~\ref{lem:sums},
+\begin{equation*}
+  T=\frac{Q-1}{\ell^{s_0}}
+  \prod_{i=0}^{a-1}\frac{S_\ell(Q^{\ell^i})}{\ell}
+  \cdot S_b(Q^{\ell^a}).
+\end{equation*}
+
+The first factor has $O(\ell M)$ bits. Obtain $s_0$ by binary search with fast
+integer arithmetic. The construction also gives $s=O(\ell M+\log h)$.
+
+\emph{Individual quotients.} For $X=Q^{\ell^i}$ write
+$J=(X-1)/\ell=((Q-1)/\ell)S_{\ell^i}(Q)$. The last factor has quotient $\lfloor
+b/\ell\rfloor+JH_b(X)$ and remainder $b\bmod\ell$ at $i=a$. An intermediate
+factor is $1+JH_\ell(X)$. For odd $\ell$ its remainder is one and its quotient
+is
+\begin{equation*}
+  J\Bigl(\frac{\ell-1}{2}+J\frac{H_\ell(X)-H_\ell(1)}{X-1}\Bigr).
+\end{equation*}
+
+Indeed $H_\ell(1)=\ell(\ell-1)/2$. The divided difference has $O(\ell)$
+coefficients of size $O(\ell^2)$, obtained by suffix sums. Evaluate it as an
+exponent by Horner's rule, using Lemma~\ref{lem:Frobenius} for multiplication
+of the exponent by $X$. For $\ell=2$ the intermediate quotient is
+$(X-1)/4=((Q-1)/4)S_{2^i}(Q)$ and the remainder is one.
+
+\emph{Products.} Write $A=\ell A'+a_0$ and $B=\ell B'+b_0$ with least
+nonnegative remainders. Then
+\begin{equation*}
+  \lfloor AB/\ell\rfloor=B A'+a_0B'+\lfloor a_0b_0/\ell\rfloor.
+\end{equation*}
+
+Append one new factor $B$ at a time. Use the preceding quotient power only
+once, as the input to powering by $B$. All other powers here use the new factor
+or small integers. There are logarithmically many factors and their powers have
+the asserted cost by Lemma~\ref{lem:sums} and binary powering.
+\end{proof}
+
+% PP 1_arithmetic/5_powers.md#1_arithmetic/5_powers::lem::choices
+\begin{lemma}\label{lem:choices}
+Given primary data and a unit $x$, the following operations can be performed
+without branching on individual coordinates. One can compute all base $\ell$
+digits of the least nonnegative exponent of
+$x^T$ relative to $u$, each encoded as a power of
+$\eta=u^{\ell^{s-1}}$. If $x$ is an $\ell$th power at every coordinate, one can
+return an $\ell$th root. The bit cost is
+\begin{equation*}
+  \widetilde O_\delta\bigl(\ell\max(w,\ell h)^{1+\delta}M^2\bigr).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{Digit extraction.} By Lemma~\ref{lem:cofactor} start with $y=x^T$. In an
+order $\ell^a$ subgroup with generator $v=u^{\ell^{s-a}}$, use the current
+$y=v^j$ with $0\Le j<\ell^a$ in each component. At $a=1$ keep $y=\eta^j$.
+
+Otherwise put $b=\lfloor a/2\rfloor$. Raising $y,v$ to $\ell^{a-b}$ retains the
+low $b$ digits. After extracting them, remove their power of $v$ from $y$. This
+gives the high digits relative to $v^{\ell^b}$. The order at each leaf is
+$\ell$ and its generator is always $\eta$.
+
+\emph{Use a digit.} To obtain $c^i$ from a digit $\eta^i$, where $c\in
+K^\times$ is common to all components, interpolate a polynomial of degree below
+$\ell$ mapping $\eta^i$ to $c^i$ for $0\Le i<\ell$. This costs $\widetilde
+O(\ell hM)$ by Lemma~\ref{lem:arithmetic}. Expand the coefficients in the
+tower basis. Use Lemma~\ref{lem:substitution} with box volume $\ell h$ to
+evaluate at the encoded digit over all coordinates. This needs no coordinate
+tests. Scan the digits from low to high, raising $c$ to $\ell$ between
+successive uses. For the removal in the first step start with $c=v^{-1}$.
+
+At any depth the sum of digit lengths is at most $s$. The integer powers used
+in dividing a length $a$ interval cost $O(a\log(2\ell))$ multiplications. The
+depth is logarithmic, so the bound follows from $s=O(\ell M+\log h)$.
+
+\emph{Root.} Choose $1\Le b<\ell$ with $1+bT\equiv0\bmod\ell$. In $x^T=u^j$ the
+promise gives $\ell\mid j$. Return
+\begin{equation*}
+  x^{(1+bT)/\ell}\,u^{-bj/\ell}.
+\end{equation*}
+
+Form the first power using Lemma~\ref{lem:cofactor} and the small remainder.
+For the second, omit the lowest digit and use the second step with $c=u^{-b}$.
+Raising the result to $\ell$ gives $x$.
+\end{proof}
+
+\subsection{Auxiliary fields}
+
+We use Assumption~\ref{as:RH} in this subsection. We prepare common data
+once for every prime needed by a query. Here $\ell\Le r$
+is a prime different from $p$.
+
+% PP 1_arithmetic/6_fields.md#1_arithmetic/6_fields::lem::periods
+\begin{lemma}\label{lem:periods}
+For odd $\ell$ one can construct a field of degree $\ell$ over $\mathbb F_p$
+with a normal basis cyclically permuted by Frobenius. For $\ell=2$ one can
+instead construct such a field of degree four. The cost is $\widetilde O(\ell^4
+M^2)$ bits.
+\end{lemma}
+
+\begin{proof}
+\emph{Auxiliary prime.} Set $a=\ell$ for odd $\ell$, and $a=4$ for $\ell=2$. In
+the field $L=\mathbb Q(\zeta_a,p^{1/\ell})$, take a nonidentity automorphism
+fixing the cyclotomic field. It exists by Eisenstein at a prime over $p$,
+unramified in the cyclotomic field. The extension $L/\mathbb Q$ is Galois. The
+degree is at most $2\ell^2$. The cyclotomic discriminant and the polynomial
+discriminant of $X^\ell-p$, by the relative discriminant formula, give
+\begin{equation*}
+  \log|\Delta_L|=O\bigl(\ell^2(M+\log(2\ell))\bigr).
+\end{equation*}
+
+Let $C$ be the conjugacy class of the chosen automorphism. The prime ideal bound of
+\citet[Section~1]{GrenieMolteni} at index zero gives an unramified rational prime $t$ with Frobenius in $C$ and
+\begin{equation*}
+  t\Le\bigl(1.075\log|\Delta_L|+2[L:\mathbb Q]/|C|+15\bigr)^2
+  =O\bigl(\ell^4(M+\log(2\ell))^2\bigr).
+\end{equation*}
+
+To see the scope of Assumption~\ref{as:RH}, we use the argument of
+\citet[Sections~2--4]{GrenieMolteni} with the characters of the cyclic group
+generated by a representative of $C$. The nontrivial zeros counted over these
+characters are precisely those of $\zeta_L$ with multiplicities, by the
+factorization over the fixed field of that group. Thus the assumption on $L$
+suffices.
+
+Hence $t\equiv1\bmod a$, and $p^{(t-1)/\ell}\not\equiv1\bmod t$ since Frobenius
+moves the roots of $X^\ell-p$. Exclude $t=p$ explicitly. Find such an
+unramified prime by doubling a sieve bound, reducing $p$ in batches by a
+remainder tree. The modular tests involve integers of logarithmic length in the
+search bound.
+
+\emph{Periods.} Let $H$ be the subgroup of $a$th powers modulo $t$. The class
+of $p$ generates the quotient, also when $a=4$ since then $p$ is a nonsquare.
+In $\mathbb F_p[U]/(1+U+\cdots+U^{t-1})$ use the basis $U,\ldots,U^{t-1}$. The
+subalgebra fixed by $U\mapsto U^j$ for $j\in H$ has basis
+\begin{equation*}
+  v_i=\sum_{j\in p^iH}U^j,\qquad 0\Le i<a.
+\end{equation*}
+
+It is reduced. Frobenius cycles this basis, so its fixed space has dimension
+one. A finite reduced algebra over a finite field is a product of fields, and
+the dimension just computed is the number of factors. Thus this is a field of
+degree $a$.
+
+\emph{Construction cost.} Only the multiplication table is needed. Label the
+cosets by comparing the $(t-1)/a$ powers to successive powers of $p^{(t-1)/a}$,
+using a sorted table. Count the pairs of labels of $z,1-z$ for $z\ne0,1$. For a
+nonzero exponent $c$ with label $k$, division by $c$ gives the coefficient in
+$v_i v_j$ from the count for $i-k,j-k$ modulo $a$. The exponent zero occurs
+$|H|$ times if $-p^iH=p^jH$ and zero times otherwise. Replace $1$ by $-\sum_i
+v_i$.
+
+The counts require $\widetilde O(t)$ bits of work before reduction. The $a^3$
+entries are then reduced modulo $p$. The orbit length shows that $v_0$
+generates the field. Its multiplication matrix gives its first $a+1$ powers by
+matrix-vector products, and ordinary elimination gives its equation and the
+change of basis within $O(a^3)$ prime field operations.
+\end{proof}
+
+% PP 1_arithmetic/6_fields.md#1_arithmetic/6_fields::lem::quadratic
+\begin{lemma}\label{lem:quadratic}
+For odd $p$ the primary data at $\ell=2$ over $F$ cost $\widetilde
+O_\delta(e^{1+\delta}M^2)$ bits.
+\end{lemma}
+
+\begin{proof}
+\emph{A prime field nonsquare.} In the quartic period field of
+Lemma~\ref{lem:periods}, its
+quadratic subfield has a nonzero element $z$ with $z^p=-z$, found by linear
+algebra. Then $z^2$ is a nonsquare in $\mathbb F_p$ and remains so for odd $e$.
+
+\emph{Even degree.} Write $e=2a$. Use the given generator $Z$ of $F$ and set $v=Z-Z^{p^a}$. Then $v\ne0$ and $v^{p^a-1}=-1$. If
+$p^a\equiv1\bmod4$, then $v^{(q-1)/2}=-1$, as required.
+
+Otherwise $a$ is odd and $p\equiv3\bmod4$. Take $w=v^{S_a(p^2)}$, the norm to
+the quadratic field. Raising to $p^a$ on this field is raising to $p$, so
+$w^p=-w$. The elements $w^2,z^2$ are both prime field nonsquares. A square root
+of $z^2/w^2$ is given by the $(p+1)/4$ power. Multiplying $w$ by this root
+gives the image of $z$ in an explicit embedding of the quadratic period
+subfield.
+
+In the quartic period field take a nonzero $y$ with $y^{p^2}=-y$. Its square is
+a nonsquare in the quadratic subfield. Its image remains a nonsquare in $F$
+since $a$ is odd.
+
+\emph{Generator.} In each case raise the nonsquare to the cofactor by
+Lemma~\ref{lem:cofactor}. Its order becomes the full power of two dividing
+$q-1$. All field operations and the norm fit the stated time by
+Lemma~\ref{lem:Frobenius} and Lemma~\ref{lem:sums}.
+\end{proof}
+
+% PP 1_arithmetic/6_fields.md#1_arithmetic/6_fields::lem::field_table
+\begin{lemma}\label{lem:field-table}
+For each prime $\ell\Le r$ different from $p$ one can prepare $K=F(\zeta)$, a
+primitive $\ell$th root $\zeta$, and primary data over $K$. One can also supply
+a tower of any relative degree $\ell^j$ over $K$ for odd $\ell$ with $\ell^j\Le
+r$. The total preparation cost, with these binomials specified by their
+exponents and constants, is
+\begin{equation*}
+  \widetilde O_\delta\bigl(r^5 e^{1+\delta}M^2\bigr)\quad\text{bits}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{One cyclotomic factor.} Process primes in increasing order. The case two
+uses Lemma~\ref{lem:quadratic}. For odd $\ell$, all irreducible factors of
+$\Phi_\ell$ have degree $f$, the order of $q$ modulo $\ell$. An exponent
+generating $(\mathbb Z/\ell)^\times$ induces a cyclic permutation $\tau$ of the
+$(\ell-1)/f$ field components. These small integer data can be found by trial
+and modular powering.
+
+Start with $H=\Phi_\ell$ and keep $\tau$ transitive on the components of
+$H$. While $\deg H>f$, take a prime $a$ dividing $\deg H/f$. Inside $F[U]/H$
+the space fixed by $q$th powering and by $\tau^a$ is a copy of $F^a$, with
+$\tau$ cycling its coordinates. Compute a basis by ordinary linear algebra,
+forming the matrices from the images of $U$.
+
+If $a=p$, find a basis element whose coordinate sum is nonzero by applying
+$\sum_{i<a}\tau^i$. Scale the sum to the scalar of Lemma~\ref{lem:trace-one} by
+scaling the element. Apply the absolute trace to its coordinates. Their sum is
+one in the prime field, so the word of length $p$ is nonconstant. Some prime
+field value selects a proper nonempty set. Start with all coordinates. For each
+translate of the selected set intersect the current candidates with the
+translate or its complement, keeping a nonempty intersection by gcd. Distinct
+coordinates have distinct membership words since the length is prime. After all
+translates one coordinate remains.
+
+If $a\ne p$, extend scalars to the already prepared $F(\zeta_a)$. Solve $\tau
+v=\zeta_a v$ in that space and take a nonzero solution. The coordinates form a
+geometric progression and are all units. The common scalar $v^a$ has an $a$th
+root $c$ by Lemma~\ref{lem:choices}. The element
+\begin{equation*}
+  \frac1a\sum_{j<a}(v/c)^j,
+\end{equation*}
+selects exactly one coordinate. Its entries are zero or one, so it descends by
+reading the constant coordinate in the scalar extension. In either case keep
+the corresponding factor by gcd and replace $\tau$ by $\tau^a$. This divides $\deg H$ by $a$. At degree $f$ take the resulting field and the image $\zeta$ of $U$.
+
+\emph{An element of full primary order.} Put $h=ef$. If $\ell\nmid h$, tensor
+$K$ with the degree $\ell$ field of Lemma~\ref{lem:periods} over $\mathbb F_p$.
+Coprime degrees make the tensor product a field. The $p^h$ power $\rho$ fixes
+$K$ and shifts the period basis by $h$ places.
+Thus
+\begin{equation*}
+  z=\sum_{i<\ell}\zeta^{-i}\rho^i(v_0)\ne0,\qquad \rho z=\zeta z.
+\end{equation*}
+
+Hence $z^\ell\in K$ and $(z^\ell)^{(p^h-1)/\ell}=\zeta$. Use the shift to
+form $z$, then change to the power basis and compute $z^\ell$ by binary
+powering. This avoids a Frobenius evaluation on the tensor product.
+
+If $\ell\mid h$, then $\ell\mid e$ and $\rho$ given by the $p^{h/\ell}$ power
+fixes $\zeta$. It moves $Z$ since $\ell\nmid f$ gives $e\nmid h/\ell$.
+Among the sums $\sum_{i<\ell}\zeta^{-ji}\rho^i(Z)$ some $1\Le j<\ell$
+gives a nonzero $z$ by Fourier inversion. Then $z^{p^{h/\ell}-1}=\zeta^j$.
+Since
+\begin{equation*}
+  v_\ell(p^h-1)=1+v_\ell(p^{h/\ell}-1),
+\end{equation*}
+
+$z$ has full primary part. In the first case apply Lemma~\ref{lem:cofactor} to
+$z^\ell$ and in the second to $z$, obtaining $u$. A root of $X^{\ell^j}-u$ has
+order $\ell^{s+j}$, with $s=v_\ell(p^h-1)$. The same valuation formula shows
+that it first occurs in relative degree $\ell^j$. This proves irreducibility
+and supplies the generator there.
+
+\emph{Cost.} Each of logarithmically many stages uses matrices of order at most
+$\ell$ over fields of degree at most $\ell$ over $F$. Ordinary elimination
+costs $\widetilde O(\ell^4 eM)$ bits. Forming automorphisms by powers of the
+variable, applying the cyclic sums to a basis, and intersecting translates fit
+the same bound using matrix products or successive polynomial substitutions by
+the known power of $U$. Compute iterates on a vector by matrix-vector products.
+For a sum on the whole basis use doubling of a matrix geometric sum.
+
+A scalar root for the smaller prime costs $\widetilde
+O_\delta(\ell(\ell^2e)^{1+\delta}M^2)$ by Lemma~\ref{lem:choices}. One relative
+Frobenius on the generator suffices for its matrix. At most $\ell$ more
+Frobenius evaluations in absolute dimension at most $e\ell$ suffice for the
+projections, besides linear combinations and the cofactor. The period step
+costs $\widetilde O(\ell^4M^2)$. Taking the inner allowance below
+$\min(\delta,1/2)$ and summing over at most $r$ primes proves the estimate.
+\end{proof}
+
+\subsection{Descent through the last field extension}
+
+We treat an odd prime $\ell\ne p$. All field degrees in the towers are
+polynomially bounded in the input parameters.
+
+% PP 1_arithmetic/7_descent.md#1_arithmetic/7_descent::lem::one_denominator
+\begin{lemma}\label{lem:one-denominator}
+For a polynomially bounded integer $h\Ge1$ with $\ell\mid p^h-1$, on a tower of
+absolute dimension $w$ one can compute $x^{(p^h-1)/\ell}$ in
+\begin{equation*}
+  \widetilde O_\delta\bigl(w^{1+\delta}M^2+\ell wM\bigr)\quad\text{bits}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Let $f$ be the order of $p$ mod $\ell$. Set $p=c\ell+u$ with $1\Le
+u<\ell$ and $D_j=\sum_{i<j}p^i u^{j-1-i}$. Then
+\begin{equation*}
+  D_{j+k}=u^kD_j+p^jD_k,\qquad
+  \frac{p^h-1}{\ell}=\Bigl(cD_f+\frac{u^f-1}{\ell}\Bigr)S_{h/f}(p^f).
+\end{equation*}
+
+Compute the power for $D_f$ by doubling from $D_1=1$ using
+Lemma~\ref{lem:Frobenius}. The exponents $u^k$ for $k\Le f$ and $(u^f-1)/\ell$
+have $O(\ell\log(2\ell))$ bits. Use binary powering for these and for $c$, then
+Lemma~\ref{lem:sums} for the last factor.
+\end{proof}
+
+% PP 1_arithmetic/7_descent.md#1_arithmetic/7_descent::lem::descent
+\begin{lemma}\label{lem:descent}
+Let $K_0$ have order $Q=p^h\equiv1\bmod\ell$ and have primary data at $\ell$.
+Let $K=K_0[t]$ with $t^\ell=b$ irreducible. Take a family of copies of $K$
+defined by split variables over $K_0$ of total width at least $\ell$. For a
+unit $y$ which is everywhere an $\ell$th power in $K$, a root can be found in
+\begin{equation*}
+  \widetilde O_\delta\bigl(w^{1+\delta}M^2+\ell^2wM\bigr)\quad\text{bits},
+\end{equation*}
+with $w$ the absolute dimension including $K$ and all variables. Equal inputs
+in two components give equal outputs.
+\end{lemma}
+
+\begin{proof}
+\emph{Trace.} Put $\tau x=x^Q$. On the power basis this scales $t$ by
+$b^{(Q-1)/\ell}$ and fixes the split variables. Use
+Lemma~\ref{lem:one-denominator} to compute this scalar and $a=y^{(Q-1)/\ell}$.
+For any root $z$ in one component one has $a=\tau(z)/z$. Compute for $0\Le
+j<\ell$
+\begin{equation*}
+  v_j=\sum_{i<\ell}\Bigl(\prod_{\nu<i}\tau^\nu(a^{-1})\Bigr)\tau^i(t^j)
+  =z\operatorname{Tr}_{K/K_0}(t^j/z).
+\end{equation*}
+
+The trace pairing is nondegenerate. At every coordinate at least one $v_j$ is
+nonzero. For the norm $B_j=\prod_{i<\ell}\tau^i(v_j)$ compute the indicator
+$E_j=B_j^{Q-1}$ in the smaller algebra. Put
+\begin{equation*}
+  v=\sum_{j<\ell}v_jE_j\prod_{i<j}(1-E_i).
+\end{equation*}
+
+This chooses the first nonzero value. Thus $y/v^\ell=(z/v)^\ell$ is a promised
+power in $K_0$. Apply Lemma~\ref{lem:choices} there and multiply the answer by
+$v$.
+
+\emph{Cost.} Use at most $O(\ell^2)$ products and diagonal scalings in the full
+algebra. Unit inverses in copies of a field of order $p^m$ use the exponent
+$p^m-2=(p-2)+(p-1)p S_{m-1}(p)$ and Lemma~\ref{lem:sums}. Each of the $\ell$
+indicators uses $(p-1)S_h(p)$ in absolute dimension $w/\ell$. The width
+condition gives $\ell h\Le w/\ell$, so the root calculation in the smaller
+field also fits the first term. All choices use common data and fixed
+coordinatewise formulas.
+\end{proof}
+
+\subsection{Tournaments and balanced recursion}
+
+Assume that the common field data of Lemma~\ref{lem:field-table} are available.
+All root sets are finite subsets of $F$.
+
+% PP 1_arithmetic/8_tournaments.md#1_arithmetic/8_tournaments::def::tournament
+\begin{definition}\label{def:tournament}
+A tournament chooses one of the two directions on every pair of distinct roots.
+A score is the number of outgoing edges. A regular tournament has all scores
+equal, necessarily to $(n-1)/2$ on $n$ vertices.
+\end{definition}
+
+% PP 1_arithmetic/8_tournaments.md#1_arithmetic/8_tournaments::lem::orientation
+\begin{lemma}\label{lem:orientation}
+For a split query of size $n$ one can construct a tournament and either certify
+regularity or find a proper split. In a family of $h$ copies of $F$ the cost is
+\begin{equation*}
+  \widetilde O_\delta\bigl((ehn^2)^{1+\delta}M^2\bigr)\quad\text{bits},
+\end{equation*}
+allowing also a split of a preceding variable.
+\end{lemma}
+
+\begin{proof}
+For a query polynomial $P$ take first a root $x$ modulo $P$, then another root
+$y$ modulo $P(Y)/(Y-x)$. In odd characteristic apply Lemma~\ref{lem:choices}
+for two to the unit $x-y$. Negation multiplies its cofactor power by $-1$ since
+the cofactor is odd. This toggles exactly the highest digit in the cyclic group
+of order $2^s$. Choose the direction according to that digit.
+
+In characteristic two take the absolute trace of $cx/(x+y)$ with $c$ from
+Lemma~\ref{lem:trace-one}, computed by Lemma~\ref{lem:sums}. The two values on
+reversal sum to one. Count the selected neighbors by Lemma~\ref{lem:masks}. A
+divergent test gives a split. Otherwise every component has the same degree,
+which is the regular score by counting pairs. The cases $n\Le1$ are immediate.
+\end{proof}
+
+% PP 1_arithmetic/8_tournaments.md#1_arithmetic/8_tournaments::lem::balance
+\begin{lemma}\label{lem:balance}
+Suppose a proper split at each regular node of size $n>1$ costs at most
+$f(n)$ bits, where $f$ is nonnegative and $f(n)/n^2$ is nondecreasing
+for positive integers $n$. After preparation of the primary data, a query
+of size $N$ costs at most
+\begin{equation}\label{eq:balanced}
+  2f(N)+\widetilde O_\delta\bigl(N(eN^2)^{1+\delta}M^2\bigr)\quad\text{bits}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:orientation}. An early split during this test gives
+disjoint children with no balance requirement. At a regular node write the
+proper split as $UV$ with $\deg U\Le\deg V$. Finish $U$ recursively and take
+one returned root $a$. Specialize the stored polynomial for the outgoing
+neighbors of $a$ and take its gcd with $V$, giving $D$. The three children are
+\begin{equation*}
+  U,\quad D,\quad V/D .
+\end{equation*}
+
+Each has degree at most $(n-1)/2$ by regularity. All three are nonconstant
+since $\deg V\Ge(n+1)/2$. The specialization and gcd fit the orientation cost.
+
+If the children have sizes $n_i$, their sum is
+$n$. Since $f(t)/t^2$ is nondecreasing,
+\begin{equation*}
+  \sum_i f(n_i)\Le \frac{\max_i n_i}{n}f(n).
+\end{equation*}
+
+Induction bounds the total charge for proper splits at regular nodes by
+$2f(N)$. At an early split use $\max_i n_i\Le n$. At a regular node use $\max_i
+n_i\Le n/2$ and add $f(n)$. There are at most $N-1$ internal nodes at which to
+charge orientation.
+\end{proof}

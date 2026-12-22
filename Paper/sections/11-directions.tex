@@ -1,0 +1,1159 @@
+\section{Prime parameters and direction sums}\label{sec:directions}
+
+It remains to consider two global colors and three prime indices.
+Use the exponents of \eqref{eq:indices}.
+The two sets $C,C'$ of size $ab$ and the two sets $D,D'$ of size $ac$
+give four cells. If one of these cells has only prime parameters,
+its parameter sum and the degrees between partners force two exact
+row sizes. We then derive a separate obstruction from the direction
+matrices of two classes of sets.
+
+\subsection{A main cell with prime parameters}
+
+Use Definition~\ref{def:main} with two global colors and
+Lemma~\ref{lem:main-lower} throughout. For the prime case a return is
+a state in which one particular main cell has only prime parameters. We may
+exchange the partners within each pair and refer to this cell as $C,D$. There
+are four choices. Other cuts between returns preserve the earlier refinements.
+
+% PP 9_prime_parameters/1_primes.md#9_prime_parameters/1_primes::lem::prime_list
+\begin{lemma}\label{lem:prime-list}
+The prime parameters in $C,D$ take exactly two values.
+\end{lemma}
+
+\begin{proof}
+The sum $a$ rules out a single value. In the cell $C,C'$ choose a nonmultiple
+of degree $t$, which exists since $c\nmid ab$. By Lemma~\ref{lem:short-rows}
+and Lemma~\ref{lem:mixed-rows} every prime parameter divides $t$.
+
+If at least three distinct values occur, take the smallest two $h_1<h_2$
+and the largest $h_3$. Comparing with the smallest and then with all gives
+\begin{equation*}
+  tc/h_1\Le n,\qquad tca/h_3^2\Le n .
+\end{equation*}
+
+Multiply and use $t\Ge h_1h_2h_3$ to get $h_1 h_2^2 c^2 a\Le n^2$. Also
+$(t/h_3)^2\Le nt/(ca)\Le nb/c$. Since each $h_i>n^H$,
+\begin{equation*}
+  3H+2z+x\Le2,\qquad 4H\Le1+y-z .
+\end{equation*}
+
+Add $53$ times the first inequality and $41$ times the second, both written
+with the variable terms on the left. Using $9.5H=4.1-x-2y-z$ gives
+$19x+4y+113(z-y)\Le7.6$. This contradicts $9.5x+2y>4.1$ from
+Lemma~\ref{lem:main-lower}.
+\end{proof}
+
+% PP 9_prime_parameters/1_primes.md#9_prime_parameters/1_primes::def::prime_pair
+\begin{definition}\label{def:prime-pair}
+Write $r<s$ for the two primes, $N=rs$, $R=\log_n r$, $S=\log_n s$, $U=R+S$.
+Let $A,B$ be their multiplicities, so $a=Ar+Bs$. For $F=C,D$ let $q$ be its
+index and put
+\begin{equation*}
+  (T,Z)=(\log_n|F|,\log_n q)=
+  \begin{cases}
+  (x+y,z)&F=C,\\
+  (x+z,y)&F=D
+  \end{cases}.
+\end{equation*}
+
+A partner row of size $N$ will be called exact. Put $\eta=0.0001$ and
+\begin{equation*}
+  b_F=\min(T-U,\ 1-Z-S,\ 1-Z-x+S-R,\ 1-Z-2S+R+\eta).
+\end{equation*}
+\end{definition}
+
+% PP 9_prime_parameters/1_primes.md#9_prime_parameters/1_primes::lem::multiplier
+\begin{lemma}\label{lem:multiplier}
+From $F$ to any set of that index, every nonmatching nonmultiple has degree
+$Nd$ with
+\begin{equation*}
+  qd(A s+B r)\Le n,\qquad \log_n d\Le b_F .
+\end{equation*}
+
+Moreover the sum of all such $d$ at that source is at most $n/(qs)$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:short-rows} also for the additional targets. Each indicated
+degree shares a prime with $qr$ and with $qs$, hence is divisible by $N$.
+Compare it with all the main rows towards the opposite member of the prime cell
+by Lemma~\ref{lem:mixed-rows}. This gives the first inequality. Comparing one
+row of degree $qr$ with all the indicated rows gives the sum bound.
+
+The first three terms in the minimum follow from $Nd\Le n^T$, $A\Ge1$ and $A
+s+B r\Ge ar/s$. For the last, take the signed sum of parameters, which has the
+form $A'r+B's$ with $|A'|\Le A,|B'|\Le B$. Its multiple by $\sqrt{bc}$ is a
+block entry in Lemma~\ref{lem:square}. Since $a$ is odd and $y+z>\gamma$,
+\begin{equation*}
+  0<|A'r+B's|\Le n^{(1-y-z)/2}<r/2 .
+\end{equation*}
+
+Thus both coefficients are nonzero and $A>s/(2r)$. Use $2\Le n^\eta$ for large
+$n$.
+\end{proof}
+
+% PP 9_prime_parameters/1_primes.md#9_prime_parameters/1_primes::def::left_exact
+\begin{definition}\label{def:left-exact}
+We will use the three inequalities
+\begin{equation*}
+  u\Ge z+S,\qquad U\Ge\kappa,\qquad u+9.5 R+2S\Ge4.1.
+\end{equation*}
+
+They only concern the left end $C$.
+\end{definition}
+
+% PP 9_prime_parameters/1_primes.md#9_prime_parameters/1_primes::def::bounds
+\begin{definition}\label{def:bounds}
+A table giving an expression $f$, a positive integer $D$ and a sum $A$ of
+nonnegative terms proves the indicated bound for $f$ by expanding $Df+A$. All
+variables cancel, leaving a constant to compare with $D$ times the asserted
+bound. The letters $D,A$ in a table header are local to the calculation.
+\end{definition}
+
+\subsection{Bounds for finding two exact rows}
+
+Use Definition~\ref{def:prime-pair} and Lemma~\ref{lem:main-lower}. The
+first six quantities below are nonnegative. Under
+Definition~\ref{def:left-exact} the last two are also nonnegative.
+\begin{equation}\label{eq:pair-gaps}
+  \begin{aligned}
+  (g_1,\ldots,g_4)&=(y-x,z-y,1-y-z,9.5x+2y-4.1),\\
+  (g_5,g_6)&=(R-H,S-R),\\
+  (g_7,g_8)&=(u-z-S,u+9.5R+2S-4.1).
+  \end{aligned}
+\end{equation}
+
+% PP 9_prime_parameters/2_bounds.md#9_prime_parameters/2_bounds::lem::cut_bounds
+\begin{lemma}\label{lem:cut-bounds}
+For either $F=C,D$ take $0\Le t\Le b_F$ and put $B_F=T+1/2-Z+2U+9.5t$. For
+$F=D$ assume also
+Definition~\ref{def:left-exact}. Then $t<R$.
+Here $B_F$ is the charge before replacing a negative repetition exponent
+by zero. If $Z\Ge1/2$, the single charge $T+2U+9.5t$ is less than $4.1$. If
+$B_F\Ge4.1$ then
+\begin{equation*}
+  2-2Z-2t-3S<0,\qquad 2x-2S-R<0 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For each choice of end use
+\begin{equation*}
+  \begin{aligned}
+    g_9&=T-U-t,    & g_{10}&=1-Z-S-t,\\
+    g_{11}&=1-Z-x+S-R-t, & g_{12}&=1-Z-2S+R+\eta-t.
+  \end{aligned}
+\end{equation*}
+
+Use $g_{13}=B_F-4.1$ only when $B_F\Ge4.1$, and $g_{14}=Z-1/2$ only when
+$Z\Ge1/2$. At $D$ we have $Z=y<1/2$.
+
+For $F=C$ the expansions give the following bounds.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$t-R$ & $2286$ & $< -0.01$ & $1387g_{2}+48g_{4}+3724g_{5}+507g_{9}+1355g_{11}+424g_{12}$ \\
+$T+2U+9.5t$ & $38$ & $< 3.79$ & $74g_{2}+18g_{4}+19g_{10}+209g_{11}+133g_{12}+287g_{14}$ \\
+$2-2Z-2t-3S$ & $500$ & $< -0.025$ & $421g_{1}+982g_{2}+1330g_{5}+1415g_{6}+159g_{9}+122g_{13}$ \\
+$2x-2S-R$ & $374$ & $< -0.03$ & $313g_{1}+559g_{2}+874g_{5}+35g_{6}+589g_{11}+62g_{13}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+For $F=D$ the expansions give the following bounds.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$t-R$ & $292$ & $< -0.01$ & $66g_{1}+87g_{7}+52g_{8}+87g_{9}+160g_{11}+45g_{12}$ \\
+$2-2Z-2t-3S$ & $1607$ & $< -0.025$ & $2254g_{1}+4549g_{6}+902g_{7}+450g_{8}+510g_{9}+392g_{13}$ \\
+$2x-2S-R$ & $403$ & $< -0.03$ & $461g_{1}+17g_{6}+58g_{7}+90g_{8}+551g_{11}+58g_{13}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+This proves the claims.
+\end{proof}
+
+% PP 9_prime_parameters/2_bounds.md#9_prime_parameters/2_bounds::lem::opposite
+\begin{lemma}\label{lem:opposite}
+Retain the hypotheses on $F,t$ in Lemma~\ref{lem:cut-bounds} and assume
+$B_F\Ge4.1$. Take either end $G$, writing $T',Z'$ for its exponents.
+\begin{enumerate}
+\item If $V\Le1-Z'-U+b_G$ then $V<0.315$ and $T'+2Z'+6.25V<3.50$.
+\item If $V\Le b_G$ then $T'+2Z'+9.5V<4.09$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Keep $g_1,\ldots,g_{13}$ from the last proof, using $g_7,g_8$
+only for $F=D$. For either end $G$ put
+\begin{equation*}
+  \begin{aligned}
+    g_{15}&=T'-U-W,\qquad g_{16}=1-Z'-x+S-R-W,\\
+    g_{17}&=1-Z'-2S+R+\eta-W.
+  \end{aligned}
+\end{equation*}
+
+Take $W=V+Z'+U-1$ for the first part and $W=V$ for the second. These three
+quantities are nonnegative in the respective cases.
+
+For $G=C$ the following three rows apply regardless of $F$.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$V$ & $92$ & $< 0.315$ & $18g_{1}+115g_{2}+266g_{5}+82g_{6}+41g_{15}+51g_{16}$ \\
+$T'+2Z'+6.25V$ & $368$ & $< 3.50$ & $146g_{1}+2507g_{2}+6042g_{5}+1442g_{6}+721g_{15}+1579g_{16}$ \\
+$T'+2Z'+9.5V$ & $4572$ & $< 4.09$ & $21781g_{2}+912g_{4}+27322g_{5}+9633g_{15}+25745g_{16}+8056g_{17}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+For $G=D$ and $F=C$ we get the following bounds.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$V$ & $368$ & $< 0.315$ & $75g_{1}+1254g_{5}+173g_{6}+437g_{11}+46g_{13}+351g_{15}+17g_{16}$ \\
+$T'+2Z'+6.25V$ & $1472$ & $< 3.50$ & $659g_{1}+28918g_{5}+1893g_{6}+10925g_{11}+1150g_{13}+7559g_{15}+1641g_{16}$ \\
+$T'+2Z'+9.5V$ & $53854$ & $< 4.09$ & $6080g_{4}+500992g_{5}+252111g_{9}+72428g_{11}+34162g_{13}+378195g_{16}+133418g_{17}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+For $G=D$ and $F=D$ we get the following bounds.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$V$ & $127$ & $< 0.315$ & $94g_{1}+107g_{6}+61g_{7}+38g_{8}+61g_{15}+66g_{16}$ \\
+$T'+2Z'+6.25V$ & $508$ & $< 3.50$ & $1858g_{1}+1915g_{6}+1557g_{7}+870g_{8}+1049g_{15}+2126g_{16}$ \\
+$T'+2Z'+9.5V$ & $584$ & $< 4.09$ & $686g_{1}+1913g_{7}+452g_{8}+1329g_{15}+3592g_{16}+627g_{17}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+\textup{(1)} \emph{The shifted bound.} With $W=V+Z'+U-1\Le b_G$, expand $f+A/D$
+in the first two rows of each table. These give $V<0.315$ and the bound $3.50$
+for the cost.
+
+\textup{(2)} \emph{The direct bound.} With $W=V\Le b_G$, the last row of each
+table gives the bound $4.09$ in the same way.
+\end{proof}
+
+\subsection{Obtaining two exact rows}
+
+Keep track of returns for the same main cell, writing $C,D$ for its two ends.
+We first explain what happens if cutting a selected nonmultiple would exceed
+the budget.
+
+% PP 9_prime_parameters/3_exact.md#9_prime_parameters/3_exact::lem::auxiliary_cut
+\begin{lemma}\label{lem:auxiliary-cut}
+At end $F$ suppose a partner nonmultiple has degree $Nd$, with $t=\log_n d$ and
+$B_F>4.1$. When $F=D$ assume Definition~\ref{def:left-exact}.
+These states can be removed within the local budget.
+\end{lemma}
+
+\begin{proof}
+\emph{A missing prime.} By Lemma~\ref{lem:multiplier} and
+Lemma~\ref{lem:cut-bounds},
+\begin{equation*}
+  A\Le n^{1-Z-S-t},\quad B\Le n^{x-S},\quad A^2<s,\quad B^2<r .
+\end{equation*}
+
+If in both partner cells every multiple $qw$ has $r\mid w$ or $s\mid w$, then
+\begin{equation*}
+  ab=iN+c(Xr+Ys),\qquad ac=jN+b(X'r+Y's),
+\end{equation*}
+with $i,j>0$ by Lemma~\ref{lem:multiplier}. Multiplying and reducing modulo
+$s,r$ gives $XX'\equiv A^2\bmod s$ and $YY'\equiv B^2\bmod r$, so $XX'\Ge A^2$,
+$YY'\Ge B^2$. As in Lemma~\ref{lem:partner-sums}, this contradicts
+$a^2>(Xr+Ys)(X'r+Y's)$.
+
+\emph{Testing the cofactor.} Thus at some end $G$ there is a partner row of
+degree $q'w$ with $q'=n^{Z'}$ its index, $\gcd(w,N)=1$ and $w>1$ by
+Lemma~\ref{lem:short-rows}. Write $T'=\log_n|G|$ and $V=\log_n w$. For a
+partner nonmultiple $Nd'$ there, the gcd of the two degrees is at most $d'$.
+Hence
+\begin{equation*}
+  V\Le 1-Z'-U+\log_n d'\Le1-Z'-U+b_G,
+\end{equation*}
+by Lemma~\ref{lem:mixed-rows} and Lemma~\ref{lem:multiplier}. By
+Lemma~\ref{lem:opposite}, $V<0.315<\gamma/2<Z'$. If $w$ is composite use the
+full chain on its smallest prime. The increment over $2(Z'+V)$ in the ordinary
+exponent is at most $4.25V$ since the whole prime power is in $w$. The second
+exponent is smaller. Counting each such split by the number of rows at the last
+such return, both exponents are bounded by
+\begin{equation*}
+  1-\kappa+T'+2Z'+6.25V<1-\kappa+3.50<4 .
+\end{equation*}
+
+\emph{A prime cofactor.} If $w$ is prime then $w\mid d'$ since the two degrees
+share a prime. Thus $V\Le b_G$. Cut by Lemma~\ref{lem:factors} at ordinary
+exponent $T'+2Z'+9.5V<4.09$ by Lemma~\ref{lem:opposite}. The second is at most
+$T'+2Z'+5V\Le2+5(0.315)<4$.
+
+At every further return with the same main cell prime, continue along a
+smallest descendant of this row before imposing any further conditions. All
+descendants have degree divisible by $q'$. Indeed the sum of their nonmultiple
+degrees would be divisible by $q'$ and by the current $N$ by
+Lemma~\ref{lem:multiplier}, whereas $N>n^{2H}>w$. Consequently the cofactor at
+least halves with each cut. The full chain on any prime of the new cofactor has
+at most the original costs. Reaching cofactor one is excluded by
+Lemma~\ref{lem:short-rows}. This gives a single logarithmic chain even when
+interrupted by other steps.
+\end{proof}
+
+% PP 9_prime_parameters/3_exact.md#9_prime_parameters/3_exact::prop::exact_rows
+\begin{proposition}\label{prop:exact-rows}
+Up to exits and the loss of the prime cell, within the local budget one can
+obtain an exact row in each partner cell $C,C'$ and $D,D'$, and impose
+Definition~\ref{def:left-exact}. Among returns with these two rows and
+conditions, the pair $r,s$ changes only logarithmically often. The rows can be
+kept fixed while the pair is unchanged.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)} \emph{Following a nonmultiple.} Work first at $C$. If the partner
+cell has no exact row, follow one nonmultiple of degree $Nd$ by
+Lemma~\ref{lem:chain-count}, preserving this history on returns without an
+exact row. Such a nonmultiple exists by the sum $ab$. Use the same rule at $D$
+only after obtaining the conditions at $C$, with a separate history.
+
+Put $t=\log_n d>0$. By Lemma~\ref{lem:multiplier} and
+Lemma~\ref{lem:cut-bounds}, $t<R$. Use the full chain on a prime of $d$. With
+$\delta=\max(0,1/2-Z)$ the two exponents including repetitions are at most
+\begin{equation*}
+  T+\delta+2U+9.5t,\qquad T+\delta+2U+5t .
+\end{equation*}
+
+If the first exceeds $4.1$, then $Z<1/2$ by Lemma~\ref{lem:cut-bounds}, and
+Lemma~\ref{lem:auxiliary-cut} applies. Otherwise the second is below $4$ by
+subtraction for $t\Ge0.03$, and for $t<0.03$ use $U+t\Le1$ and $\delta<0.144$.
+
+\textup{(2)} \emph{Testing the left row.} If $C,C'$ contains an exact row, cut
+it with $r$ whenever $u+9.5R+2S\Le4.1$. The second cost saves $4.5R$. When it
+cannot be cut, $U>\kappa$ by Lemma~\ref{lem:short-rows}. Also every partner
+multiple $cw$ shares a prime with $N$, so $ab=iN+c(Xr+Ys)$, with $Y>0$ by
+reduction modulo $r$. Hence $u\Ge z+S$, proving all of
+Definition~\ref{def:left-exact}. Step 1 at $D$ is now justified.
+
+\textup{(3)} \emph{Counting changes.} Compare any two returns with a left exact
+row, using primes $r,s$ at the earlier and $r',s'$ at the later return. Each
+old parameter is a nonnegative integral sum of new ones. If $r'<r$, then $s'\Le
+r$ since otherwise $r$ would be divisible by $r'$. The old prime $s$ is larger
+than either new one, so both occur in its sum. Thus $2r'<r'+s'\Le s$ and
+$r's'<rs/2$.
+
+If $r'=r$, then $s'\Le s$ by primality of $s$. The remaining possibility
+$s'>s/2$ forces $s'=s$. Indeed the old exact row has nonmultiple descendants of
+total divisible by $rs'$ and positive since $c\nmid rs$. Their sum can only be
+$rs'$. Hence $c\mid r(s-s')$, which gives equality since $s<c$.
+
+Thus the product never increases, and a change at least halves it. With
+unchanged product that left row has one descendant and stays fixed. The same
+argument holds for a right exact row, using $s<b$. Every cut in step 2
+therefore forces a halving by the next return with a left exact row. This
+proves both the cost of that step and the assertion on changes.
+\end{proof}
+
+\subsection{Bounds once both rows are exact}
+
+In this subsection assume Definition~\ref{def:left-exact}. Use
+the eight quantities in \eqref{eq:pair-gaps}.
+
+% PP 9_prime_parameters/4_after.md#9_prime_parameters/4_after::lem::after_bounds
+\begin{lemma}\label{lem:after-bounds}
+Assume $R+V\Le x$, $S+V\Le1-z$ and
+\begin{equation*}
+  3x+2y+z+8.5V\Ge4.1 .
+\end{equation*}
+
+Then
+\begin{equation*}
+  1-x-y-R-V<-0.30,\qquad 3-4x-y-2R-2V<-0.021.
+\end{equation*}
+
+If also $V\Le t\Le\min(1-y-x+S-R,1-y-2S+R+\eta)$, then
+\begin{equation*}
+  y+U>1.02,\qquad t-V<0.017,\qquad
+  x+z+2U+9.5V+1-y-S<4.01 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Use
+\begin{equation*}
+  \begin{aligned}
+  (g_9,g_{10})&=(x-R-V,1-z-S-V),\\
+  g_{11}&=3x+2y+z+8.5V-4.1,\\
+  (g_{12},g_{13},g_{14})&=(1-y-x+S-R-t,1-y-2S+R+\eta-t,t-V),
+  \end{aligned}
+\end{equation*}
+with the last line only for the last three estimates. Expand as follows.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$1-x-y-R-V$ & $599$ & $< -0.30$ & $287g_{1}+66g_{2}+102g_{8}+370g_{9}+204g_{10}+138g_{11}$ \\
+$3-4x-y-2R-2V$ & $330$ & $< -0.021$ & $131g_{2}+43g_{3}+136g_{8}+632g_{9}+272g_{10}+184g_{11}$ \\
+$1-y-U$ & $601$ & $< -0.02$ & $608g_{1}+158g_{8}+495g_{9}+120g_{10}+120g_{11}+405g_{12}+405g_{14}$ \\
+$t-V$ & $1843$ & $< 0.017$ & $943g_{1}+164g_{8}+917g_{9}+368g_{10}+368g_{11}+1242g_{12}+601g_{13}$ \\
+$x+z+2U+9.5V+1-y-S$ & $368$ & $< 4.01$ & $1541g_{1}+140g_{8}+1815g_{9}+368g_{10}+782g_{12}+531g_{13}+1313g_{14}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+All sums are nonnegative under the stated conditions.
+\end{proof}
+
+% PP 9_prime_parameters/4_after.md#9_prime_parameters/4_after::lem::final_bounds
+\begin{lemma}\label{lem:final-bounds}
+Assume $x+z-y-2R+\eta\Ge0$ and at least one of
+\begin{equation*}
+  2-2z-3S\Ge0,\qquad x+z-y-U+\eta\Ge0 .
+\end{equation*}
+
+Then
+\begin{equation*}
+  \begin{gathered}
+  x>0.423,\qquad z>0.54,\qquad 1-x-z<0.014,\\
+  2-x-z-U<0.45,\qquad y+z+2x+2R+9.5(1-z-S)<3.97.
+  \end{gathered}
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Set $g_9=x+z-y-2R+\eta$, $g_{10}=2-2z-3S$, $g_{11}=x+z-y-U+\eta$. First use
+only $g_1,\ldots,g_9$.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$-x$ & $17$ & $< -0.423$ & $g_{3}+3g_{6}+7g_{7}+2g_{8}+8g_{9}$ \\
+$2-x-z-U$ & $58$ & $< 0.45$ & $36g_{1}+21g_{6}+7g_{7}+22g_{8}+65g_{9}$ \\
+$y+z+2x+2R+9.5(1-z-S)$ & $30$ & $< 3.97$ & $771g_{1}+334g_{3}+41g_{6}+122g_{8}+589g_{9}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+In the next table the first two expansions use $g_{10}\Ge0$ and the last two
+use $g_{11}\Ge0$.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$-z$ & $17$ & $< -0.54$ & $69g_{1}+24g_{3}+12g_{8}+57g_{9}+8g_{10}$ \\
+$1-x-z$ & $90$ & $< 0.014$ & $88g_{1}+17g_{7}+28g_{8}+133g_{9}+13g_{10}$ \\
+$-z$ & $15$ & $< -0.54$ & $27g_{1}+8g_{3}+4g_{8}+15g_{9}+8g_{11}$ \\
+$1-x-z$ & $58$ & $< 0.014$ & $44g_{1}+15g_{7}+14g_{8}+60g_{9}+13g_{11}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+This proves all five bounds.
+\end{proof}
+
+\subsection{A split from two exact rows}
+
+Use the conditions of Proposition~\ref{prop:exact-rows}. Work between changes
+of the pair $r,s$, continuing all counts on returns with these conditions. In
+particular $U>\kappa$, and $N>a$.
+
+% PP 9_prime_parameters/5_exit.md#9_prime_parameters/5_exit::lem::first_sign
+\begin{lemma}\label{lem:first-sign}
+With the two exact rows one has $d_a=1$ and $2y+S>1.007$.
+\end{lemma}
+
+\begin{proof}
+Indeed $u+11.5S\Ge4.1$ and $2y\Ge u>\gamma$, so
+$2y+S>\gamma+(4.1-\gamma)/11.5>1.007$. At either end with $d_q=1$ the internal
+nonmultiples, if any, are multiples of $N$ by Lemma~\ref{lem:multiplier}. With
+a main parameter $r$, Lemma~\ref{lem:positive-test} gives $q^2 N\Le nr$,
+contrary to $2y+S>1$. Thus every internal nondiagonal degree is divisible by
+$q$.
+
+For the exact row with adjacency matrix $J$, the product $JJ^\top$ has diagonal
+$N$ and row sum $N^2$. By coherence, $N^2\equiv N\bmod q$. This gives
+$N\equiv1\bmod q$ since $s<a$. We cannot have $d_b=d_c=1$ since $1<N<bc$. Now
+use Lemma~\ref{lem:negative-choice}, $d_a\ne0$ from Lemma~\ref{lem:unique} and
+$d_a\Le1$ from Lemma~\ref{lem:signs}.
+\end{proof}
+
+% PP 9_prime_parameters/5_exit.md#9_prime_parameters/5_exit::lem::four_equal
+\begin{lemma}\label{lem:four-equal}
+We can impose the same two primes in all four main cells within the
+local budget.
+\end{lemma}
+
+\begin{proof}
+\emph{Additional factors.} By Lemma~\ref{lem:tail} each parameter is $pt$ for
+$p\in\{r,s\}$. Put $V=\log_n t$ and $P=\log_n p$, with $P_*$ the logarithm of
+the other prime. Comparing with the exact row at the left gives $P_*+V\Le1-z$,
+and $P+V\Le x\Le1-z$. Hence
+\begin{equation*}
+  R+V\Le x,\qquad S+V\Le1-z,\qquad
+  9.5R\Ge4.1-u-2S\Ge2.1+2V .
+\end{equation*}
+
+Since $V<0.231$, this gives $V<R$. Apply Lemma~\ref{lem:tail}. If a parameter
+still has $t>1$, then $t$ is prime and $x+L+P+9.5V>4.1$. This gives the last
+hypothesis of Lemma~\ref{lem:after-bounds} by $P\Le x-V$. Also
+$V>1.1/8.5$ since $2x+L\Le3$.
+
+\emph{An occurrence in the partner cell.} Take either partner cell $C,C'$ or
+$D,D'$. Suppose one of its nonmultiples $Nd$ has $t\mid d$. Use
+Lemma~\ref{lem:multiplier}, transposing that cell if necessary, to obtain
+\begin{equation*}
+  V\Le\log_n d\Le\min(1-y-x+S-R,1-y-2S+R+\eta).
+\end{equation*}
+
+Using $\log_n d$ for the real variable in the last part of
+Lemma~\ref{lem:after-bounds} gives $y+U>1.02$ and $d/t<n^{0.017}$. If $d>t$,
+the smallest prime of $d/t$ has its full power there. Cut with this prime by
+Lemma~\ref{lem:factors}, counting $n^{1-\kappa}$ repetitions by
+Lemma~\ref{lem:short-rows}. Both exponents are less than
+$3+7.5(0.017)+1-\kappa<4$.
+
+If $d=t$, cut $Nt$ with $t$. The number of nonmultiples never decreases and
+each such cut increases it. Indeed on returns with $r,s$ fixed, every
+nonmultiple is divisible by $N$. In splitting an old nonmultiple the sum of the
+multiple degrees is divisible by $qN>n$, so none occur. The same comparison
+precludes nonmultiples inside any old multiple. By Lemma~\ref{lem:multiplier}
+the count is at most $n^{1-y-S}$. Therefore the ordinary exponent is at most
+\begin{equation*}
+  x+z+2U+9.5V+1-y-S<4.01,
+\end{equation*}
+by Lemma~\ref{lem:after-bounds}, and the second is smaller by $4.5V$. The
+inequality $y+U>1.02$ only depends on the fixed primes and indices. Thus the
+count remains valid when the additional factor changes.
+
+\emph{The remaining case.} Now $t$ divides none of the partner coefficients $d$
+on either side. By Lemma~\ref{lem:first-sign} and
+Lemma~\ref{lem:negative-choice}, one of the ends has $d_q=-j\Le-3$. At this end
+let $F$ be the source in the original prime cell and use
+Definition~\ref{def:coefficients} with $N=rs$, valid for all targets by
+Lemma~\ref{lem:multiplier}.
+
+In the partner cell the coefficients are the same at either source by
+transposition. From the actual endpoint of the parameter $pt$ compare its row
+with all the partner nonmultiples. The gcd with each is exactly $p$, so
+\begin{equation*}
+  i\Le n^{1-Z-P_*-V}\Le n^{1-Z-R-V}.
+\end{equation*}
+
+The congruences of Lemma~\ref{lem:negative-row} give $i_J=(1+j e_J)i$ as
+integers. Indeed $i_J\Le n/(qs)=o(q)$ by Lemma~\ref{lem:first-sign} and
+Lemma~\ref{lem:multiplier}, and $ji/q<2i/a=o(1)$ by
+Lemma~\ref{lem:negative-choice} and Lemma~\ref{lem:after-bounds}.
+
+Put $D_0=ji\Le2n^{1-x-R-V}$. The maximum in Lemma~\ref{lem:negative-row} is
+bounded using $e_JD_0+i_J\Le3D_0$. Its criterion holds since
+\begin{equation*}
+  j l_q D_0^2/q=O(n^{3-4x-y-2R-2V})=o(1),
+\end{equation*}
+by $l_q\Le n^{1-x-y}$ and Lemma~\ref{lem:after-bounds}. This is a
+contradiction.
+\end{proof}
+
+% PP 9_prime_parameters/5_exit.md#9_prime_parameters/5_exit::prop::prime_exit
+\begin{proposition}\label{prop:prime-exit}
+Within the local budget one can remove every state in which all the parameters
+of any one main cell are prime, apart from the separate permutation costs.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)} \emph{Rank estimates.} Use Lemma~\ref{lem:prime-list},
+Proposition~\ref{prop:exact-rows} and Lemma~\ref{lem:four-equal}. The partner
+exact rows at all four sources make each internal or partner multiple $qw$
+divisible by $qr$ or $qs$, by Lemma~\ref{lem:mixed-rows}. Each nonmultiple is
+divisible by $N$ by comparison with the two prime parameters. Thus
+Lemma~\ref{lem:partner-sums} applies. At least one of the strict inequalities
+$XX'<A^2$, $YY'<B^2$ in its notation must hold by the final product inequality
+there.
+
+In the first case $s\Le A^2-XX'\Le24s(ac/b)/r^2$ by congruence. Also $A\Le
+n/(cs)$ by Lemma~\ref{lem:multiplier} applied to the left exact row. In the
+second case $r\Le24(ac/b)/s$. Using $24\Le n^\eta$, the alternatives imply,
+respectively,
+\begin{equation*}
+  \begin{gathered}
+  x+z-y-2R+\eta\Ge0,\quad 2-2z-3S\Ge0,\\
+  x+z-y-U+\eta\Ge0 .
+  \end{gathered}
+\end{equation*}
+
+Since $U\Ge2R$, Lemma~\ref{lem:final-bounds} applies to both alternatives.
+
+\textup{(2)} \emph{Passing the test at $a$.} Take the initially designated $E$.
+By Lemma~\ref{lem:first-sign}, $d_a=1$. Every parameter from $C$ to $E$ has the
+form $pt$ as in Lemma~\ref{lem:four-equal}, since $b<N$ and the exact row
+forces a common prime. Both kinds occur. Again $P_*+\log_n t\Le1-z$. Any
+internal nonmultiple of degree $w$ at $E$ missing $p$ has gcd at most $t$ with
+$apt$. Thus
+\begin{equation*}
+  \log_n w\Le1-x-P+\log_n t\Le2-x-z-U<0.45,
+\end{equation*}
+by Lemma~\ref{lem:final-bounds}, contrary to Lemma~\ref{lem:short-rows}. Hence
+all such nonmultiples are divisible by $N$.
+
+Among parameters $rt$ cut the smallest if $t>1$. Use the end $E$ and the full
+chain on a prime of $t$. Here $\log_n t\Le1-z-S<R$ by $z>0.54$ and $U>\kappa$.
+Both exponents are at most
+\begin{equation*}
+  y+z+2x+2R+9.5(1-z-S)<3.97,
+\end{equation*}
+by Lemma~\ref{lem:final-bounds}. A parameter belonging to $r$ leaves only
+parameters belonging to $r$ as in Lemma~\ref{lem:tail}, now using $N>b$. Thus a
+minimum at least halves on every cut. When $t=1$, Lemma~\ref{lem:positive-test}
+would give $a^2N\Le nr$ if any internal nonmultiple existed. But
+$2x+S>2(0.423)+\kappa/2>1$. By the initial choice of $E$ all tests at $a$
+therefore pass.
+
+\textup{(3)} \emph{Contradiction and order of work.} Take $p=a,v=b,Q=c$ in
+Definition~\ref{def:wide}. Indeed $\psi=1-x-z<0.014$, $x>0.423$ and
+$z>0.54>0.51+2\psi$. The result of step 2 contradicts
+Proposition~\ref{prop:wide-test}.
+
+After every cut first restore the stage tests and Lemma~\ref{lem:main-lower}.
+Whenever one cell has only prime parameters, work with that choice, keeping the
+histories of the four choices separately. Use Proposition~\ref{prop:exact-rows}
+before Lemma~\ref{lem:four-equal} and step 2. Use Lemma~\ref{lem:decisions} to
+select the cuts. All costs allow intervening refinements. Each cut is a strict
+refinement or an exit.
+\end{proof}
+
+\subsection{Two classes with known direction sums}
+
+Assume three prime indices and two global colors. We use the signs of the
+direction sums for two classes at once. In the notation of
+Definition~\ref{def:block-form} we may reorder the primes while keeping $x<y<z$
+for their ordered logarithms, and $u=x+y$.
+
+% PP 10_signs/1_equations.md#10_signs/1_equations::def::signed_classes
+\begin{definition}\label{def:signed-classes}
+Order the primes $p,v,Q$ so that
+\begin{equation*}
+  p<v,\qquad d_A=1,\quad d_B=\eta\in\{1,-1\},\quad d_C=-s<0 .
+\end{equation*}
+
+Write $l=l_A$, $j=l_B$, $h=l_C$. Require $j=3$ when $\eta=-1$. For both classes
+$A,B$ require the direction sums between distinct sets of that class to be
+$\pm1$ modulo its index. Assume $x>0.38$ and $n^{2-2u}=o(n^x)$.
+
+In particular $1=(v+\eta p)Q-spv$ by Lemma~\ref{lem:unique}. By
+Lemma~\ref{lem:parity}, $l\Ge9$, $h\Ge3s$ and, for $\eta=1$, $j\Ge9$ and
+$l\equiv j\equiv1\bmod4$.
+\end{definition}
+
+% PP 10_signs/1_equations.md#10_signs/1_equations::def::sign_data
+\begin{definition}\label{def:sign-data}
+In addition to the conditions of Definition~\ref{def:signed-classes}, suppose
+that for some fixed $\delta>0$,
+\begin{equation*}
+  x>0.4,\qquad 3x+2u\Ge3+\delta,\qquad x+3u\Ge3+\delta,\qquad
+  4x+3y+2z\Ge4+\delta .
+\end{equation*}
+
+These inequalities already imply $2-2u-x\Le2x-1-\delta\Le-\delta$. The next
+block calculations will also apply when other information is available in place
+of these gaps.
+\end{definition}
+
+% PP 10_signs/1_equations.md#10_signs/1_equations::def::pencil
+\begin{definition}\label{def:pencil}
+Throughout the block calculation assume Definition~\ref{def:signed-classes}.
+Write $B_A=S_A+pD$ and $B_B=S_B+vE$ with $S_A,S_B$ skew and each off-diagonal
+entry equal to the unique sign in the corresponding residue class. Use
+$L,M,N,X,V,W$ of Lemma~\ref{lem:square}. Put $G_A=LL^\top$, $G_B=MM^\top$ and
+\begin{equation*}
+  \begin{aligned}
+  T_A&=S_AD+DS_A,& T_B&=S_BE+ES_B,\\
+  K_A&=(j-\eta l)I+\eta G_A-VV^\top,&
+  K_B&=(l-\eta j)I+\eta G_B-WW^\top,\\
+  M_A&=(h+sl)I-sG_A,&
+  M_B&=(h+\eta sj)I-\eta sG_B,\\
+  J_A&=M_A-XX^\top,& J_B&=M_B-X^\top X,\\
+  T_X&=S_AX+XS_B,& Q_X&=LM^\top+VW^\top .
+  \end{aligned}
+\end{equation*}
+
+Let $\mathcal L\subset\mathbb Q^4$ be the common kernel of the individual
+entries of the following three matrix expressions in $w,A,B,C$.
+\begin{equation*}
+  \begin{aligned}
+  w T_A+A D^2+B J_A+C K_A,\qquad
+  w T_B+A J_B+B E^2+C K_B,\\
+  w T_X+A DX+B XE-C Q_X .
+  \end{aligned}
+\end{equation*}
+
+We also use $w,A,B,C$ for the coordinate forms restricted to $\mathcal L$.
+\end{definition}
+
+% PP 10_signs/1_equations.md#10_signs/1_equations::lem::equations
+\begin{lemma}\label{lem:equations}
+We have $(1,p,v,Q)$ in $\mathcal L$. The matrices $D,E$ are even
+integral and skew. Also
+\begin{equation*}
+  S_A^2=G_A-(l+2)I,\qquad S_B^2=\eta G_B-(\eta j+2)I .
+\end{equation*}
+
+On the column spaces of $L,M$ the respective spectra of these squares are
+$0,-3,-3$. On the orthogonal complements the matrices are scalar. Both
+$M_A,M_B$ are positive definite.
+\end{lemma}
+
+\begin{proof}
+All three counts are at most $n^{1-u}=o(n^x)$ by Lemma~\ref{lem:few-sets}. Use
+Lemma~\ref{lem:lifted}. When $\eta=-1$, the same reduction of the $BB$ block
+uses $pQ\equiv-1\bmod v$ and $n\equiv2-j\bmod v$. It gives exactly the stated
+square by lifting bounded entries.
+
+The nonzero spectra of $G_A,G_B$ are those of $P_A,P_B$ in
+Lemma~\ref{lem:square}, respectively $l+2,l-1,l-1$ and $j+2\eta,j-\eta,j-\eta$.
+These give the square spectra. The smallest eigenvalue of each of $M_A,M_B$ on
+the column spaces is $h-2s\Ge s$. For $\eta=-1$ the second column space has
+dimension $j=3$, and all other complementary eigenvalues are positive.
+
+For the first expression in Definition~\ref{def:pencil} use the $AA$ block of
+$\mathcal F^2+nI$ from Lemma~\ref{lem:square}. Substitute $S_A^2$ and
+$n=2+lvQ+jpQ+hpv$ and use $vQ-1=spv-\eta pQ$. After division by $p$ one gets
+the expression at $(1,p,v,Q)$. In the $BB$ block use $pQ-\eta=\eta(spv-vQ)$ and
+divide by $v$. In the $AB$ block divide by $\sqrt{pv}$. This gives the other
+two expressions.
+\end{proof}
+
+% PP 10_signs/1_equations.md#10_signs/1_equations::lem::image_test
+\begin{lemma}\label{lem:image-test}
+Suppose $S_A^2 X=XS_B^2$.
+\begin{enumerate}
+\item When $l\ne j$, the image of $X$ lies in the column space of $L$, and the
+image of $X^\top$ in that of $M$.
+\item When $\eta=-1$, $XX^\top\preceq M_A$ and $l\Ge h$ cannot hold together.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Common spectrum.} Use Lemma~\ref{lem:equations}. If $l\ne
+j$, the only common eigenvalues are $0,-3$.
+
+\textup{(2)} \emph{The three columns.} Here $j=3$, so $l\ne j$. Taking the
+trace on the column space of $L$ and using odd entries gives
+\begin{equation*}
+  3l\Le\|X\|_{\mathrm F}^2\Le3(h+sl)-3sl=3h .
+\end{equation*}
+
+Thus $l=h$ and every entry of $X$ is a sign. The compression of $M_A-XX^\top$
+to those three dimensions vanishes by positivity and zero trace. Hence $X$ has
+rank three and $X^\top X$ has eigenvalues $l-2s,l+s,l+s$.
+
+All four sign rows of the form $(1,\pm1,\pm1)$ occur in $L$ by
+Lemma~\ref{lem:parity}. If $Lw$ has entries $\pm1$, expanding the four
+equations $(w_1\pm w_2\pm w_3)^2=1$ gives $w_i w_j=0$ for $i\ne j$. Thus $X=L
+O$ with $O$ a signed permutation matrix by rank three. But $X^\top X$ then has
+spectrum $l+2,l-1,l-1$, a contradiction.
+\end{proof}
+
+\subsection{Bounds for the four columns}
+
+Use the integral linear system of Definition~\ref{def:pencil}. Bounds in this
+subsection refer to individual scalar coefficients. All estimates are uniform
+in the counts $l,j,h$.
+
+% PP 10_signs/2_columns.md#10_signs/2_columns::def::scales
+\begin{definition}\label{def:scales}
+Use the following real numbers, all at least one except possibly $P_0$.
+\begin{equation*}
+  M_0=\frac n{p^2},\quad P_0=\frac n{v^2},\quad
+  R=\frac n{pv},\quad T_1=\frac n{pQ},\quad S=\frac n{vQ},\quad H=n^{1-u}.
+\end{equation*}
+
+In particular $RT_1=M_0 S$ and $T_1P_0=RS$.
+\end{definition}
+
+% PP 10_signs/2_columns.md#10_signs/2_columns::lem::column_sizes
+\begin{lemma}\label{lem:column-sizes}
+In the order $w,A,B,C$, the four coefficients of any individual equation are
+\begin{equation*}
+  O(\sqrt{RT_1}),\qquad O(M_0),\qquad O(R),\qquad O(T_1).
+\end{equation*}
+
+In particular all entries are $o(n^x)$ since $x>0.38$ and $R,T_1\Le H\Le
+n^{1-2x}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Sizes.} The prime $p$ is within a factor two of $n^x$. Indeed if $Q<p$
+then $\eta=1$ and $1+spv=(v+p)Q$ gives $p<2Q$. Thus
+\begin{equation*}
+  S\ll R,T_1\Le H\ll M_0,\qquad P_0\Le R,\qquad
+  l,j,h\Le S,\qquad s<2Q/p .
+\end{equation*}
+
+Here the count bound uses Lemma~\ref{lem:few-sets}. We use $\ll$ for a bound up
+to an absolute factor. In particular $sS<2R$.
+
+\emph{Operators.} By Lemma~\ref{lem:square}, Lemma~\ref{lem:equations} and the
+triangle inequality,
+\begin{equation*}
+  \begin{gathered}
+  \|S_A\|,\|S_B\|\ll\sqrt S,\quad
+  \|D\|\ll\sqrt{M_0},\quad\|E\|\ll\sqrt{P_0},\\
+  \|X\|\Le\sqrt R,\qquad\|V\|\Le\sqrt{T_1},\qquad\|W\|\Le\sqrt S .
+  \end{gathered}
+\end{equation*}
+
+Here $\|E\|\Le(\sqrt n+\|S_B\|)/v$ also works for $P_0<1$. Each of
+$G_A,G_B,LM^\top$ has entries of magnitude at most three. Apply these bounds to
+Definition~\ref{def:pencil}. For example $\|T_A\|\ll\sqrt{M_0 S}$,
+$\|T_X\|\ll\sqrt{RS}$, and the scalar parts of $M_A,M_B$ are $O(R)$. This gives
+the four column bounds.
+\end{proof}
+
+% PP 10_signs/2_columns.md#10_signs/2_columns::lem::columns
+\begin{lemma}\label{lem:columns}
+Under Definition~\ref{def:sign-data}, the four coordinate forms on $\mathcal L$
+are pairwise independent. In
+particular $\dim\mathcal L\Ge2$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:column-sizes} all minors of orders up to three are
+\begin{equation*}
+  O(M_0H^2)=O(n^{3-2x-2u})=o(n^x),
+\end{equation*}
+by Definition~\ref{def:sign-data}. If two coordinates were dependent on
+$\mathcal L$, the row span would contain a nonzero vector supported on them.
+Take an independent basis of rows. To annihilate the other two columns, take a
+minimal dependent subset of the rows restricted to those columns.
+
+Its size is at most three. Using signed maximal minors on independent
+restricted columns gives an integral combination whose full entries are minors
+of order at most three. In the one-row case use coefficient one. The full
+vector is nonzero by independence and kills $(1,p,v,Q)$ by
+Lemma~\ref{lem:equations}. This is impossible since each remaining entry has
+magnitude below the smaller prime bound $n^x$ and the two coordinates are
+coprime.
+\end{proof}
+
+% PP 10_signs/2_columns.md#10_signs/2_columns::lem::small_equation
+\begin{lemma}\label{lem:small-equation}
+Assume the gaps of Definition~\ref{def:sign-data}. Unless $\dim\mathcal L=4$ or
+a contradiction is already obtained, there is a
+nonzero row or difference of rows whose $w,B,C$ coefficients are bounded by
+\begin{equation*}
+  O(\sqrt{RS}),\quad O(P_0),\quad O(\sqrt{T_1 S}) .
+\end{equation*}
+
+For this row and any general row, the absolute minors on columns
+$(C,w),(B,w),(B,C)$ are respectively bounded by
+\begin{equation*}
+  O(T_1\sqrt{RS}),\qquad O(R\sqrt{RS}),\qquad O(R\sqrt{T_1S}) .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{If $E\ne0$.} Its square is not scalar, since a skew matrix of odd order
+is singular and $E^2=0$ implies $E=0$. In the second expression of
+Definition~\ref{def:pencil} take an off-diagonal entry or the difference of two
+diagonal entries with nonzero $B$ coefficient. This removes the scalar part of
+$M_B$. Thus the $w,A,B$ coefficients are $O(\sqrt{SP_0}),O(R),O(P_0)$,
+respectively, since $s\Le2Q/p\Le2R$. Substituting $(1,p,v,Q)$ gives the fourth
+bound
+\begin{equation*}
+  O\big((\sqrt{SP_0}+pR+vP_0)/Q\big)=O(S).
+\end{equation*}
+
+\emph{If $E=0$.} The second expression and Lemma~\ref{lem:columns} imply
+$J_B=K_B=0$. Thus $X^\top X=M_B$ is positive definite. If the third expression
+has a nonzero row, use it. Its $w$ coefficient is $O(\sqrt{RS})$, its $B$
+coefficient vanishes and its $C$ coefficient is $O(\sqrt{T_1S})$.
+
+Otherwise $DX=0$ and $S_AX=-XS_B$. If $\eta=1$, $X$ has rank $j\Ge9$ so
+Lemma~\ref{lem:image-test} forces $l=j$. Then $D=0$ and the first expression
+vanishes by independence of $B,C$. This gives dimension four.
+
+If $\eta=-1$, $K_B=0$ gives $l\Ge h$ from its diagonal. Since $X^\top X=M_B$
+has trace $3h$, oddness gives $3l\Le3h$. Hence $l=h$ and every entry of $X$ is
+a sign. By Lemma~\ref{lem:image-test} its columns are in the span of $L$. As in
+that proof the spectrum of $X^\top X$ is then $l+2,l-1,l-1$, whereas $M_B$ has
+spectrum $h-2s,h+s,h+s$.
+
+\emph{Minors.} Use Lemma~\ref{lem:column-sizes} for the other row. For $(C,w)$
+the products are $O(T_1\sqrt{RS})$. For $(B,w)$ use $P_0\sqrt{RT_1}\Le
+R\sqrt{RS}$ since $P_0 T_1=RS$ and $P_0\Le R$. For $(B,C)$ use $P_0 T_1=RS\ll
+R\sqrt{T_1S}$.
+\end{proof}
+
+\subsection{The case of a plane}
+
+The quadratic count equation holds at the actual point.
+We first show that it holds identically on the plane.
+
+% PP 10_signs/3_plane.md#10_signs/3_plane::lem::plane
+\begin{lemma}\label{lem:plane}
+Assume the gaps of Definition~\ref{def:sign-data}. If $\dim\mathcal L=2$, then
+$\eta=1$, and for some nonzero rational numbers
+$\rho,\sigma$ of the same sign,
+\begin{equation*}
+  C=\rho^2 A+\sigma^2 B,\qquad w=\rho A-\sigma B,\qquad
+  s=(\rho+\sigma)^2 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{Minors.} Take the equation of Lemma~\ref{lem:small-equation} and an
+independent equation. Since $A,B$ are independent by Lemma~\ref{lem:columns},
+the minor on $C,w$ is nonzero. With its absolute value $d$ as denominator,
+write
+\begin{equation*}
+  C=(a_1 A+b_1 B)/d,\qquad w=(a_2 A-b_2 B)/d .
+\end{equation*}
+
+Pairwise independence makes all four numerators nonzero. In the notation of
+Definition~\ref{def:scales} we have $d,|b_1|,|b_2|\ll H^2$ and
+$|a_1|,|a_2|\ll M_0 H$. By Lemma~\ref{lem:small-equation} and Cramer's rule,
+\begin{equation*}
+  |db_1-b_2^2|\ll R^2 T_1 S\Le n^{4-3x-3y-2z}=o(n^x).
+\end{equation*}
+
+Indeed $(pv)^2(pQ)(vQ)=pv(pvQ)^2$ and $pv\Ge n^u$. All first and second minors
+are $o(n^x)$ by Lemma~\ref{lem:columns}.
+
+\emph{Two reductions.} The integral quadratic form
+\begin{equation*}
+  d(B+\eta A)(a_1 A+b_1 B)-sd^2 AB-(a_2 A-b_2 B)^2,
+\end{equation*}
+vanishes at $(p,v)$ by Definition~\ref{def:sign-data}. Modulo $p$ this gives
+$db_1=b_2^2$ by the preceding bound. Since $a_2p=d+b_2v$ and $d<p$, we get
+$d\mid a_2^2$. Reducing modulo $v$ gives $v\mid\eta a_1-a_2^2/d$. We
+have
+\begin{equation*}
+  a_2^2/d\Le 2d/p^2+2|b_1|v^2/p^2=o(v),
+\end{equation*}
+because $v\Le c\Le n/b=n^{1-y}$ in every ordering of the three primes. Here
+$bc$ is a set size and $p\Ge n^x$. Thus $H^2v/p^2\ll n^{3-x-3u}=o(1)$. Thus the
+second pure coefficient vanishes too, and so must the mixed coefficient.
+
+\emph{Signs.} Put $\rho=a_2/d$, $\sigma=b_2/d$. The coefficient identities give
+\begin{equation*}
+  a_1/d=\eta\rho^2,\qquad b_1/d=\sigma^2,\qquad
+  s=\eta(\rho^2+\sigma^2)+2\rho\sigma .
+\end{equation*}
+
+Positivity of $s$ excludes $\eta=-1$. Since $a_2 p-b_2 v=d<\min(p,v)$ the two
+rational numbers have the same sign.
+\end{proof}
+
+We now return to Definition~\ref{def:signed-classes} alone and take
+the identities on the plane as hypotheses.
+
+% PP 10_signs/3_plane.md#10_signs/3_plane::lem::plane_counts
+\begin{lemma}\label{lem:plane-counts}
+Suppose $\dim\mathcal L=2$, $\eta=1$ and the identities of
+Lemma~\ref{lem:plane} hold on $\mathcal L$ for nonzero $\rho,\sigma$ of the
+same sign. Then $l=j$, $h=3$, $s=1$ and $D=E=0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Column lengths.} In the first two expressions of
+Definition~\ref{def:pencil} substitute the identities and take the coefficients
+of $A$ and of $B$, respectively. Thus
+\begin{equation*}
+  D^2+\rho T_A+\rho^2 K_A=0,\qquad
+  E^2-\sigma T_B+\sigma^2 K_B=0 .
+\end{equation*}
+
+Put $D_1=S_A+D/\rho$ and $E_1=S_B-E/\sigma$. Completing the squares by
+Lemma~\ref{lem:equations} gives
+\begin{equation*}
+  D_1D_1^\top+VV^\top=(j+2)I,\qquad
+  E_1E_1^\top+WW^\top=(l+2)I .
+\end{equation*}
+
+Since every entry of $V,W$ is odd, their squared column lengths give $l\Le j+2$
+and $j\Le l+2$. As $l,j\equiv1\bmod4$, equality $l=j$ follows. All entries of
+$V,W$ are signs since one entry of magnitude at least three adds at least
+eight.
+
+\emph{A singular Gram matrix.} Now $(l+2)I-V^\top V$ is positive semidefinite
+and singular. Indeed $D_1$ is skew of odd order, so $VV^\top$ has eigenvalue
+$l+2$. The diagonal of the singular matrix is two and the off-diagonal entries
+are odd, hence $\pm1$. Regard it as a Gram matrix.
+
+If $h\Ge4$, no three vectors can have negative product of their three pairwise
+inner products. Otherwise changing signs gives inner products all $-1$. Their
+sum then has squared norm zero, yet its inner product with a fourth vector is
+odd. With all products positive, make the first row positive by changes of
+sign. Every off-diagonal entry is then one and the matrix is positive definite,
+impossible.
+
+\emph{Even entries.} Thus $3s\Le h\Le3$. We get $s=1$ and $|\rho|,|\sigma|<1$
+by $s=(\rho+\sigma)^2$. Each row of $D_1$ has squared length $l-1$. Each
+off-diagonal entry has magnitude at least one, with equality only if the
+corresponding even entry of $D$ is zero. Thus $D=0$ and likewise $E=0$.
+\end{proof}
+
+\subsection{The obstruction for two signed classes}
+
+The remaining kernels have dimension at least three. If a correction matrix is
+nonzero, all coefficient rows are proportional and one modified skew matrix
+relates the two square spectra.
+
+% PP 10_signs/4_obstruction.md#10_signs/4_obstruction::lem::higher
+\begin{lemma}\label{lem:higher}
+Suppose the four coordinate forms on $\mathcal L$ are pairwise independent. If
+$\dim\mathcal L\Ge3$, then $\eta=1$, $l=j$, $h=3$, $s=1$ and $D=E=0$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{A nonzero correction.} First suppose $D\ne0$. If only $E$ is
+nonzero and $\eta=1$ we may exchange the two positive classes in the argument
+below, interchanging $V,W$ and replacing $X$ by $-X^\top$. The order $p<v$ is
+no longer needed.
+
+All coefficient bounds used after exchanging are just the $o(n^x)$ bound on
+single entries from Lemma~\ref{lem:column-sizes}. If $\eta=-1$ and $D=0$,
+independence of $B,C$ gives $J_A=0$, impossible since $M_A$ has rank $l$ and
+$X$ has only three columns.
+
+As $D^2\ne0$, the row space has dimension one. Write its generator as
+$(\lambda,1,\beta,\gamma)$ in the coordinate order of
+Definition~\ref{def:pencil}. Taking ratios gives
+\begin{equation*}
+  \begin{aligned}
+  T_A&=\lambda D^2,& J_A&=\beta D^2,& K_A&=\gamma D^2,\\
+  T_X&=\lambda DX,& E^2&=\beta J_B,& K_B&=\gamma J_B .
+  \end{aligned}
+\end{equation*}
+
+Thus $S'=S_A-\lambda D$ satisfies $(S')^2=S_A^2$ and $S'X=-XS_B$. In particular
+$S_A^2X=XS_B^2$.
+
+\textup{(2)} \emph{Unequal counts.} If $l\ne j$, then
+$\operatorname{rank}X\Le3$ by Lemma~\ref{lem:image-test}. Since $l\Ge9$,
+$J_A=M_A-XX^\top$ is positive in some direction. Hence $\beta<0$ and both
+$J_A,J_B$ are positive semidefinite. At least one of $K_A,K_B$ is positive
+semidefinite. If $\eta=-1$, either diagonal bound gives $l\Ge h$ since $j=3$
+and entries of $V,W$ are odd. This contradicts Lemma~\ref{lem:image-test}.
+
+For $\eta=1$ the two diagonal bounds on $K_A,K_B$ are $j-l+3-h$ and $l-j+3-h$.
+Hence $\max(l,j)\Ge\min(l,j)+h-3$. Taking the trace of $XX^\top\preceq M_A$ on
+the column space of $L$ gives
+\begin{equation*}
+  lj\Le\|X\|_{\mathrm F}^2\Le3h .
+\end{equation*}
+
+This contradicts $\min(l,j)\Ge9$.
+
+\textup{(3)} \emph{Equal counts.} Thus $l=j$ and $\eta=1$. If $\beta\Ge0$, the
+equation $\lambda+p+\beta v+\gamma Q=0$ implies $\gamma<0$, since
+$|\lambda|=o(n^x)$ by taking an entry with nonzero integral coefficient of $A$.
+Then $K_A=\gamma D^2$ has a positive diagonal entry, whereas its diagonal
+entries are at most $3-h\Le0$.
+
+If $\beta<0$, at least one of $K_A,K_B$ is positive semidefinite as in step 2.
+Thus $h=3$, $s=1$. Now $\operatorname{tr}M_A=l^2$ and
+$\operatorname{tr}XX^\top\Ge l^2$, contradicting $J_A=\beta D^2$ with strictly
+positive trace.
+
+\textup{(4)} \emph{Zero corrections.} We must have $D=E=0$. By pairwise
+independence this forces $K_A=K_B=J_A=J_B=0$. Positive definiteness of
+$M_A,M_B$ gives $l=j$, hence $\eta=1$. The diagonal bounds then give $h=3$ and
+$s=1$.
+\end{proof}
+
+% PP 10_signs/4_obstruction.md#10_signs/4_obstruction::lem::signed_end
+\begin{lemma}\label{lem:signed-end}
+Suppose the coordinates on $\mathcal L$ are pairwise independent. If
+$\dim\mathcal L=2$, suppose also that $\eta=1$ and the identities of
+Lemma~\ref{lem:plane} hold there for nonzero $\rho,\sigma$ of the same sign.
+These conditions are impossible for large $n$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:plane-counts} and Lemma~\ref{lem:higher}, we have $\eta=1$,
+$D=E=0$, $l=j$, $h=3$, $s=1$. Pairwise independence gives $K_A=K_B=J_A=J_B=0$
+and $T_X=Q_X=0$. Thus
+\begin{equation*}
+  VV^\top=LL^\top,\qquad WW^\top=MM^\top,\qquad VW^\top=-LM^\top .
+\end{equation*}
+
+Since $L,M$ have full column rank and $h=3$, there is a real orthogonal matrix
+$O$ of order three with $V=LO$ and $W=-MO$. For instance the first identity
+makes the column spaces equal and a left inverse of $L$ gives $OO^\top=I$. The
+third then fixes $W$.
+
+As $P_A=P_B$, we have $L^\top V+M^\top W=0$. The block from the singletons to
+class $C$ in Lemma~\ref{lem:square} therefore gives $B_C N=-NT$. Put $Y=VN=LK$
+with $K=ON$ invertible since $P_C$ is positive definite. In the $AC$ block of
+the square divide by $\sqrt{pQ}$ and multiply on the right by $N$. Then
+\begin{equation*}
+  S_A Y-YT+v(XWN-LP_C)=0 .
+\end{equation*}
+
+Since $\|S_A\|=O(\sqrt l)$, $\|Y\|=O(\sqrt l)$, the integer matrix $S_A Y-YT$
+has norm $O(l)=o(v)$ and is divisible by $v$. Thus it vanishes. By
+Lemma~\ref{lem:lifted}, $S_A L=-LT$, giving $TK=-KT$. Finally
+$4l\|Y\|^2=O(l^2)=o(v)$ since $l^2/v\Le n^{2-2u-x}=o(1)$ by
+Definition~\ref{def:signed-classes}. This contradicts Lemma~\ref{lem:axes}.
+\end{proof}
+
+% PP 10_signs/4_obstruction.md#10_signs/4_obstruction::prop::sign_obstruction
+\begin{proposition}\label{prop:sign-obstruction}
+The hypotheses of Definition~\ref{def:sign-data} cannot hold for large $n$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:signed-end} using Lemma~\ref{lem:columns} for independence
+and Lemma~\ref{lem:plane} in dimension two.
+\end{proof}
+
+% PP 10_signs/4_obstruction.md#10_signs/4_obstruction::lem::positives
+\begin{lemma}\label{lem:positives}
+Suppose two indices have $d_q=1$ and both direction tests pass. For any fixed
+$\epsilon_0>0$ and sufficiently large $n$ it is impossible to have
+\begin{equation*}
+  x>0.4+\epsilon_0,\qquad x+4u>4+\epsilon_0 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Order the two positive indices increasingly for $p,v$ and use $\eta=1$. We have
+\begin{equation*}
+  3x+2u=(5x+x+4u)/2,\quad x+3u=x+4u-u,\quad
+  4x+3y+2z\Ge x+4u .
+\end{equation*}
+
+For the last inequality use $2z\Ge x+y$. Since $u\Le1$, these give the fixed
+gaps of Definition~\ref{def:sign-data}, contradicting
+Proposition~\ref{prop:sign-obstruction}.
+\end{proof}

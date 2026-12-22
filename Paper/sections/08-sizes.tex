@@ -1,0 +1,989 @@
+\section{The possible row sizes}\label{sec:sizes}
+
+A third point over an edge ranges over a row of a triple color.
+Two such row sizes constrain one another through the number of ways to
+complete a path. We use this constraint first at a single source, then
+compare sources by permuting the three points. Throughout the size
+arguments letters denoting primes, sets and logarithms are local.
+In particular $p$ in a list of integer factors need not be the field
+characteristic.
+
+\subsection{Splitting rows and counting attempts}
+
+Keep the global colors fixed under Definition~\ref{def:large}. An exit here is
+a proper split of an earlier variable, of $S$, or of a global color. The
+coefficients are computed over the field of the query, while all statements
+about counts and sizes are over the integers.
+
+% PP 5_sizes/1_rules.md#5_sizes/1_rules::def::source
+\begin{definition}\label{def:source}
+A source is a nonidentity global color $a$. A row at $a$ is a triple color of
+degree $t$
+from $Y_a(x)$ to a specified $Y_b(x)$, called its cell. We omit the diagonal.
+Singletons are matchings. At a fixed pair $(x,y)\in E_a$, the rows partition
+$S\setminus\{x,y\}$.
+
+Write
+\begin{equation*}
+  \gamma=82/115,\qquad \tau=1-\gamma,\qquad G=4n^\gamma .
+\end{equation*}
+
+Local exponents are quoted before multiplying by the anchor width $nk$. We
+allow $(4.1,4)$ per source or $(m n^{4.1},m n^4)$ in sizes for all sources,
+since $mnk<n^2$. The upkeep and the work at exits in
+Proposition~\ref{prop:entry} are already counted. The bounds are for
+sufficiently large $n$ as permitted by Lemma~\ref{lem:truncation}.
+\end{definition}
+
+% PP 5_sizes/1_rules.md#5_sizes/1_rules::lem::repeated
+\begin{lemma}\label{lem:repeated}
+In the whole history at fixed global colors the following rules hold, including
+returns from other calculations.
+\begin{enumerate}
+\item If a class of calls is made at a source with at most $B$ nonsingleton
+rows, and each refines a row at that source or exits, there are $O(m(B+1))$
+such calls in all. The same rule applies at the transpose cell provided the
+change is also a change at the chosen source.
+\item One may restore the condition $t>G$ on every nonsingleton row after any
+other row splits within the local bounds. On return, for every source the
+nonsingleton degrees have gcd one, none is a prime power and
+\begin{equation*}
+  \sum_i \frac{t s_i}{\gcd(t,s_i)^2}\Le2n,
+\end{equation*}
+for any one of them $t$ and the remaining ones $s_i$. In particular every two
+have a common prime divisor.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Counting.} Every old nonsingleton row leaves a nonsingleton
+descendant since its cell has at most one matching. A refinement either
+increases the count or creates a new matching. At most $m$ matchings can ever
+be created per source. Here $B$ may be enlarged by $m$. In fact each source
+always has at least $m$ nonsingleton rows since $k>2$. If $B<m$ no qualifying
+calls occur. Apply monotonicity up to the last qualifying call.
+
+\textup{(2)} \emph{Short rows.} Use Lemma~\ref{lem:upkeep} and
+Lemma~\ref{lem:matching-blocks} first. If a nonsingleton row has size at most
+$n^{3/5}$ use a smaller call. If all at that source exceed that bound,
+Lemma~\ref{lem:rows} and Lemma~\ref{lem:bessel} give the displayed inequality
+and pairwise intersection of prime factors. The cells $(a,a)$ and $(a,a^*)$
+have nonsingleton totals $k-1,k$ by Lemma~\ref{lem:matching-blocks}. Thus the
+gcd is one and a prime power is impossible.
+
+Now use the composite bound of Lemma~\ref{lem:local-bounds} through $G$. At a
+source needing either operation always take its smallest nonsingleton degree.
+If no matching is added, a split at the source at least halves this minimum.
+Other refinements do not increase it between additions of matchings.
+
+If a new matching appeared in a cell already linked by earlier matchings,
+composition would give a second matching or an exit. Thus any change in the
+equivalence relation merges classes. In particular this alone bounds the number
+of merges by $m-1$. We can arrange to work on only one small row at a time,
+following it at its source until the next merge or exit. Without either event
+every split leaves two nonsingleton descendants, so the process cannot last
+more than $O(\log n)$ steps.
+
+Other tasks wait until no such row exists. The cost of one attempt is at most
+the larger of $(6.1(3/5),6(3/5))$ and $(5.75\gamma,3.5\gamma)$ in exponents,
+with $5.75\gamma=4.1$. This pays for all restorations.
+\end{proof}
+
+% PP 5_sizes/1_rules.md#5_sizes/1_rules::def::degrees
+\begin{definition}\label{def:degrees}
+In a restored configuration call a nonsingleton row with exactly two prime
+factors a \emph{pair}. They are distinct. Call a row with three prime factors
+all exceeding $4n^\beta$ a \emph{witness}. Prime factors are always counted
+with multiplicity. Put
+\begin{equation*}
+  b=0.295,\qquad \beta=0.28,\qquad \rho=1-2\beta=0.44,\qquad \sigma=0.2416 .
+\end{equation*}
+
+In size arguments lower-case letters used as primes refer to ordinary integers.
+In particular a local prime $p$ in these arguments is unrelated to the field
+characteristic. An upper-case letter such as $P$ for $p$ denotes $\log_n p$
+when specified.
+\end{definition}
+
+% PP 5_sizes/1_rules.md#5_sizes/1_rules::lem::initial_tests
+\begin{lemma}\label{lem:initial-tests}
+Within the local bounds one can impose all the following conditions at every
+return.
+\begin{enumerate}
+\item Both factors of a pair exceed $n^b$.
+\item A row $uvA$ with primes $u,v>n^\beta$ and $A>1$ has $A$ prime and
+$A>n^\sigma$.
+\item A row $pV$ with a prime $n^\beta<p\Le2n^\rho$ and $V\Le2n^\rho$ cannot
+have $V$ composite.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Pairs.} Fix a pair $pq$ with $p<q$ and write $P=\log_n p$,
+$Q=\log_n q$. Every nonsingleton row is one of $pqZ,pV,qW$, where $q\nmid V$
+and $p\nmid W$. All three classes occur by Lemma~\ref{lem:repeated}.
+
+The first class has at most $n^{1-P-Q}$ rows. For the second, $\sum qV\Le2n$
+and $pV>G$, so the count is at most $2n^{\tau+P-Q}$ and $Q<P+\tau$. Compare one
+such $pV$ with each $qW$. Since $\gcd(pV,qW)=\gcd(V,W)$,
+\begin{equation*}
+  2n\Ge pqVW/\gcd(V,W)^2\Ge pqV/W,\qquad W>n^{Q-\tau}/2 .
+\end{equation*}
+
+Thus the third count is $O(n^{1-2Q+\tau})$, which also bounds the first. In
+each pair of dyadic intervals for $p,q$ use part 1 of Lemma~\ref{lem:factors}
+on $pq$ if $P\Le b$. Charge repetitions by Lemma~\ref{lem:repeated} with the
+counts just found. The total ordinary exponent before $mnk$ is at most
+\begin{equation*}
+  \max\{1+9.5b+\tau,11.5b+2\tau\}<4.09 .
+\end{equation*}
+
+\textup{(2)} \emph{A cofactor after two primes.} We have $A\Le n^\rho$. For
+composite $A$ its smallest prime factor is at most $n^{\rho/2}$ and hence
+smaller than $u,v$. Its full power in $uvA$ therefore divides $A$. Apply the
+composite bound of Lemma~\ref{lem:factors} with $h=A$, $w=uv$, using $w\Le
+n/h$. For $1<A\Le n^\sigma$ prime, use the full chain. Including $n^\tau$
+repetitions per source by Lemma~\ref{lem:repeated}, the ordinary exponent is at
+most
+\begin{equation*}
+  \tau+\max\{2+7.5\sigma,2+3.75\rho,3+1.5\rho\}<4.1 .
+\end{equation*}
+
+\textup{(3)} \emph{A cofactor after one prime.} For composite $V$ its smallest
+prime is at most $\sqrt{2}n^{\rho/2}<p$, so its full power in $pV$ divides $V$.
+In Lemma~\ref{lem:factors} use $h=V$, $w=p$, both at most $2n^\rho$. The
+ordinary exponent with repetitions is at most
+$\tau+\max\{7.75\rho,7.5\rho\}<4.1$ up to an absolute factor in sizes.
+
+In all three tests the second exponent is at most $3.5$ per call and the number
+of calls per source costs at most the additional exponent $\tau$.
+\end{proof}
+
+\subsection{Refining a path of length two}
+
+A set of paths has three projections on pairs of its vertices. We use the sizes
+of the fibers of these projections, also after restricting the path set.
+
+% PP 5_sizes/2_paths.md#5_sizes/2_paths::def::path
+\begin{definition}\label{def:path}
+Use three fibers with repetition allowed. Take a color $R$ from the first to
+the second, $J$ from the second to the third and $L$ from the first to the
+third. Consider triples $(y,z,w)$ with
+\begin{equation*}
+  (y,z)\in R,\qquad(z,w)\in J,\qquad(y,w)\in L .
+\end{equation*}
+
+Call $L$ the target. Put $T_R,T_J,U$ for the three forward valencies. The
+support of the product $RJ$ consists of the possible targets. A nonempty
+portion is uniform if over every element of each indicated color, throughout
+the anchor family, the number of completions is constant. Denote these three
+positive integers by $d_R,d_J,d_L$.
+\end{definition}
+
+% PP 5_sizes/2_paths.md#5_sizes/2_paths::lem::projections
+\begin{lemma}\label{lem:projections}
+The full set for a possible target is uniform. On a uniform portion one has
+\begin{equation*}
+  |L|d_L=|R|d_R=|J|d_J,\qquad d_L\Le T_R T_J/U ,
+\end{equation*}
+where color sizes count ordered pairs in one component. One can split the
+completions over any projection of degree greater than one, at the price of a
+proper split on that degree times the size of the projected color. Either a
+color, a fiber or an earlier variable splits, or the portion can be replaced by
+a uniform portion of at most half its size. Besides the splitting calls, the
+cost per step relative to the anchors is $(n^3,0)$ for fibers of size at most
+$n$.
+\end{lemma}
+
+\begin{proof}
+The initial counts are intersection numbers using transposes as necessary.
+Count the restricted triples three ways, and count all paths starting at a
+vertex of the first fiber for the inequality.
+
+Store the portion by an indicator on the three unrestricted coordinates in the
+fibers. Restrict it to the chosen color by its row polynomial and take the
+monic factor of completions by Lemma~\ref{lem:masks}. This also checks
+uniformity, with an earlier distinction allowed. A split of that factor gives
+two indicators by CRT. Impose zero outside the projected color. Run the same
+test on one part over all three projections. In case of disagreement one has a
+genuine refinement by Lemma~\ref{lem:tests}. Otherwise either part is uniform
+by subtraction. These operations use rank at most $n^3$ by
+Lemma~\ref{lem:arithmetic}. No list of the points of a fiber is needed.
+\end{proof}
+
+% PP 5_sizes/2_paths.md#5_sizes/2_paths::lem::connected
+\begin{lemma}\label{lem:connected}
+Let $J$ be a row at $a$ in a cell $(a,b)$, of degree $T_J>G$. Regard the two
+fibers as separate copies even if $a=b$. The bipartite graph of $J$ is
+connected.
+
+Suppose a class of allowed rows at $a$ contains $J$ and the singleton rows,
+including the diagonal, and every excluded row is larger than $T_J$. If an
+excluded row occurs in either of these two cells $(a,a),(a,b)$, there is a path
+from an allowed nonsingleton row $R$ followed by $J$ or its transpose to an
+excluded target. One can find the three colors on the intersection table.
+\end{lemma}
+
+\begin{proof}
+The relation on the starting fiber of being connected by an even walk is a
+union of colors, since it is the union of the supports of powers of $JJ^\top$
+including power zero. Hence the classes have the same size dividing $k$. Their
+size is at least $T_J$ by going out and back. By Definition~\ref{def:large}
+every proper divisor of $k$ is below $n^{0.59}$. The even walks therefore reach
+the whole starting fiber, and one more step reaches all of the other fiber.
+
+From a fixed starting point take a first step into an excluded row. The
+preceding row cannot be a singleton, since its next steps reach only $T_J$
+points, whereas the entire target occurs by coherence. This proves the
+assertion. Searching all products on these two fibers suffices.
+\end{proof}
+
+% PP 5_sizes/2_paths.md#5_sizes/2_paths::lem::path_cut
+\begin{lemma}\label{lem:path-cut}
+Suppose in Lemma~\ref{lem:connected} the allowed nonsingletons are pairs and
+$U>T_J$. Relative to $nk$ the cost per projection test is at most $(n^2,0)$.
+All three colors have sizes $k$ times their respective degrees, and
+\begin{equation*}
+  U d_L=T_R d_R=T_J d_J .
+\end{equation*}
+
+One may follow $d_L$ down, using smaller calls when eligible. If a prime $w$
+divides every such $d_L=w g$ and $1<g<w$, the ordinary and second sizes of a
+split over $L$ are at most
+\begin{equation*}
+  U w^2g^{9.5},\qquad U w^2g^5 .
+\end{equation*}
+
+When $d_L=1$ a final step of exponents at most $(1+6.1\tau,1+6\tau)$ suffices.
+The path calculation ends after $O(\log n)$ calls by a refinement at $a$ or an
+exit.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:projections} with bound $k$ in place of $n$, leaving the
+initial anchor $x$ outside. Dividing by $nk$ gives the stated cost. If $g>1$
+use Lemma~\ref{lem:factors} on $g$ when $w g$ is odd and prime to the
+characteristic. For even sizes or multiples of the characteristic the cheaper
+tests Lemma~\ref{lem:orientation} and Lemma~\ref{lem:characteristic} suffice.
+If $d_L=1$, then $d_J=U/T_J$ is an integer strictly between one and $n^\tau$.
+Split over this last edge. A uniform smaller portion is impossible. Every split
+involves the chosen source because $J$ or its transpose lies there, as do
+$R,L$.
+\end{proof}
+
+\subsection{Several pair sizes}
+
+Use Lemma~\ref{lem:initial-tests} after every refinement. At a fixed source we
+consider only the nonsingleton rows. A multiple in this subsection means a
+strict multiple.
+
+% PP 5_sizes/3_pairs.md#5_sizes/3_pairs::lem::several
+\begin{lemma}\label{lem:several}
+Within the local bounds, a source with at least two different pair sizes can be
+made to have only pairs, or to lose this condition on the number of pair sizes.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Possible sizes.} Two different pairs have sizes $pq,pv$ for
+distinct primes $p,q,v$. A row missing $p$ must contain $qv$. In particular
+$pqv>G n^b>n$. If there were a third pair $pw$ with $w$ outside the three
+primes, the row missing $p$ would contain $qvw$. Comparing it with $pq$ in
+Lemma~\ref{lem:repeated} would give $pvw\Le2n$, impossible. Thus the only
+possible third pair size is $qv$.
+
+Suppose a nonpair exists. If $qv$ is a pair size, each row is divisible by
+exactly one of the three pair products. If it is not, fix a row missing $p$ of
+size $qvA$. By Lemma~\ref{lem:initial-tests} the extra factor $A$ is prime and
+exceeds $n^\sigma$. Comparing with both pair sizes gives
+\begin{equation*}
+  \max(pq,pv,qv)A\Le2n,\qquad A<n^\tau .
+\end{equation*}
+
+A row divisible by $p$ and by neither $q$ nor $v$ would share just $A$ with
+$qvA$, giving $pqv\Le2n$. Thus in both cases every nonpair is one of
+$pqA,pvA,qvA$, with $A$ allowed for now to vary. For a multiple of a pair size
+one has $A\Le n/G$. Comparing it with each of the other available pairs bounds
+the corresponding products by $2n$ as above.
+
+If $qv$ is absent as a pair and there is a multiple of $pq$ or $pv$, its extra
+prime must agree with the one on $qvA$. Indeed for two different types with
+different extras the estimate would bound the product of the two unshared
+original primes times both extras by $2n$. That pair product is greater than
+$G$ and $\gamma+2\sigma>1$.
+
+The same comparison applies to different types when all three pairs occur. In
+particular if at least two types of nonpairs occur, all their extra primes
+agree and the displayed bound holds for all. If only one type occurs and two
+pair sizes occur, this type must be $qvA$.
+
+\textup{(2)} \emph{Two pair sizes, or several types of nonpairs.} The row count
+is $O(n^{\tau-\sigma})$. To count the pairs, compare each kind with a fixed
+nonpair of a different type by Lemma~\ref{lem:repeated}. When only $pq,pv$
+occur as pairs, compare both with $qvA$. Every summand is at least $G
+n^\sigma$, since the two unshared primes form an available pair. For the
+nonpairs, each multiple of an available pair has size at least $G n^\sigma$. If
+$qv$ is absent, compare all $qvA$ with $pq$ to get the same lower bound on each
+summand.
+
+All three original primes are below $n^{0.464}$ since $1-\sigma-b<0.464$. All
+pairs have size at most $2n^{1-\sigma}$ and the nonpairs have size greater than
+$n^{2b+\sigma}$, with $2b+\sigma>1-\sigma$. The pair rows together have total
+$O(n^{1+\tau-2\sigma})=o(k)$. Thus any pair $J$ reaches a nonpair target with a
+pair $R$ by Lemma~\ref{lem:connected}, applied with only pairs and singletons
+allowed.
+
+When several nonpair types occur write $a_0=\log_n A$ for the common extra
+exponent. If $a_0\Le0.278$, split a nonpair by $A$. The same dyadic count
+with $a_0$ replacing $\sigma$ gives exponent
+\begin{equation*}
+  2+\tau+6.5(0.278)<4.1 .
+\end{equation*}
+
+Otherwise if the target is a multiple of an available pair,
+Lemma~\ref{lem:projections} gives
+\begin{equation*}
+  d_L\Le 4n^{2-\gamma-3a_0}\Le4n^{0.454}.
+\end{equation*}
+
+Such a target here requires several types or all three pairs. Use
+Lemma~\ref{lem:path-cut} and smaller calls, at ordinary exponent at most
+$1+\tau-\sigma+6.1(0.454)<4$. Its last step covers $d_L=1$.
+
+\textup{(3)} \emph{The target $qvA$ with only two pair sizes.} On every uniform
+portion $d_L=pg$ by Lemma~\ref{lem:path-cut}. Interchange $q,v$ if necessary so
+that $q\Ge v$.
+Since $pqA\Le2n$,
+\begin{equation*}
+  g\Le\frac{pq}{vA}\Le 2n^{1-2\sigma-b}<p .
+\end{equation*}
+
+If $g=1$, use a smaller call. Otherwise $p\nmid g$, and the ordinary
+cost at width $qvA$ satisfies
+\begin{equation*}
+  qvA\,p^2g^{9.5}
+    \Le\frac{(pqA)^{11.5}}{qv^{8.5}A^{20}}
+    \Le 2^{11.5}n^{11.5-9.5b-20\sigma}.
+\end{equation*}
+
+Including repetitions the
+maximum is
+\begin{equation*}
+  \tau-\sigma+\max\{1+6.1(0.464),11.5-20\sigma-9.5b\}<4 .
+\end{equation*}
+
+\textup{(4)} \emph{Three pair sizes with only $pqA$ as nonpairs.} All pair
+products are between $G$ and $2n^{1-\sigma}$. Dividing the product of two by
+the third bounds each prime between $n^{0.333}$ and $n^{0.403}$, so none
+divides $k$. The source $a^*$ has the same row sizes as $a$ by exchanging the
+first two vertices. There is a row $J$ of size $pv$ in $(a,a^*)$, since
+otherwise $q\mid k$.
+
+Take a cell $(a,c)$ containing a nonpair, and fix a point in $Y_c(x)$. On the
+two sides of the connected graph of $J$ (Lemma~\ref{lem:connected}) mark points
+joined to that fixed point by a nonpair. The first side has both marked and
+unmarked points since $pq\nmid k$ and column degrees are positive. A crossing
+edge gives a path consisting of $J$ or its transpose and an unmarked relation
+$R$ to the fixed point. The target has size $U=pqA$. A singleton $R$ is
+impossible as $U>pv$. Thus $R$ is a pair. Find the colors by a positive
+intersection number in the table.
+
+By Lemma~\ref{lem:projections}, $U d_L=pv d_J=T_R d_R$. Thus $d_L=v g$ where
+$g\Le T_R/(qA)\Le2n^{1-2\sigma-0.333}<n^{0.184}$. As in
+Lemma~\ref{lem:path-cut} use $g$ if $g>1$, and a smaller call otherwise. Allow
+the full count at the two transpose sources. A change at either induces a
+change at the other by exchanging the first two vertices. The larger exponent
+is at most
+\begin{equation*}
+  1+\tau+\max\{6.1(0.403),2(0.403)+9.5(0.184)\}<4.
+\end{equation*}
+
+In every case Lemma~\ref{lem:repeated} pays for the calls over the whole
+history, also after excursions to other cases. The direct cuts of step 2 have
+second exponent at most $3.5+\tau<4$. All other ordinary bounds below four
+dominate their second bounds.
+\end{proof}
+
+\subsection{One pair size and a witness}
+
+Retain the preliminary cuts (Lemma~\ref{lem:initial-tests}). The same-source
+estimates apply to rows in different cells. All divisibility statements about
+rows in this subsection concern nonsingletons.
+
+% PP 5_sizes/4_one_pair.md#5_sizes/4_one_pair::lem::multiple_witness
+\begin{lemma}\label{lem:multiple-witness}
+Suppose $pq$ is the only pair size at a source, $p<q$, and $pqA$ is a witness
+there. Such states can be eliminated within the local bounds.
+\end{lemma}
+
+\begin{proof}
+\emph{At most five sizes.} We have $4n^\beta<A<n^\tau<n^b$ and
+$pq<n^{1-\beta}$. Thus $p<n^{0.36}$ and $q<n^{0.425}$. There is a row $pV$
+missing $q$. If it also misses $A$, then $qAV\Le2n$ by
+Lemma~\ref{lem:repeated}. Thus $V<2n^{1-b-\beta}$ and the last part of
+Lemma~\ref{lem:initial-tests} excludes a composite $V$. A prime would give a
+different pair.
+
+Hence every row missing $q$ has the form $pAD$ with $D$ a prime exceeding
+$n^\sigma$ by Lemma~\ref{lem:initial-tests}, since $pA$ is not an allowed pair.
+Similarly those missing $p$ are $qAD'$. If $D\ne D'$ comparison gives
+$pqDD'\Le2n$, contrary to $\gamma+2\sigma>1$. Thus there is a single $D$,
+possibly $A$.
+
+Every remaining nonpair has the form $pqL$ with $L$ a prime between $n^\sigma$
+and $n^\tau$. If $L\notin\{A,D\}$ then comparing with $pAD$ gives $qLAD\Le2n$,
+impossible by $b+2\sigma+\beta>1$.
+
+\emph{Counts.} Compare $pAD$ with all pairs. Their total degree is at most
+$2np/(AD)$, with exponent at most $1+0.36-\beta-\sigma<102/115$. In particular
+the pairs and singletons together have degree $o(k)$. All nonpairs are larger
+than $pq$ since $AD>q$. The number of pairs is at most $2n/(qAD)$. All possible
+nonpair sizes exceed $n^{b+\beta+\sigma}$, so there are $O(n^{0.184})$ rows
+altogether.
+
+If $D\Le n^{0.26}$ use part 1 of Lemma~\ref{lem:factors} with the prime $D$ in
+$pAD$. Even charging $n^\tau$ attempts per source, the two exponents are at
+most
+\begin{equation*}
+  \tau+2(0.36+\tau+0.26)+7.5(0.26)<4.1,\qquad
+  \tau+2+3(0.26)<4 .
+\end{equation*}
+
+\emph{Path.} Otherwise apply Lemma~\ref{lem:connected} with pairs and
+singletons allowed. Here $T_R=T_J=pq$. For target $pqL$ with $L=A$ or $D$ the
+number $d_L$ of completions is at most $pq/L<n^{0.46}$. With
+Lemma~\ref{lem:path-cut} the larger exponent is at most $1.184+6.1(0.46)<4$.
+
+For target $pAD$ or $qAD$ one has $d_L=w g$ with $w=q$ or $p$, respectively.
+Here $g\Le pq/(AD)<n^{0.199}$ since $pq<n^{1-\beta}$ and $AD>n^{\beta+\sigma}$.
+For $g=1$ use a smaller call. Otherwise use the cofactor in
+Lemma~\ref{lem:path-cut}. The ordinary exponent is at most
+\begin{equation*}
+  1.184+\max\{6.1(0.425),2(0.425)+9.5(0.199)\}<4.1 .
+\end{equation*}
+
+The second uses $6$ and $5$ in place of $6.1$ and $9.5$, giving less than $4$.
+Apply Lemma~\ref{lem:repeated} throughout.
+\end{proof}
+
+% PP 5_sizes/4_one_pair.md#5_sizes/4_one_pair::def::exceptional
+\begin{definition}\label{def:exceptional}
+At one source the nonsingleton sizes are precisely
+\begin{equation*}
+  pv,\quad pQ,\quad vQ,\qquad Q=qr ,
+\end{equation*}
+where $p,v$ are distinct primes exceeding $n^b$, the primes $q,r$ exceed
+$4n^\beta$ and may be equal, and $p,v,Q$ are pairwise coprime. Each of $p,v$ is
+less than $n^\rho$.
+\end{definition}
+
+% PP 5_sizes/4_one_pair.md#5_sizes/4_one_pair::lem::touching
+\begin{lemma}\label{lem:touching}
+If a pair and a witness occur together, after Lemma~\ref{lem:several} and
+Lemma~\ref{lem:multiple-witness} one can impose
+Definition~\ref{def:exceptional} within the local bounds.
+\end{lemma}
+
+\begin{proof}
+First observe that if a row has gcd a single prime $w$ with a witness, it is a
+pair. Write the witness $wU$ and that row $wV$. Then $U>n^{2\beta}$ and
+$UV\Le2n$ by Lemma~\ref{lem:repeated}. Thus $w\Le n^\rho$ and $V\Le2n^\rho$.
+Use Lemma~\ref{lem:initial-tests}.
+
+The only pair size is now $pv$, say, and a witness shares exactly $p$ with it.
+Every row missing $p$ must contain $v$ and share at least two factors with the
+witness. Thus the witness contains $p$ just once and is $pQ$ as in
+Definition~\ref{def:exceptional}. Each row missing $p$ is divisible by $vQ$. It
+equals $vQ$ by part 2 of Lemma~\ref{lem:initial-tests} with the two specified
+primes $v,q$. In particular $p,v<n^\rho$.
+
+Any nonpair not containing $Q$ must have size $pqA$ after exchanging $q,r$ if
+necessary. Here $A$ is prime and exceeds $n^\sigma$ by
+Lemma~\ref{lem:initial-tests}. If $v$ occurs then $A=v$, giving a witness
+divisible by the pair, already excluded. Otherwise $\gcd(pqA,vQ)=q$, even if
+$q=r$. This gives
+\begin{equation*}
+  2n\Ge \frac{pqA\cdot vQ}{q^2}=pvr A>n^{\gamma+\beta+\sigma},
+\end{equation*}
+a contradiction. Thus each nonpair contains $Q$ and at least one of $p,v$. It
+equals $pQ$ or $vQ$ by another application of Lemma~\ref{lem:initial-tests}.
+\end{proof}
+
+\subsection{Classification at one source}
+
+We use the preliminary tests (Lemma~\ref{lem:initial-tests}), followed by
+Lemma~\ref{lem:several}, Lemma~\ref{lem:multiple-witness} and
+Lemma~\ref{lem:touching}. Whenever they change a row, restore all earlier
+tests. The estimates apply to the entire history while global colors are fixed.
+
+% PP 5_sizes/5_classification.md#5_sizes/5_classification::def::families
+\begin{definition}\label{def:families}
+Say a source is of type
+\begin{itemize}
+\item I if its nonsingleton sizes are $pq,pv,qv$ for three distinct primes,
+\item II if they are as in Definition~\ref{def:exceptional},
+\item III if they are all four products of three out of four distinct primes,
+each product exceeding $H=64n^{6/7}$, and at least one row is a witness.
+\end{itemize}
+
+All sizes in this list occur at the source, and exceed $G$.
+\end{definition}
+
+% PP 5_sizes/5_classification.md#5_sizes/5_classification::lem::sets
+\begin{lemma}\label{lem:sets}
+If all nonsingleton rows are pairs, the source is of type I. If all have three
+prime factors and any two share at least two factors with multiplicity, then
+their sizes are all four products of three out of four distinct primes.
+\end{lemma}
+
+\begin{proof}
+In the first case take two pairs $pq,pv$. There must be a row missing $p$,
+hence $qv$ by Lemma~\ref{lem:repeated}. These three exclude all others. In the
+second case no row has a repeated prime because another row misses that prime.
+Two different supports are $\{p,q,r\}$ and $\{p,q,s\}$. A support missing $p$
+has to be $\{q,r,s\}$, and one missing $q$ has to be $\{p,r,s\}$. Meeting each
+of these four in two primes excludes further possibilities. In both cases the
+gcd condition ensures that two different sizes exist.
+\end{proof}
+
+% PP 5_sizes/5_classification.md#5_sizes/5_classification::lem::no_pairs
+\begin{lemma}\label{lem:no-pairs}
+At a source with a witness but no pair one can require type III, or a change of
+the hypotheses, within the local bounds.
+\end{lemma}
+
+\begin{proof}
+Every other nonsingleton shares at least two factors with the witness by
+Lemma~\ref{lem:touching}, first paragraph of the proof. Thus by
+Lemma~\ref{lem:initial-tests} each has exactly three prime factors, two greater
+than $n^\beta$ and one greater than $n^\sigma$. There are at most
+$n^{1-2\beta-\sigma}$ such rows including the witness. Cut any of size
+at most $H$ by Lemma~\ref{lem:local-bounds}. With the count in
+Lemma~\ref{lem:repeated} the two exponents are at most
+\begin{equation*}
+  1-2\beta-\sigma+4.5(6/7)<4.06,\qquad
+  1-2\beta-\sigma+3(6/7)<3.
+\end{equation*}
+
+Any two of the rows share at least two factors. Otherwise removing the only
+common prime leaves a product of four factors greater than
+$n^{2\beta+2\sigma}>2n$, contrary to Lemma~\ref{lem:repeated}. Apply
+Lemma~\ref{lem:sets}.
+\end{proof}
+
+% PP 5_sizes/5_classification.md#5_sizes/5_classification::lem::no_witness
+\begin{lemma}\label{lem:no-witness}
+In the absence of a witness, the source can be required to have type I, or a
+change of the hypothesis, within the local bounds.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{A retained pair.} Keep a row of the internal cell, following
+a smallest descendant whenever it splits, including splits during other
+procedures. It can change at most $O(\log n)$ times. In a state without
+witnesses, if it is not a pair, split it. For three factors the smallest prime
+has exponent $l\Le\beta+\log_n4$ and multiplicity at most two, so
+Lemma~\ref{lem:factors} gives ordinary exponent at most
+$\max\{2+7.5\beta,3+3\beta\}=4.1$ up to constants.
+
+For at least four factors and multiplicity at most two use $l\Le1/4$. For
+multiplicity $j\Ge3$ and at least five factors use $l\Le1/5$ and $\lceil
+j/2\rceil l\Le1/2$ since the row is not a prime power.
+
+The remaining case is $\ell^3p$ with $\ell<p$. Compare with a row $pV$ missing
+$\ell$ to get $\ell^3 V\Le2n$. Since $pV>G$ and $\ell^3p\Le n$, one has
+$\ell^6<2n^2/G$ and $l<0.215$. Thus even $2+8.5l,3+4l$ fit. The second exponent
+is at most $3.5$ throughout.
+
+\textup{(2)} \emph{Two further rows.} While the retained row is a pair $pq$,
+suppose it is the only pair size, since several sizes have been dealt with by
+Lemma~\ref{lem:several}. Among the two cells $(a,a),(a,a^*)$ there are rows
+\begin{equation*}
+  X=pA,\quad q\nmid X,\qquad Y=qC,\quad p\nmid Y .
+\end{equation*}
+
+Here $X,Y$ denote their sizes. Existence follows from the two cell totals and
+intersection with $pq$. In these cells no singleton can occur off the diagonal.
+Keep tracking these rows even through other procedures, always taking the
+smallest descendant missing the indicated prime. Such a descendant exists by
+addition of degrees. Start a new interval at every step which at least halves
+either tracked size. There are $O(\log n)$ intervals per retained pair.
+
+At a return with only this pair size and no witness, $A,C$ are composite and
+$g=\gcd(A,C)>1$. Within one interval every decrease of $X$ or $Y$ is a multiple
+of $pq$. Indeed if two descendants missed the indicated prime the smaller would
+have at most half the size. All discarded rows therefore contain that prime and
+the retained row at each comparison is still a multiple of the other prime by
+Lemma~\ref{lem:repeated}. Here and below, intervening splits may equivalently
+be read at consecutive restored states with the retained pair still present.
+
+\textup{(3)} \emph{Equal cofactors.} When $A=C$ split $X$ by step 1. The common
+value decreases strictly on a return to equality. In an interval the difference
+between two common values would be divisible by both $p$ and $q$ but smaller
+than $n^{1-b}<pq$. Thus equality costs at most once per interval.
+
+\textup{(4)} \emph{Both greater than the gcd.} When $A,C>g$, one has
+$(A/g)(C/g)\Le2n/(pq)$. At least one quotient has a prime factor of logarithm
+at most $\tau/2$. Take such a prime and split the corresponding row by part 2
+of Lemma~\ref{lem:factors}. Its entire power has logarithm at most $1-b$ since
+the prime is smaller than $p,q$. Thus the ordinary exponent including
+repetitions is at most
+\begin{equation*}
+  \tau+\max\{2+3.5\tau,3+1.25\tau\}+(1-b)/2<4.01 .
+\end{equation*}
+
+\textup{(5)} \emph{One greater than the gcd.} Suppose $A>g=C$, exchanging the
+roles if needed. Then $A$ has at least three prime factors. If $A=\ell^3$, cut
+$Y=q\ell^2$ by $\ell$. Otherwise cut $X$ by the smallest prime of $A$. For
+multiplicity at most two in the row being cut we have $l\Le(1-b)/3$. For
+multiplicity $j\Ge3$ the chosen $A$ has at least four factors, giving
+$l\Le(1-b)/4$ and $jl\Le1-b$. In either case the chosen prime is smaller than
+both $p,q$. Part 2 of Lemma~\ref{lem:factors}, with repetitions, gives at most
+\begin{equation*}
+  \tau+\max\{2+2.5(1-b),3+(1-b),2+2.25(1-b),3+1.125(1-b)\}<4.1 .
+\end{equation*}
+
+For steps 4 and 5 use Lemma~\ref{lem:repeated} with $B=n^\tau$, even if the
+chosen rows change under another procedure. The second exponent is at most
+$3.5+\tau$. All calls make progress, and when only pairs remain
+Lemma~\ref{lem:sets} applies.
+\end{proof}
+
+% PP 5_sizes/5_classification.md#5_sizes/5_classification::prop::common_sizes
+\begin{proposition}\label{prop:common-sizes}
+Within the local bounds one obtains an exit or one of the three types of
+Definition~\ref{def:families} at every source, with the same distinct
+nonsingleton sizes. This cost is cumulative over every restoration at fixed
+global colors.
+\end{proposition}
+
+\begin{proof}
+\emph{Schedule.} Apply Lemma~\ref{lem:repeated} and
+Lemma~\ref{lem:initial-tests}. If there are at least two pair sizes, apply
+Lemma~\ref{lem:several}. If there is a unique pair size and a witness, apply
+Lemma~\ref{lem:multiple-witness} and Lemma~\ref{lem:touching}. A witness
+without pairs uses Lemma~\ref{lem:no-pairs}. All remaining cases use
+Lemma~\ref{lem:no-witness}. Each call producing a split is followed by
+restoration in this order. The numbers of splits are finite by strict
+refinement, and the estimates used in these results were charged across all
+returns.
+
+Size tests and searches use the color tables. The degrees are integers at most
+$n$, which may be factored by trial division. There are $O(mn)$ row colors and
+at most $O(mn)$ strict refinements at fixed global colors. A pass over triples
+of row colors and over single degrees for factor tests, even repeated at each
+refinement, costs $O((mn)^4)$ up to logarithms. This is integer work on a
+single common table, with no anchor multiplier. It costs less than $n^5$ up to
+logarithms by Definition~\ref{def:large}. Conditions with rational exponents
+compare integer powers. Dyadic intervals need only be used in the estimates.
+
+\emph{Propagation.} Take $a\not\sim b$. The cell $(a,b)$ has total degree $k$
+and is identified by transposition with $(b,a)$ with degrees unchanged.
+
+For type I at $a$, there are at least two different pair sizes in this cell.
+Otherwise the only degree divides $k$ and equals $k$ by the number of prime
+factors. Then a single global color covers the entire product of the fibers,
+contradicting Lemma~\ref{lem:mixing}, since $k>\!2\sqrt n$ and $k/n<1/2$. Two
+different pair sizes force type I and the same three primes at $b$.
+
+For type II there must be a row of size $pv$ and one of $pQ,vQ$. Otherwise
+$Q\mid k$ or $pv\mid k$. Each has two prime factors, as does $k$. Yet $Q<k$
+since $pQ$ is a row
+size, and $pv<n^{2\rho}<k$. These two rows force
+type II at $b$ and determine the primes $p,v$ and the integer $Q$.
+
+For type III at least two sizes occur since none divides $k$. They determine
+the four primes by their least common multiple, and the previous two
+implications exclude other types at $b$. The graph of nonmatching cells is
+connected because $a\not\sim a^*$ for all $a$ and the matching classes are
+disjoint.
+\end{proof}
+
+\subsection{Counts modulo a missing factor}
+
+Assume a common list as in Proposition~\ref{prop:common-sizes}. We first use
+the integral counts in all the cells. Modular reductions in this subsection
+concern these integers only.
+
+% PP 5_sizes/6_counts.md#5_sizes/6_counts::def::list
+Write $\mathcal P$ for the three or four primes of type I or III, or the three
+integers $p,v,Q$ of type II. In every case put
+\begin{equation*}
+  P=\prod_{s\in\mathcal P}s,\qquad T_s=P/s .
+\end{equation*}
+
+The indices are pairwise coprime, and the $T_s$ are all the nonsingleton sizes.
+A row of size $T_s$ has index $s$.
+
+% PP 5_sizes/6_counts.md#5_sizes/6_counts::lem::unique
+\begin{lemma}\label{lem:unique}
+Every nonnegative integer at most $n$ has at most one representation as a
+nonnegative integral combination of the $T_s$. Write
+\begin{equation*}
+  k-1=\sum_s u_sT_s,\qquad k=\sum_s v_sT_s,\qquad d_s=v_s-u_s .
+\end{equation*}
+
+These two representations exist and satisfy
+\begin{equation*}
+  \sum_s d_sT_s=1,\qquad d_sT_s\equiv1\bmod s.
+\end{equation*}
+
+In particular no $d_s$ is zero, and both signs occur. Each cell between matched
+colors has $u_s$ nonsingleton rows of index $s$ and each other cell has $v_s$.
+\end{lemma}
+
+\begin{proof}
+If there are $h$ indices, $P^{h-1}=\prod_s T_s$. For $h=3$ use $T_s>G$ and
+$\gamma>2/3$. For $h=4$ use $T_s>64n^{6/7}$ by Definition~\ref{def:families}.
+Both give $P>n$. Each coefficient is less than the corresponding $s$. Reduce
+modulo $s$ to recover it. Matched cells have one singleton including the
+diagonal and unmatched ones have none. Both occur by
+Lemma~\ref{lem:matching-blocks}. Subtraction gives the identities and the signs
+since every $T_s>1$.
+\end{proof}
+
+% PP 5_sizes/6_counts.md#5_sizes/6_counts::def::vectors
+\begin{definition}\label{def:vectors}
+For a fixed $s$ abbreviate $T_s,u_s,v_s,d_s$ by $T,u,v,d$. Write $Z_{ab}(j)$
+for the number of rows of size $T$ in cell $(a,b)$ with third edge color $j$.
+Write $E_{ab}(j)$ for the count of nondiagonal singleton rows there, and
+$X_a=Z_{aa}$. Then
+\begin{equation*}
+  q_j(a,b)=E_{ab}(j)+\sum_{s\in\mathcal P}T_s Z_{ab,s}(j),
+\end{equation*}
+with the index restored in the summation. For distinct matched $a,b$ the vector
+$E_{ab}$ is a coordinate vector. Otherwise it is zero.
+\end{definition}
+
+% PP 5_sizes/6_counts.md#5_sizes/6_counts::lem::count_symmetry
+\begin{lemma}\label{lem:count-symmetry}
+One has
+\begin{equation*}
+  X_a(j)=X_a(j^*)=X_{a^*}(j),\qquad
+  \sum_j X_a(j)=\sum_a X_a(j)=u ,
+\end{equation*}
+\begin{equation*}
+  X_a(j)\Le v,\qquad X_a(j)+X_j(a)\Le v
+  \quad\text{if }j\ne a,\ j\not\sim a^* ,
+\end{equation*}
+where the first bound holds for all $a,j$. Also $v>0$ and every prime
+divisor of $s$ is prime to $k$.
+\end{lemma}
+
+\begin{proof}
+Exchanging the last two vertices gives the first symmetry. For the second use
+$A_a^\top A_a=A_a A_a^\top$ and Lemma~\ref{lem:unique}. The row sum is
+immediate. For the column sum, Lemma~\ref{lem:mixing} gives $\sum_a
+q_j(a,a)=k-1$, so uniqueness applies again.
+
+Changing the center of a triple gives $X_a(j)=Z_{a^*j}(a)$ and
+$X_j(a)=Z_{a^*j}(j)$. For the second identity start with $X_{j^*}(a^*)$ and
+exchange the last two vertices after changing center. This proves the sum
+inequality by counting two distinct coordinates in an unmatched cell. At least
+one of $j,j^*$ is not matched to $a^*$ by Lemma~\ref{lem:matching-blocks}. Thus
+$X_a(j)\Le v$ also without the restrictions.
+
+If $v=0$ then $u=0$, contrary to Lemma~\ref{lem:unique}. For a prime index $s$,
+$k\equiv vT\bmod s$ with $0<v<s$. For a prime $q\mid Q$ in type II, if $q\mid
+k$ then $q>n^{0.41}$ by Definition~\ref{def:large}. But $0<v_Q\Le
+n/T_Q<n^\tau$ since $T_Q>G$. This contradicts
+$q\mid v_Q$.
+\end{proof}
+
+% PP 5_sizes/6_counts.md#5_sizes/6_counts::lem::trace_rank
+\begin{lemma}\label{lem:trace-rank}
+Let two fibers have equal size $k$ prime to a prime $l$. In each of their four
+cells count the colors of valency prime to $l$, including the diagonals. If the
+two internal counts are $h,h'$ and the cross count is $j$, then $j^2\Le hh'$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Trace.} Take the color algebra on these two fibers over the
+algebraic closure of $\mathbb F_l$. On basis matrices the pairing
+$\operatorname{tr}(A_R A_S^\top)$ has entries $\mathbf1_{R=S} k t_R$. Thus the
+radical of $(U,V)\mapsto\operatorname{tr}(UV)$ is exactly the span of the
+discarded colors. It is a two-sided ideal by cyclicity.
+
+\textup{(2)} \emph{Quotient.} Take a composition series of the point module.
+Trace is the sum of traces on its simple factors. On representatives $V_i$ of
+the distinct simple factors, the image algebra is the product of the full
+matrix algebras.
+
+To see this, in $\bigoplus_i V_i^{\dim V_i}$ take the vector whose entries in
+the copies of $V_i$ are a basis. The submodule it generates is everything.
+Otherwise the quotient has a simple quotient, necessarily some $V_i$. A map to
+it is a scalar combination of the projections to that factor, since a nonzero
+map of simples is invertible and any endomorphism has an eigenvalue. Such a
+nonzero map cannot kill the basis vector tuple. This proves simultaneous
+arbitrary action on those bases.
+
+On this product trace is the sum of the ordinary matrix traces weighted by the
+multiplicities. Each matrix trace pairing is nondegenerate. Hence the quotient
+by the trace radical is the product of precisely the factors whose multiplicity
+is nonzero in the field.
+
+\textup{(3)} \emph{Corners.} In this quotient let $r_i,r'_i$ be the ranks in
+factor $i$ of the two fiber idempotents. The dimensions of the two diagonal
+corners and the cross corner are $\sum r_i^2,\sum (r'_i)^2,\sum r_i r'_i$. By
+step 1 these are $h,h',j$. Apply Cauchy--Schwarz.
+\end{proof}
+
+% PP 5_sizes/6_counts.md#5_sizes/6_counts::lem::signs
+\begin{lemma}\label{lem:signs}
+Each $d_s$ is at most one.
+\end{lemma}
+
+\begin{proof}
+Take a prime divisor $l$ of $s$. It does not divide $k$ by
+Lemma~\ref{lem:count-symmetry}. Of the nonsingletons it retains precisely those
+of index $s$. Use Lemma~\ref{lem:trace-rank} on $a,a^*$. The diagonal
+dimensions are $1+u$ and the cross dimension is $v$, so $v\Le1+u$.
+\end{proof}
+
+\subsection{Restrictions on the signs}
+
+Retain the notation of Definition~\ref{def:vectors}. A negative coefficient
+limits the size of a row when there are at least four global colors. With two
+colors we use parity instead.
+
+% PP 5_sizes/7_moments.md#5_sizes/7_moments::lem::negative
+\begin{lemma}\label{lem:negative}
+Let $m\Ge4$ and $s$ be a prime index with $d_s<0$. Then
+\begin{equation*}
+  sT_s^2\Le2k^2 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Lifting the congruence.} Suppose $sT^2>2k^2$. For $a\ne b$
+put $W_{ab}=Z_{ab}+dE_{ab}$ and let $q(a,b)$ denote the vector of counts. By
+commutation and the Frobenius inner product,
+\begin{equation*}
+  \|q(a,b)\|^2=k+\langle q(a,a),q(b,b)\rangle .
+\end{equation*}
+
+Indeed compute $\operatorname{tr}(A_b^\top A_a A_a^\top A_b)/(nk)$ first as a
+squared norm and then with the two internal products paired. Multiply by $d^2$
+and reduce modulo $s$, using Lemma~\ref{lem:unique} and $k\equiv vT$. This
+gives
+\begin{equation*}
+  \|W_{ab}\|^2\equiv dv+\langle X_a,X_b\rangle\bmod s .
+\end{equation*}
+
+An unmatched cell has $\|W_{ab}\|^2\Le v^2$. A matched cell has
+$\|W_{ab}\|^2\Le u^2+d^2$ since $d<0$. The difference of the displayed sides
+lies between $-u^2$ and $u^2+d^2-dv\Le2u^2$. Since $2u^2\Le2k^2/T^2<s$, the
+congruence is equality.
+
+\textup{(2)} \emph{Summing the rows.} Every $W_{ab}$ has coordinate sum $v$.
+Sum the equality over $b\ne a$ and apply Lemma~\ref{lem:count-symmetry} and
+Cauchy--Schwarz to obtain
+\begin{equation*}
+  \frac{m-1}{m}v^2\Le \sum_{b\ne a}\|W_{ab}\|^2
+  =(m-1)dv+u^2-\|X_a\|^2
+  \Le (m-1)dv+\frac{m-1}{m}u^2 .
+\end{equation*}
+
+This forces $0\Le d((m-2)v+d)$, hence $u\Ge(m-1)v$.
+
+\textup{(3)} \emph{Deficits.} Set $D_{aj}=v-X_a(j)$. These are nonnegative and
+each row sums to at most $v$. Whenever $j\ne a$ and $j\not\sim a^*$, we have
+$D_{aj}+D_{ja}\Ge v$. For fixed $a$ the number of such $j$ is $m-1-w$, where
+$w$ is the class size of $a^*$. This is at least two by
+Lemma~\ref{lem:matching-blocks} and $m\Ge4$. Therefore
+\begin{equation*}
+  2mv\Le\sum_{a,j:\ j\ne a,\ j\not\sim a^*}(D_{aj}+D_{ja})\Le2mv .
+\end{equation*}
+
+Equality gives $u=(m-1)v$, hence equality also in step 2. Every $X_a(j)$ is
+$u/m$. On the indicated pairs the sum of the two coordinates is $2(m-1)v/m>v$
+since $v>0$, contrary to Lemma~\ref{lem:count-symmetry}.
+\end{proof}
+
+% PP 5_sizes/7_moments.md#5_sizes/7_moments::def::two
+\begin{definition}\label{def:two}
+Let $m=2$ and fix a directed edge $x\to y$. Put $H=A-A^\top$ for the forward
+adjacency matrix $A$. A third point $z$ gives either a transitive tournament,
+in one of the three positions relative to $x,y$, or a directed cycle. The
+position counts for rows of index $s$ are denoted by $w_s$ per transitive
+position. Write $b_s$ for the number of orbits of cyclic rows under rotation.
+Put $l_s=u_s+v_s$.
+\end{definition}
+
+% PP 5_sizes/7_moments.md#5_sizes/7_moments::lem::parity
+\begin{lemma}\label{lem:parity}
+The quantities satisfy
+\begin{equation*}
+  u_s=2w_s,\qquad v_s=w_s+3b_s,\qquad
+  d_s=3b_s-w_s,\qquad l_s=3(w_s+b_s).
+\end{equation*}
+
+Both $l_s$ and $d_s$ are odd and $w_s>0$.
+\end{lemma}
+
+\begin{proof}
+In this case there are no nonidentity matchings. All position counts are well
+defined by the coordinate permutations of Lemma~\ref{lem:upkeep}. Transitive
+triples have three ordered forward edges, giving the three different positions.
+Every cyclic orbit has length three. Counting with $x\to z$ and $z\to x$
+separately gives the formulas. By Lemma~\ref{lem:signs}, if $w_s$ were zero,
+$d_s$ would be zero or at least three.
+
+Partition $S$ into the two singletons $x,y$ and all rows over this edge. Every
+block of $H$ has constant row and column sums by Lemma~\ref{lem:rows}, by the
+fixed directions and by coherence within each row. More explicitly, the path
+count proof of Lemma~\ref{lem:rows} works also when the two rows coincide. The
+diagonal blocks have row sum zero by skew symmetry. Write $B$ for the matrix of
+block row sums, $z$ for the vector of block sizes and
+$D=\operatorname{diag}(z)$. By Lemma~\ref{lem:bessel}, $H^2=J-nI$. Therefore
+\begin{equation*}
+  B\mathbf1=0,\qquad B^2=\mathbf1 z^\top-nI,\qquad DB=-B^\top D.
+\end{equation*}
+
+Reduce modulo a prime divisor $l$ of $s$ and keep just the coordinates with
+nonzero block size, namely the two singletons and the $l_s$ rows of index $s$.
+The entries from retained to discarded coordinates vanish by the last identity,
+so the same identities hold after restriction. Since $n$ is prime and $l<n$,
+the second identity gives a kernel of dimension at most one for $B$, and the
+first gives dimension one. Now $DB$ is alternating with invertible $D$, whence
+$l_s+1$ is even. This proves both parity assertions.
+\end{proof}
+
+% PP 5_sizes/7_moments.md#5_sizes/7_moments::prop::alternatives
+\begin{proposition}\label{prop:alternatives}
+Under Proposition~\ref{prop:common-sizes} the following are the only
+possibilities.
+\begin{enumerate}
+\item Type I occurs. Order the primes $a<b<c$. If $m\Ge4$, then
+$(ab)^2c\Le2k^2$.
+\item Type II occurs, $m=2$, and of $d_p,d_v$ one is $1$ and the other is
+negative.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For type III and $m=2$, all $T_s$ are odd by Lemma~\ref{lem:upkeep} and all
+$d_s$ by Lemma~\ref{lem:parity}. Four odd summands cannot add to one in
+Lemma~\ref{lem:unique}. For $m\Ge4$ take a negative coefficient. Then
+\begin{equation*}
+  sT_s^2=P T_s> (64n^{6/7})^{7/3}>2k^2,
+\end{equation*}
+by the product of the four sizes, contrary to Lemma~\ref{lem:negative}.
+
+\textup{(1)} \emph{Type I.} If $m\Ge4$, take a negative coefficient and use
+Lemma~\ref{lem:negative} with $T_s\Ge ab$. This gives $P(ab)\Le2k^2$.
+
+\textup{(2)} \emph{Type II.} Compare $pQ$ and $vQ$ separately with all rows of
+size $pv$ at a source. By Lemma~\ref{lem:repeated},
+\begin{equation*}
+  |d_Q|\Le u_Q+v_Q\Le \frac{2n}{Q\max(p,v)} .
+\end{equation*}
+
+If $d_p=d_v=1$ then $|d_Q|=(Q(p+v)-1)/(pv)>Q/\min(p,v)$, impossible since
+$Q^2>2n$. If both were negative, even $d_Q=1$ could not give
+Lemma~\ref{lem:unique}, since $Q>p,v$. By Lemma~\ref{lem:signs} the two signs
+are as stated. For $s=p,v$,
+\begin{equation*}
+  sT_s^2=(pvQ)^2/s>n^{2\gamma+4\beta-\rho}>2k^2 ,
+\end{equation*}
+so Lemma~\ref{lem:negative} excludes $m\Ge4$.
+\end{proof}

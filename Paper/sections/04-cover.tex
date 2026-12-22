@@ -1,0 +1,579 @@
+\section{Division on a cyclic cover}\label{sec:cover}
+
+Consider the smooth model of a cyclic cover of the line branched at
+the roots of a split polynomial. The difference between the identity
+and a generator of the covering group acts on the divisor classes.
+Repeated division by this endomorphism gives a chain for two tests.
+One sums over the branch points at each level. The other pairs
+differences of classes at two levels and shortens the chain.
+
+\subsection{A cyclic cover of the line}
+
+Let $P$ be a split query of odd size $s$ with $p\nmid s$. This subsection uses
+the branch points and the lattice at infinity of \citet{OpenAI}. Indexing the
+roots is a convention for the proof.
+
+% PP 2_geometry/1_cover.md#2_geometry/1_cover::def::cover
+\begin{definition}\label{def:cover}
+Take an odd prime $\ell\mid s$, put $a=v_\ell(s)$ and $K=F(\zeta)$ for a
+primitive $\ell$th root $\zeta$. Let $\pi$ be the map to the $X$-line on the
+smooth projective model of
+\begin{equation*}
+  Y^\ell=P(X)=\prod_{i=1}^s(X-x_i).
+\end{equation*}
+
+Write $P_i=(x_i,0)$ and let $\infty_j$ be the point with $Y/X^{s/\ell}=\zeta^j$
+at infinity, $0\Le j<\ell$. Put $R=\sum_iP_i$ and $I=\sum_j\infty_j$. On points
+$\sigma$ multiplies $Y$ by $\zeta$, on functions it substitutes $\zeta^{-1}Y$
+for $Y$. Write
+\begin{equation*}
+  \lambda=1-\sigma,\qquad \nu=\sum_{j=0}^{\ell-1}\sigma^j,\qquad
+  \eta=(\sigma-1)\infty_0.
+\end{equation*}
+
+Group ring elements act additively on divisors and multiplicatively on nonzero
+functions. Thus $\lambda h=h/(\sigma h)$. Let $J$ denote the degree zero
+divisor class group over an algebraic closure, and let $\Lambda$ consist of the
+integral divisors of degree zero supported at infinity. Brackets denote divisor
+classes.
+\end{definition}
+
+% PP 2_geometry/1_cover.md#2_geometry/1_cover::lem::local
+\begin{lemma}\label{lem:local}
+The cover is cyclic of degree $\ell$ with genus $(\ell-1)(s-2)/2$. The affine
+ring $\mathcal O=K[X,Y]/(Y^\ell-P)$ is Dedekind, also after any field
+extension. At $P_i$ the parameter is $Y$, at $\infty_j$ it is $z=1/X$, and at
+every other geometric point $Q$ it is $X-X(Q)$. One has
+\begin{equation*}
+  \operatorname{div}Y=R-(s/\ell)I,\qquad
+  \operatorname{div}(X-x_i)=\ell P_i-I .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Eisenstein at a simple root gives geometric irreducibility. The affine equation
+is smooth since $\ell$ is invertible and $P$ has simple roots. At infinity the
+equation for $Yz^{s/\ell}$ has $\ell$ simple roots at $z=0$. These charts give
+the parameters and divisors. The only ramification is tame, of index $\ell$ at
+each $P_i$. Riemann--Hurwitz~\citep{Stacks} gives $2g-2=-2\ell+s(\ell-1)$.
+\end{proof}
+
+% PP 2_geometry/1_cover.md#2_geometry/1_cover::lem::division
+\begin{lemma}\label{lem:division}
+The operator $\lambda$ is surjective on $J$ and injective on $\Lambda$. With
+\begin{equation*}
+  B=\prod_{i=1}^{\ell-1}(1+\sigma+\cdots+\sigma^{i-1}),
+\end{equation*}
+one has $\lambda^{\ell-1} B=\ell-\nu$ in the integral group ring. On both
+groups $\nu=0$ and $B$ is a unit. In $\Lambda$ the element $s\eta$ is divisible
+by exactly $a(\ell-1)$ powers of $\lambda$.
+\end{lemma}
+
+\begin{proof}
+The group ring identity follows by evaluation at the complex $\ell$th roots of
+unity, including one. On divisors the orbit sum is pullback after pushforward,
+hence is trivial on degree zero classes since the base is a line. On $\Lambda$
+it vanishes by degree. Both groups are thus modules over the cyclotomic ring
+with the abstract root of unity acting as $\sigma$. Each factor of $B$ is a
+unit there, since the numerator and denominator of $(1-\sigma^i)/(1-\sigma)$
+have the same norm.
+
+The group $\Lambda$ is free of rank one over this ring with generator $\eta$,
+as the successive differences of the infinity points generate it and both ranks
+over $\mathbb Z$ are $\ell-1$. Its quotient by $\lambda$ has order $\ell$. This
+gives the valuation statement. Identify the group of classes with the points of
+the Jacobian
+over the algebraic closure~\citep[Theorem~1.1]{MilneJV}.
+Multiplication by $\ell$ is surjective by \citet[Theorem~6.2]{MilneAV}, since it
+has invertible differential and closed image of full dimension. The group ring
+identity gives surjectivity of $\lambda$.
+\end{proof}
+
+% PP 2_geometry/1_cover.md#2_geometry/1_cover::def::chain
+\begin{definition}\label{def:chain}
+A chain of length $d_0$ at $i$ consists of degree zero divisors $D_i(t)$ with
+\begin{equation}\label{eq:chain}
+  [D_i(1)]=[P_i-\infty_0],\qquad
+  \lambda[D_i(t+1)]=[D_i(t)]\quad(1\Le t<d_0).
+\end{equation}
+
+The initial class has image $[\eta]$ under $\lambda$.
+\end{definition}
+
+% PP 2_geometry/1_cover.md#2_geometry/1_cover::lem::rationality
+\begin{lemma}\label{lem:rationality}
+If $d_0\Le1+c(\ell-1)$ for an integer $c\Ge0$, every class in such a chain is
+rational over the degree $\ell^c$ extension of $K$ and has a divisor
+representative over it. Any choice of preimages can be continued up to this
+length.
+\end{lemma}
+
+\begin{proof}
+\emph{Kernel.} If $\lambda[D]=0$, write $\lambda D=\operatorname{div}h$. The
+norm of $h$ is constant. Over the algebraic closure scale to norm one and use
+cyclic Hilbert 90 to write $h=v/(\sigma v)$. Then $D-\operatorname{div}v$ is
+invariant. Each free orbit is a pullback and the remaining points are the
+$P_i$. A divisor on the line is equivalent to its degree times infinity. This
+represents the class over $K$.
+
+\emph{Frobenius.} Write $\Pi$ for the $K$-Frobenius and $A=\Pi-1$. It commutes
+with $\lambda$ and maps $J[\lambda^j]$ into $J[\lambda^{j-1}]$ by the first
+step. If $x=[D_i(t)]$ then $Ax\in J[\lambda^{t-1}]$ since the initial class is
+rational. In the expansion of $\Pi^{\ell^c}x-x$, powers $A^j$ with $j\Ge t$
+vanish. We have $t\Le1+c(\ell-1)\Le\ell^c$ by the binomial theorem. For $1\Le
+j<t$,
+\begin{equation*}
+  v_\ell\binom{\ell^c}{j}\Ge c-v_\ell(j),\qquad
+  j+(\ell-1)\bigl(c-v_\ell(j)\bigr)\Ge1+c(\ell-1).
+\end{equation*}
+
+The first bound uses $j\binom{\ell^c}{j}=\ell^c\binom{\ell^c-1}{j-1}$ for
+$j\Le\ell^c$. The second uses $j\Ge\ell^{v_\ell(j)}\Ge1+(\ell-1)v_\ell(j)$.
+Thus Lemma~\ref{lem:division} kills every term.
+
+\emph{Representatives.} For a class fixed by the Frobenius of a finite field
+$k$, take a divisor $D$ over a finite extension $k'/k$ and let $\tau$ generate
+its Galois group. A principal divisor defined over $k'$ has a function there.
+For instance, normalize a defining function by its first nonzero coefficient at
+$\infty_0$, so that it is fixed by the $k'$-Frobenius.
+
+Write $D-\tau D=\operatorname{div}h$. Its cyclic norm function is constant in
+$k^\times$. Scale $h$ to norm one by surjectivity of the norm on finite fields.
+Cyclic Hilbert 90 gives $h=v/(\tau v)$, and $D-\operatorname{div}v$ descends.
+Existence of the next geometric class follows from Lemma~\ref{lem:division}.
+\end{proof}
+
+\subsection{Labels at the branch points}
+
+Use the cover and chains in \eqref{eq:chain} over a finite
+extension $k$ of $K$. Set $m=a(\ell-1)$, $a=v_\ell(s)$.
+
+% PP 2_geometry/2_labels.md#2_geometry/2_labels::def::lattice
+\begin{definition}\label{def:lattice}
+For $0\Le t\Le m$ let $W_t$ be the unique element of $\Lambda$ with $\lambda^t
+W_t=s\eta$. By Lemma~\ref{lem:division},
+\begin{equation*}
+  W_m=(s/\ell^a)B^a\eta,\qquad W_{t-1}=\lambda W_t\quad(1\Le t\Le m),\qquad W_m\notin\lambda\Lambda.
+\end{equation*}
+\end{definition}
+
+% PP 2_geometry/2_labels.md#2_geometry/2_labels::lem::labels
+\begin{lemma}\label{lem:labels}
+Suppose $D$ has degree zero, $W\in\Lambda$, and $\lambda
+D-W=\operatorname{div}h$. All $h(P_i)$ are nonzero with the same
+$\ell$th power. Choose a root $c$ of that power, write
+$h(P_i)=c\zeta^{j_i}$ and form the labels
+\begin{equation*}
+  D_{P_i}-j_i\bmod\ell.
+\end{equation*}
+
+If the labels are all equal then $[D]=[V]$ for an infinity divisor
+$V\in\Lambda$ satisfying $\lambda V=W$.
+\end{lemma}
+
+\begin{proof}
+The branch points are fixed, so the orders of $h$ there are zero. Its norm is
+constant by applying $\nu$ and hence equals $h(P_i)^\ell$ at every branch
+point. By Hilbert 90, $h/c=v/(\sigma v)$. Since $Y$ is the parameter there and
+$\sigma Y=\zeta^{-1}Y$, one has $j_i\equiv\operatorname{ord}_{P_i}v\bmod\ell$.
+
+The image of the difference operator on all integral infinity divisors is
+$\Lambda$, by summing successive coordinates. Choose $V_0$ with $\lambda
+V_0=W$, allowing arbitrary degree. The divisor $D-\operatorname{div}v-V_0$ is
+invariant. Subtract a common multiple of $R$ given by the common label. All
+remaining branch coefficients are multiples of $\ell$ and every free orbit is a
+pullback. The resulting divisor is thus a pullback from the line, equivalent to
+a multiple of $I$. Since $R\sim(s/\ell)I$ by Lemma~\ref{lem:local}, we may add
+a multiple of $I$ to $V_0$ to obtain the desired degree zero $V$.
+\end{proof}
+
+% PP 2_geometry/2_labels.md#2_geometry/2_labels::lem::total
+\begin{lemma}\label{lem:total}
+Put $d_t=\sum_i[D_i(t)]$. At each successive step $1\Le t\Le m+1$ for which the
+chains are given and all earlier tests have failed to split, either the branch
+labels give a proper split or $t\Le m$ and $d_t=[W_t]$. In particular chains of
+length $m+1$ suffice for a proper split.
+\end{lemma}
+
+\begin{proof}
+One has $\lambda d_1=[s\eta]$. When the preceding tests have not split, the
+chain equations give $\lambda d_t=[W_{t-1}]$. Apply Lemma~\ref{lem:labels} to a
+representative of $d_t$ and to $W_{t-1}$. The required principal function
+exists over $k$ by the normalization in Lemma~\ref{lem:rationality}. For $t\Le
+m$ the only possible $V$ is $W_t$. At $t=m+1$ there is no such $V$.
+\end{proof}
+
+% PP 2_geometry/2_labels.md#2_geometry/2_labels::lem::principal
+\begin{lemma}\label{lem:principal}
+When the tests through level $t\Le m$ have not split, every
+$sD_i(t)-\sum_jD_j(t)$ is principal.
+\end{lemma}
+
+\begin{proof}
+On $J$, $s=(s/\ell^a)B^a\lambda^m$. Since $\lambda^t[D_i(t)]=[\eta]$, one has
+\begin{equation*}
+  s[D_i(t)]=(s/\ell^a)B^a\lambda^{m-t}[\eta]=[W_t].
+\end{equation*}
+
+Use Lemma~\ref{lem:total} for the sum.
+\end{proof}
+
+\subsection{The pairing at complementary levels}
+
+Use the cover over a finite extension $k$ of $K$. Put $n=\ell-1$ and recall
+$B(1)=(\ell-1)!$ with $B$ from Lemma~\ref{lem:division}. We pair levels whose
+sum is $an+1$.
+
+% PP 2_geometry/3_pairing.md#2_geometry/3_pairing::def::evaluation
+\begin{definition}\label{def:evaluation}
+For a rational function $f\ne0$ let $f[Q]$ be its first nonzero Laurent
+coefficient in the parameter of Lemma~\ref{lem:local}. For a divisor $D$ put
+$f[D]=\prod_Q f[Q]^{D_Q}$ over geometric points. This value belongs to
+$k^\times$ for data over $k$. Write $\rho$ for projection of $k^\times$ onto
+its $\ell$-primary subgroup, written additively. This projection is the
+identity on that subgroup and kills the prime-to-$\ell$ part. It commutes with
+finite field extensions. Write $\beta=\rho(\zeta)$.
+\end{definition}
+
+% PP 2_geometry/3_pairing.md#2_geometry/3_pairing::lem::reciprocity
+\begin{lemma}\label{lem:reciprocity}
+For nonzero functions $f,g$ one has
+\begin{equation*}
+  \rho\bigl(f[\operatorname{div}g]\bigr)=\rho\bigl(g[\operatorname{div}f]\bigr).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Work over a splitting field and ignore signs, which have trivial projection.
+Constants give the assertion by degree. For nonconstant $f$ use the finite map
+with coordinate $T=f$ and put $N(T)=\operatorname{Norm}(g)$. Its divisor is the
+pushforward of $\operatorname{div}g$.
+
+At a point above zero write $T=c u^e+\cdots$, $g=d u^m+\cdots$ with local
+parameter $u$. The local contribution to the leading coefficient of $N$ is $d^e
+c^{-m}$ up to sign. Indeed the norm of a unit has residue its residue to power
+$e$, and the norm of $u$ has leading term $\pm T/c$ by the constant coefficient
+of the degree $e$ Weierstrass polynomial for $T(u)-T$. The statement also holds
+for negative $m$ by division. At infinity apply the rule to $1/T$.
+
+Factoring $N(T)$ into powers of linear factors shows that its first coefficient
+at zero divided by its first coefficient at infinity is, up to sign,
+$\prod_{f(Q)\ne0,\infty} f(Q)^{\operatorname{ord}_Q g}$. The two local rules
+express the same ratio as $g[\operatorname{div}f]$ divided by the factors of
+$f[\operatorname{div}g]$ over zero and infinity. This proves the formula.
+\end{proof}
+
+% PP 2_geometry/3_pairing.md#2_geometry/3_pairing::def::bracket
+\begin{definition}\label{def:bracket}
+When $m$ kills the degree zero classes represented by $D,E$, take
+$\operatorname{div}f=mD$ and $\operatorname{div}g=mE$ and set
+\begin{equation*}
+  \langle D,E\rangle_m=\rho(f[E])-\rho(g[D]).
+\end{equation*}
+\end{definition}
+
+% PP 2_geometry/3_pairing.md#2_geometry/3_pairing::lem::pairing_rules
+\begin{lemma}\label{lem:pairing-rules}
+The pairing depends only on the classes and is biadditive. It is invariant
+under applying $\sigma$ to both arguments. For $m=uv$ killing both classes, if
+$u$ kills $[D]$ then
+\begin{equation*}
+  \langle D,E\rangle_m=\langle D,vE\rangle_u.
+\end{equation*}
+
+The corresponding identity holds with the roles reversed. If $u$ kills both,
+$\langle D,E\rangle_m=v\langle D,E\rangle_u$.
+\end{lemma}
+
+\begin{proof}
+Constants disappear on degree zero divisors. Replacing $D$ by
+$D+\operatorname{div}h$ replaces $f$ by $fh^m$, and Lemma~\ref{lem:reciprocity}
+cancels the change. The second argument follows by skew symmetry. Products of
+defining functions give biadditivity. Under a change of parameter the two local
+correction exponents are equal to $m D_Q E_Q$. This proves invariance under
+$\sigma$. For the identity choose $f$ to be the $v$th power of a function with
+divisor $uD$ and keep $g$. Biadditivity gives the last assertion.
+\end{proof}
+
+% PP 2_geometry/3_pairing.md#2_geometry/3_pairing::lem::branch_pairing
+\begin{lemma}\label{lem:branch-pairing}
+Let $D_i(n)$ come from chains of length $n$ and write $Z=D_i(n)-D_h(n)$. Then
+\begin{equation*}
+  \langle Z,P_j-P_{j'}\rangle_\ell
+  =-B(1)\beta\bigl(\delta_{ij}-\delta_{hj}-\delta_{ij'}+\delta_{hj'}\bigr),
+\end{equation*}
+where $\delta_{ij}$ is the Kronecker delta.
+\end{lemma}
+
+\begin{proof}
+Choose a representative $Z$ away from all branch points. Such a representative
+follows by Riemann--Roch~\citep{Stacks}, allowing a sufficiently large common
+pole at infinity and prescribing a nonvanishing leading term at each branch.
+Since $\lambda^{n-1}[Z]=[P_i-P_h]$, write
+\begin{equation*}
+  \lambda^{n-1} Z=P_i-P_h+\operatorname{div}v.
+\end{equation*}
+
+Thus $\operatorname{ord}_{P_j}v=-\delta_{ij}+\delta_{hj}$, and $\lambda v$
+takes the value $\zeta^{-\delta_{ij}+\delta_{hj}}$ there. Choose on the line a
+function $G$ with divisor $\pi_* Z$. The pullback of this divisor is $\nu Z$.
+By Lemma~\ref{lem:division}, functions for the two arguments are
+\begin{equation*}
+  f=G\cdot B(\lambda v),\qquad g=(X-x_j)/(X-x_{j'}).
+\end{equation*}
+
+Indeed $\lambda(P_i-P_h)=0$, and $\operatorname{div} f=\nu Z+B\lambda^n Z=\ell
+Z$. By factoring $G$ on the line, $G(x_j)/G(x_{j'})=g[Z]$. These factors cancel.
+At the branch points $B$ multiplies exponents by $B(1)$, giving the formula.
+\end{proof}
+
+\subsection{The two levels}
+
+Use the cover and write $n=\ell-1$, $b=s/\ell^a$, $c=\lceil a/2\rceil$. All
+computations in this subsection take place over the degree $\ell^c$ extension
+of $K$.
+
+% PP 2_geometry/4_two_levels.md#2_geometry/4_two_levels::def::levels
+\begin{definition}\label{def:levels}
+The two complementary levels are
+\begin{equation*}
+  u=cn,\qquad v=(a-c)n+1 .
+\end{equation*}
+
+Take chains to the larger of $u,v$. If the sum tests (Lemma~\ref{lem:total})
+have not split, write $D_i=D_i(u)$ and $E_j=D_j(v)$, allowing any
+representatives of these classes. By Lemma~\ref{lem:principal} functions exist
+with
+\begin{equation*}
+  \operatorname{div}f_i=sD_i-\sum_h D_h,\qquad
+  \operatorname{div}g_j=sE_j-\sum_h E_h.
+\end{equation*}
+\end{definition}
+
+% PP 2_geometry/4_two_levels.md#2_geometry/4_two_levels::lem::rectangle
+\begin{lemma}\label{lem:rectangle}
+Put $A_{ij}=\rho(f_i[E_j])$, $C_{ij}=\rho(g_j[D_i])$, and $Z=A-C$. There are
+elements $r_i,t_j$ of the primary group with
+\begin{equation}\label{eq:rectangle}
+  Z_{ij}=\gamma\delta_{ij}+r_i+t_j,\qquad
+  \gamma=-b\,B(1)^a\beta,
+\end{equation}
+of which $\gamma$ has order $\ell$.
+\end{lemma}
+
+\begin{proof}
+Put $D=D_i-D_h$ and $E=E_j-E_{j'}$. The alternating sum
+$Z_{ij}-Z_{hj}-Z_{ij'}+Z_{hj'}$ equals $\langle D,E\rangle_s$ by using $f_i/f_h$
+and $g_j/g_{j'}$. The classes are killed by $\lambda^u$ and $\lambda^v$, hence by
+$\ell^c$ and $\ell^{a-c+1}$ respectively. By Lemma~\ref{lem:pairing-rules},
+\begin{equation*}
+  \langle D,E\rangle_s
+  = b\langle \ell^{c-1}D,\ell^{a-c}E\rangle_\ell
+  = b\langle B^{c-1}(D_i(n)-D_h(n)), B^{a-c}(P_j-P_{j'})\rangle_\ell .
+\end{equation*}
+
+The second equality uses Lemma~\ref{lem:division} and the chain equations.
+Under the pairing the adjoint of $\sigma$ is $\sigma^{-1}$. Move $B^{c-1}$ to the second argument by adjunction. That argument is fixed
+by $\sigma$. The
+coefficient becomes $bB(1)^{a-1}$. Apply Lemma~\ref{lem:branch-pairing}. Since
+$\ell\nmid bB(1)$, the claimed $\gamma$ has order $\ell$. All rectangular
+differences of $Z-\gamma\mathrm{Id}$ vanish. Fixing one row and one column
+gives the asserted form.
+\end{proof}
+
+% PP 2_geometry/4_two_levels.md#2_geometry/4_two_levels::prop::two_levels
+\begin{proposition}\label{prop:two-levels}
+A proper split follows from the sum tests, the diagonal of $Z$ and the
+integer row and column counts for $A,C$ in Lemma~\ref{lem:rectangle}. Count
+each value at each position in the base $\ell$ expansion of the least
+nonnegative exponent relative to a common generator of the primary group.
+The chosen field suffices even for $s=\ell^2$.
+\end{proposition}
+
+\begin{proof}
+\emph{Degrees.} Both $u$ and $v$ are at most $1+cn$ and at most $an$. Use
+Lemma~\ref{lem:rationality} and Lemma~\ref{lem:total}. When $a=2$, the levels
+are $n$ and $n+1$ and the extension degree over $K$ is $\ell$.
+
+\emph{Sums.} Compare these counts among rows and among columns. If none
+varies, the common row count equals the common column count by counting all
+entries. Thus in each matrix all row and column sums agree in the group. The
+products $\prod_i f_i$ and $\prod_j g_j$ are constants by their divisors.
+Consequently the column sums of $A$ and row sums of $C$ are zero. All row and
+column sums of both matrices therefore vanish.
+
+Apply Lemma~\ref{lem:reciprocity} to $f_i,g_j$. It gives
+\begin{equation*}
+  s A_{ij}-\sum_l A_{il}=s C_{ij}-\sum_h C_{hj},\qquad sZ_{ij}=0.
+\end{equation*}
+
+\emph{Diagonal.} If the diagonal is constant, \eqref{eq:rectangle} gives
+$r_i+t_i=C_0$ independent of $i$. Since $s\gamma=0$, one has $sC_0=0$. Now
+\begin{equation*}
+  Z_{ij}+Z_{ji}=2\gamma\delta_{ij}+2C_0.
+\end{equation*}
+
+Summing in $j$ gives $0=2\gamma$, impossible at an odd prime. Thus some unary
+test is nonconstant and selects a proper subset of roots.
+\end{proof}
+
+\subsection{Computing a class preimage}
+
+Fix the cover over a finite extension $k$ of $K$ and a branch point $P_i$. The
+index $i$ may be a root variable. Put $m=8s$.
+
+% PP 2_geometry/5_sections.md#2_geometry/5_sections::def::short
+\begin{definition}\label{def:short}
+Represent a degree zero class by $D=E-mI$, where $E$ is finite effective of
+degree $\ell m$ and avoids the branch points. Write $G_0$ for the monic
+polynomial of $\pi_*E$ and $G=G_0/G_0(x_i)$.
+\end{definition}
+
+% PP 2_geometry/5_sections.md#2_geometry/5_sections::lem::moving
+\begin{lemma}\label{lem:moving}
+Every rational divisor $D_0$ of degree zero has a short representative over its
+field of definition. The correcting function can be prescribed to have leading
+coefficient one, after removal of the allowed poles, at all branch and infinity
+points.
+\end{lemma}
+
+\begin{proof}
+For a divisor $Z$ let $L(Z)$ consist of zero and the functions $f$ with
+$\operatorname{div}f+Z\Ge0$. At a point $Q$ use the local parameter to multiply
+by its $Z_Q$th power before evaluation. For $Z=D_0+mI$ the simultaneous
+evaluation map at $R+I$ has kernel $L(Z-R-I)$. Since $\ell m-s-\ell>2g-2$ by
+Lemma~\ref{lem:local}, Riemann--Roch~\citep{Stacks} gives codimension $s+\ell$.
+Choose all values one. Then $E=Z+\operatorname{div}f$ has the required
+properties.
+\end{proof}
+
+% PP 2_geometry/5_sections.md#2_geometry/5_sections::def::sections
+\begin{definition}\label{def:sections}
+Suppose $[D]=\lambda[H]$ over $k$. For the existence argument take $D=\lambda
+H+\operatorname{div}h$. After scaling $h(P_i)=1$ one has
+$\operatorname{Norm}h=G$, by pushing down the divisor and evaluating at $x_i$.
+Choose any $\gamma\in k[X]/P$ with $\gamma^\ell=G\bmod P$. Such roots exist by
+evaluating $h$ at the branch points.
+
+Adding integral multiples of $P_j$ to $H$ changes neither $\lambda H$ nor $h$.
+Thus take $\zeta^{H_{P_j}}h(P_j)=\gamma(x_j)$ for all $j$, allowing $H$ to have
+arbitrary degree. Define
+\begin{equation*}
+  V=\pi_*\mathcal O_C(H),\qquad T=h\sigma,\qquad
+  D_j=\sum_{i'=0}^{j-1}\sigma^{i'}D,\quad 0\Le j<\ell ,
+\end{equation*}
+where $C$ is the curve. For $t\Ge0$ let $S_t$ be the space of global
+endomorphisms of $V$ vanishing to order at least $t$ at infinity on the line.
+The auxiliary $H,h$ are unknown to the algorithm.
+\end{definition}
+
+% PP 2_geometry/5_sections.md#2_geometry/5_sections::lem::section_test
+\begin{lemma}\label{lem:section-test}
+Every $k(X)$-linear endomorphism of $k(C)$ has a unique expression $\sum_{j=0}^{\ell-1} b_j T^j$,
+with $b_j\in k(C)$. It belongs to $S_t$ exactly when
+\begin{equation*}
+  b_j\in L(D_j+(\ell-1)R-tI),
+\end{equation*}
+and, writing $Y^{\ell-1}b_j=\sum_{v\Ge0}u_{j,v}Y^v$ at the branch points, one
+has
+\begin{equation*}
+  \sum_{j=0}^{\ell-1}u_{j,v}\gamma^j\zeta^{-jl}=0\bmod P
+  \qquad (0\Le l\Le\ell-2,\ 0\Le v<\ell-1-l).
+\end{equation*}
+
+Coefficients at the branch points are read together as elements of $k[X]/P$.
+\end{lemma}
+
+\begin{proof}
+\emph{Free orbits.} Linear independence of distinct field automorphisms and the
+dimension over $k(X)$ give the expansion. Put $h_j=\prod_{r=0}^{j-1}\sigma^r
+h$. Then
+\begin{equation*}
+  \operatorname{div}h_j+H-\sigma^j H=D_j.
+\end{equation*}
+
+On a split unramified formal fiber the terms occupy distinct cyclic diagonals.
+Preserving the local lattices therefore gives exactly the individual
+inequalities away from the branch points, with $t$ extra zeros at infinity.
+Passing to geometric points detects regularity.
+
+\emph{Ramified fibers.} At a branch point $Q$ trivialize by $Y^{-H_Q}$. Then
+$T$ acts as $u\sigma$ with $u=\zeta^{H_Q}h$. Let $S$ be the power series root
+of $G$ in the base parameter $X-X(Q)$ with value $\gamma(X(Q))$. It exists
+since $\ell$ is invertible and the value is nonzero.
+
+The unit $u/S$ has norm and residue one. By Hilbert 90 it equals $v/(\sigma
+v)$. The residue forces $\ell\mid\operatorname{ord}_Q v$, so dividing by a
+power of the base parameter makes $v$ a unit. Conjugating by it gives
+$S\sigma$.
+
+On the local basis $1,Y,\ldots,Y^{\ell-1}$ the output on $Y^l$ is $Y^l\sum_j
+b_j S^j\zeta^{-jl}$. If these expressions are regular, Fourier inversion bounds
+all poles of $b_j$ by $\ell-1$. Since $S$ is constant modulo $Y^\ell$, the
+remaining regularity conditions are precisely the displayed sums. Conversely
+the pole bounds and these sums give regularity on every basis element.
+\end{proof}
+
+% PP 2_geometry/5_sections.md#2_geometry/5_sections::lem::rank_one
+\begin{lemma}\label{lem:rank-one}
+At the largest $t$ with $S_t\ne0$, its coefficient space and the known $G$
+suffice to construct a rank one endomorphism by linear algebra over $k$.
+\end{lemma}
+
+\begin{proof}
+\emph{Extreme degrees.} The sheaf $V$ is locally free of rank $\ell$, since it
+is torsion free on a smooth curve. It splits over $k$ as a sum of line bundles
+on the projective line. Indeed take the largest $d$ admitting a nonzero map
+$\mathcal O(d)\to V$. A rational frame and its dual, after clearing poles, give
+lower and upper bounds for such $d$. The image is saturated since saturation
+could only increase its degree. Split the quotient inductively. Twisting the
+sequence by $-d-1$ and using $H^1(\mathcal O(-1))=0$ shows each quotient degree
+$d_i\Le d$. Then $H^1(\mathcal O(d-d_i))=0$ splits the extension.
+
+The largest $t$ is the difference of the largest and smallest summand degrees.
+In a splitting basis the sections form the entire rectangular block from the
+lowest degree to the highest, with constant entries after the twist. This
+includes all matrices if $t=0$. Taking the coefficient of $z^t$ at infinity is
+injective on $S_t$ and preserves generic rank.
+
+\emph{Computable matrix.} In the local bases $z^{-H_{\infty_j}}$ the operator
+$T$ is a cyclic shift with weights of order $-m$, by the divisor identity of
+Lemma~\ref{lem:section-test}. The product of their leading coefficients is the
+constant term of $z^{\ell m}G$ since $T^\ell=G$. By a diagonal change of basis
+take all these leading coefficients to be one except the last, which equals
+this product. On the $j$th cyclic diagonal use the coefficients of $z^{jm+t}$
+of $b_j$ times the corresponding shift weights. This gives the desired linear
+map up to a common basis change.
+
+\emph{Pullback.} After arbitrary basis changes the full rectangular block is
+still the space of all matrices with image in a fixed subspace and kernel
+containing another fixed subspace. Take a nonzero column and a nonzero row of a
+nonzero image matrix. Their outer product lies in this space and has rank one.
+Solve for its preimage by linear algebra.
+\end{proof}
+
+% PP 2_geometry/5_sections.md#2_geometry/5_sections::prop::preimage
+\begin{proposition}\label{prop:preimage}
+For the coefficients of the operator of Lemma~\ref{lem:rank-one}, form the
+pointwise minimum
+\begin{equation*}
+  A=\min_{0\Le j<\ell}\bigl(\operatorname{div}b_j+D_j+(\ell-1)R\bigr).
+\end{equation*}
+
+Then $A$ is effective of degree at most $(\ell-1)s$, and $A-(\deg A)P_i$
+represents a $\lambda$-preimage of $[D]$ over $k$.
+\end{proposition}
+
+\begin{proof}
+Separability makes the trace pairing perfect. Write the operator as $x\mapsto
+l\operatorname{Tr}_{k(C)/k(X)}(l'x)$ with $l,l'\ne0$. Comparing coefficients
+gives $b_jh_j=l\,\sigma^j l'$ for $h_j$ in Lemma~\ref{lem:section-test}. In
+particular every $b_j$ is nonzero. The bounds follow from the section
+conditions and $\deg D_j=0$. Moreover,
+\begin{equation*}
+  A=\operatorname{div}l+H+(\ell-1)R+\min_j\sigma^j(\operatorname{div}l'-H).
+\end{equation*}
+
+The last term, $R$ and $P_i$ are invariant. Applying $\lambda$ gives the
+assertion on classes.
+\end{proof}

@@ -1,0 +1,1084 @@
+\section{Small degrees between partners}\label{sec:small}
+
+Consider a degree between partners which is not divisible by their
+index. If it is at most $n^{2/3}$ the row may be small enough to split,
+but this alone does not pay for repeated attempts. We retain one color
+while it persists and transfer its divisibility conditions to the
+other cells. This restricts the parameters that can occur during its
+lifetime.
+
+\subsection{A small nonmultiple between partners}
+
+Keep the six sets of Definition~\ref{def:main} with $m=2$ and restore
+Lemma~\ref{lem:main-lower} before using Proposition~\ref{prop:prime-exit}
+whenever possible. We consider a return with a nonmultiple of degree at most
+$n^{2/3}$ between $C,C'$ or between $D,D'$. Write $F,F'$ for the chosen pair
+and $q_F$ for its index.
+Keep a history for each choice.
+
+% PP 11_small/1_entry.md#11_small/1_entry::lem::tracked
+\begin{lemma}\label{lem:tracked}
+Within the stage budget we may work with a fixed partner color $J$ of degree
+$N=rs$ satisfying Definition~\ref{def:product-row} and
+\begin{equation*}
+  U\Le2/3,\qquad x+z+2U+7.5R>4.1 .
+\end{equation*}
+
+If $J$ splits, another such color can be sought. Only $O(\log n)$ successive
+choices are needed at either end.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Following the row.} Start with one such nonmultiple. In each
+dyadic interval retain the first selected row there as parent. After every
+change take the smallest nonmultiple among all descendants of that parent,
+replacing the parent when entering a lower interval. A nonmultiple exists
+because the degrees add. Its degree remains below the size bound. The lower
+bound $n^\kappa$ and the exclusion of prime powers apply by
+Lemma~\ref{lem:short-rows}.
+
+For a current degree having at least four prime factors use
+Lemma~\ref{lem:power-cost}. With three factors and smallest one of exponent
+$l\Le0.218$ use part 2 of Lemma~\ref{lem:factors}, with $i=1$ since the
+multiplicity is at most two. After cutting the selected row there is a
+nonmultiple descendant and at least one other piece. On a restored return each
+piece has degree above $n^\kappa$. The new minimum thus decreases by at least
+$n^\kappa$. Thus the ordinary exponent is at most
+\begin{equation*}
+  1+2/3-\kappa+
+  \max\{4.125(2/3),4/3+7.5(0.218),2+3(0.218)\}<4.1 .
+\end{equation*}
+
+The second exponent is bounded by $1+2/3-\kappa+3.5(2/3)<4$.
+
+\textup{(2)} \emph{Three larger factors.} In a dyadic interval $[B_0,2B_0)$
+consider the last such call before leaving the interval. All other descendants
+within the first parent of the interval at this call have degrees divisible by
+$q_F$. Two nonmultiples in the parent would force the minimum
+below $B_0$.
+
+Each other descendant shares a prime with the last selected row by
+Lemma~\ref{lem:mixed-rows}, and that prime differs from $q_F$ since the
+selected row is a nonmultiple. Thus the descendant has degree above $q_F
+n^{0.218}$. Every earlier cut in this interval accounts for another such
+descendant. Thus the count is $O(1+n^{2/3-\gamma/2-0.218})$. By
+Lemma~\ref{lem:local-bounds} even the larger exponent is at most
+\begin{equation*}
+  1+2/3-\gamma/2-0.218+4.5(2/3)<4.1 .
+\end{equation*}
+
+The second cost is bounded as in step 1.
+
+\textup{(3)} \emph{Two factors.} For a semiprime $N=rs$ with $r<s$, both primes
+are below $a$. Indeed $N>n^\kappa>a$. The main parameters from $F$ share a
+prime with $N$, since $q_F\nmid N$, and their gcd is one. Both primes must
+occur and all parameters are smaller than $a$.
+
+A selected semiprime row is the only descendant of the current parent. Every
+other descendant would be a multiple of $q_F$ and would share a prime with
+$rs$. Its degree would be at least $q_F r>rs$, impossible in this dyadic
+interval. Thus after a semiprime row splits we cannot select another semiprime
+row until we leave the interval.
+
+Finally try the full chain with $r$ whenever $x+z+2U+7.5R\Le4.1$. This covers
+either source width. The second exponent is at most $1+3.5(2/3)<4$. The
+remaining choices give the claimed $J$.
+\end{proof}
+
+% PP 11_small/1_entry.md#11_small/1_entry::def::extra
+\begin{definition}\label{def:extra}
+Keep $J$ fixed. The main parameters are $p v$ with $p=r$ or $s$. Put $p_*=N/p$,
+$P=\log_n p$, $Q=\log_n p_*$. For $v>1$ write $t=\log_n v$. Call $v$ an extra
+prime when it is prime and
+\begin{equation*}
+  x+L+P+9.5t>4.1 .
+\end{equation*}
+
+The conditions used for such a parameter are
+\begin{equation*}
+  \begin{gathered}
+  \kappa\Le U\Le2/3,\qquad R\Le S\Le x,\qquad x+z+2U+7.5R\Ge4.1,\\
+  P+t\Le x,\quad Q+t\Le1-y,\qquad x+L+P+9.5t\Ge4.1 .
+  \end{gathered}
+\end{equation*}
+\end{definition}
+
+% PP 11_small/1_entry.md#11_small/1_entry::lem::extra_only
+\begin{lemma}\label{lem:extra-only}
+We may require each main parameter to be $r,s$ or to have an extra prime. Every
+main cell has some extra prime. Otherwise there is an exit or $J$ changes.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:tracked}, $7.5R>4.1-1-4/3$, so $R>0.235$. By
+Lemma~\ref{lem:tail} each factor $v$ satisfies $\log_n v<0.231<R$ and the
+displayed bounds on $P+t,Q+t$ if $v>1$. Use the cuts in Lemma~\ref{lem:tail}
+and then Proposition~\ref{prop:prime-exit}. A parameter equal to $r$ or $s$
+cannot split while $J$ persists by preservation of the two kinds. The number of
+choices of $J$ is covered by Lemma~\ref{lem:tracked}.
+\end{proof}
+
+\subsection{A divisor for the three pairs of sets}
+
+Use a fixed color $J$ and Lemma~\ref{lem:extra-only}. In particular at least
+one main parameter has an extra prime. The bounds first use just this one
+parameter.
+
+% PP 11_small/2_bounds.md#11_small/2_bounds::lem::transfer_bounds
+\begin{lemma}\label{lem:transfer-bounds}
+Under the conditions on $P,Q,t$ in Definition~\ref{def:extra} we have
+\begin{equation*}
+  x>0.410,\qquad z+U>1.004,\qquad \kappa+x+2S-y>1 .
+\end{equation*}
+
+If $\kappa+x+2R-y\Le1$ then $x+U>1.006$.
+\end{lemma}
+
+\begin{proof}
+Use $Q=U-P$. For the arithmetic table take
+\begin{equation*}
+  \begin{aligned}
+  (g_1,g_2,g_3)&=(y-x,z-y,1-y-z),\\
+  (g_4,g_5)&=(S-R,x-S),\\
+  (g_6,g_7)&=(x-P-t,1-y-Q-t),\\
+  g_8&=x+z+2U+7.5R-4.1,\\
+  g_9&=x+L+P+9.5t-4.1,\\
+  (g_{10},g_{11})&=(P-R,S-P).
+  \end{aligned}
+\end{equation*}
+
+Only the last line of the table also uses $g_{12}=1-\kappa-x-2R+y\Ge0$.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$-x$ & $473$ & $< -0.410$ & $64g_{3}+56g_{5}+319g_{6}+4g_{7}+30g_{8}+34g_{9}+281g_{10}$ \\
+$1-z-U$ & $49$ & $< -0.004$ & $33g_{1}+37g_{2}+29g_{4}+19g_{6}+10g_{8}+2g_{9}+17g_{10}$ \\
+$1-\kappa-x-2S+y$ & $1126$ & $< -0.02$ & $475g_{2}+803g_{3}+1748g_{4}+722g_{6}+252g_{8}+76g_{9}+646g_{10}$ \\
+$1-x-U$ & $504$ & $< -0.006$ & $223g_{2}+551g_{3}+722g_{6}+252g_{8}+76g_{9}+646g_{10}+622g_{12}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+Expansion as in Definition~\ref{def:bounds} proves the claims.
+\end{proof}
+
+% PP 11_small/2_bounds.md#11_small/2_bounds::def::remaining
+\begin{definition}\label{def:remaining}
+Use $U+S\Le1$ in addition to Definition~\ref{def:extra}. For $Z=y,z$ put
+$\rho_Z=1-Z-R$ and $\xi_Z=1-Z-Q-t$. Write $\rho=\rho_y$,
+$\xi=\xi_y\Ge0$ and $W=2x+y+z+t$.
+\end{definition}
+
+% PP 11_small/2_bounds.md#11_small/2_bounds::lem::gaps
+\begin{lemma}\label{lem:gaps}
+One has
+\begin{equation*}
+  R>0.247,\qquad y>0.415,\qquad
+  \rho<0.337,\quad \xi<0.138,\quad\rho<2t,\quad S-t<Q .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Take $g_1,\ldots,g_{11}$ of Lemma~\ref{lem:transfer-bounds} and $g_{13}=1-U-S$.
+Apply Definition~\ref{def:bounds}.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$-R$ & $17$ & $< -0.247$ & $2g_{1}+2g_{3}+2g_{8}+2g_{13}$ \\
+$-y$ & $25$ & $< -0.415$ & $25g_{1}+4g_{3}+19g_{6}+2g_{8}+2g_{9}+17g_{10}+2g_{13}$ \\
+$\rho$ & $425$ & $< 0.337$ & $475g_{1}+118g_{3}+323g_{6}+84g_{8}+34g_{9}+289g_{10}+84g_{13}$ \\
+$\xi$ & $575$ & $< 0.138$ & $551g_{1}+160g_{3}+71g_{4}+299g_{6}+68g_{8}+92g_{9}+368g_{11}$ \\
+$\rho-2t$ & $425$ & $< -0.0009$ & $375g_{1}+154g_{3}+119g_{6}+52g_{8}+102g_{9}+17g_{10}+52g_{13}$ \\
+$S-t-Q$ & $34$ & $< -0.005$ & $62g_{1}+33g_{2}+45g_{3}+42g_{6}+4g_{8}+8g_{9}+4g_{13}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+All inequalities follow by expansion.
+\end{proof}
+
+\subsection{Transferring the product}
+
+In this subsection $F,F'$ support the fixed partner color $J$ of degree $N$.
+Assume Lemma~\ref{lem:extra-only}. We apply Lemma~\ref{lem:mixed-rows} to each
+of the original six sets.
+
+% PP 11_small/3_transfer.md#11_small/3_transfer::prop::transferred
+\begin{proposition}\label{prop:transferred}
+In every internal and partner cell of the six sets each nonmultiple has degree
+divisible by $N$. Moreover
+\begin{equation*}
+  U+S\Le1 ,
+\end{equation*}
+so the bounds of Lemma~\ref{lem:gaps} apply. The bipartite graph of $J$ on
+$F,F'$ is connected.
+\end{proposition}
+
+\begin{proof}
+\emph{The first two pairs.} At each of the four sets $C,C',D,D'$ both kinds of
+main parameter occur by Lemma~\ref{lem:tail}. If a nonmultiple of degree $w$
+misses $p\in\{r,s\}$, compare it with a main row of degree $q p v$ where $q$ is
+the index of the source and $v$ may be one. Their gcd is at most $v$. By
+Lemma~\ref{lem:mixed-rows},
+\begin{equation*}
+  n\Ge w q p/v\Ge w q p^2/a .
+\end{equation*}
+
+This is impossible since $q\Ge b>a$ and $\kappa+2R>1$ by $R>0.235$.
+
+\emph{The third pair.} Take any cell between $C$ and $E$ or $E'$. Its
+parameters sum to $b<N$. Since $c\nmid ab$, the partner cell at $C$ has a
+nonmultiple. Each parameter $h$ meets $N$, since comparison of $ch$ with a
+partner nonmultiple $Nd$ would otherwise give $cN\Le n$ by $\gcd(ch,Nd)^2\Le
+hd$. This contradicts Lemma~\ref{lem:transfer-bounds}. Thus both kinds $pv'$
+occur. On the third side the preceding comparison gives
+\begin{equation*}
+  n\Ge w a p^2/b,
+\end{equation*}
+for a nonmultiple missing $p$. Hence $s$ must divide $w$ by
+Lemma~\ref{lem:transfer-bounds}.
+
+If $r$ is missing we have $\kappa+x+2R-y\Le1$ and hence $aN>n$. With a
+parameter $rv'$ we have $v'<s$. Put $g=\gcd(w,arv')$. Then $g\mid v'$ and
+$sg\mid w$. Thus $warv'/g^2\Ge asr>n$, again impossible.
+
+\emph{The inequality.} Apply
+Lemma~\ref{lem:ratio} with the common divisor just proved.
+
+\emph{Connectivity.} As in Lemma~\ref{lem:connected}, both sides of a
+component of $J$ have size $B$. The even-walk equivalence relation is a
+union of colors, so $B$ divides $|F|$. If proper, $B\Le c$.
+
+The odd-walk relation to the other side is also a union of colors. Every
+multiple of $q_F$ there shares a prime with $N$, so has degree at least $q_F
+r>c$, since $y>0.410$, $z<0.590$ and $R>0.235$. The remaining degrees are
+divisible by $N$, so $N\mid B$. This contradicts $\gcd(N,|F|)=1$.
+\end{proof}
+
+% PP 11_small/3_transfer.md#11_small/3_transfer::def::simple_parameter
+Call the parameters $r$ and $s$ simple. At each return with the same $J$,
+either a simple parameter is available in one of the four main cells, or every
+parameter there is $pv$ with an extra prime $v$. In the latter case we use a
+preliminary test.
+
+% PP 11_small/3_transfer.md#11_small/3_transfer::lem::first_simple
+\begin{lemma}\label{lem:first-simple}
+Within the local budget, in the absence of a simple parameter we may assume
+every main parameter satisfies
+\begin{equation*}
+  L+2P+9.5t>4.1 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+If the test fails, cut $bpv$ on the side of size $ac$ by
+Lemma~\ref{lem:factors}. The second exponent is $L+2P+5t\Le 3+3t<4$ since
+$P+t\Le x$. Continue along a smallest descendant until obtaining a simple
+parameter or losing $J$. By Lemma~\ref{lem:tail} the kind stays fixed and the
+additional factor at least halves. The full-chain cost for a composite
+descendant factor no larger than $v$ fits the same bound. It remains smaller
+than $r$. A simple parameter, once obtained, persists with $J$, so this test
+requires one chain per $J$.
+\end{proof}
+
+\subsection{Costs in the presence of a simple parameter}
+
+Use Definition~\ref{def:remaining}. For each extra prime put
+\begin{equation*}
+  V_1=W+6Q,\qquad V_2=W+2Q+9.5(S-t) .
+\end{equation*}
+
+The first expression concerns a prime completion degree and the second concerns
+a completion degree with an extra factor.
+
+% PP 11_small/4_costs.md#11_small/4_costs::lem::coefficient_bounds
+\begin{lemma}\label{lem:coefficient-bounds}
+For $T=x+y$, $Z=z$ one has
+\begin{equation*}
+  T+2U+2t+9.5(\rho_Z-t)+\rho_Z<4.07 .
+\end{equation*}
+
+The same holds for $T=x+z$, $Z=y$ provided $\xi_z\Ge0$. In both cases
+\begin{equation*}
+  T+2U+2t+5(\rho_Z-t)+\rho_Z<3.77 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Use $g_1,\ldots,g_{11}$ from Lemma~\ref{lem:transfer-bounds}, $g_{13}=1-U-S$
+and, when specified, $g_{14}=1-z-Q-t$. Put $D_Z=T+2U+2t+9.5(\rho_Z-t)+\rho_Z$.
+As $P=R$ or $P=S$, we can also use $g_{15}=R-P$ for the former and $g_{16}=P-S$
+for the latter. In each case the extra expression used is zero.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$D_z$ & $34$ & $< 4.07$ & $187g_{1}+285g_{2}+49g_{6}+40g_{8}+32g_{9}+17g_{10}+74g_{13}$ \\
+$D_y\ (P=R)$ & $1000$ & $< 4.07$ & $7620g_{1}+2682g_{6}+1058g_{8}+1440g_{9}+309g_{13}+3498g_{14}+2256g_{15}$ \\
+$D_y\ (P=S)$ & $1150$ & $< 4.07$ & $12693g_{1}+3930g_{3}+7107g_{6}+1124g_{8}+1656g_{9}+903g_{10}+4548g_{16}$ \\
+$1+2U+2t+5(\rho-t)+\rho$ & $425$ & $< 3.77$ & $2650g_{1}+712g_{3}+1632g_{6}+406g_{8}+306g_{9}+1326g_{10}+831g_{13}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+The last expression dominates both second costs since $T\Le1$ and
+$\rho_Z\Le\rho$.
+\end{proof}
+
+% PP 11_small/4_costs.md#11_small/4_costs::lem::third_bounds
+\begin{lemma}\label{lem:third-bounds}
+Suppose $V_1>4$ or $V_2>4.1$. If $U+Q+t\Le1.001$, then
+\begin{equation*}
+  z<U,\qquad 2-x-y-z-2S<-0.03 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Use $g_1,\ldots,g_{11},g_{13}$ as above. For $V_1>4$ add $g_{17}=V_1-4$ in the
+first row, which excludes this alternative. For $V_2>4.1$ add $g_{18}=V_2-4.1$
+and $g_{19}=1.001-U-Q-t$ in the last two rows.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $A$ \\
+\midrule
+$1-U-Q-t$ & $1087$ & $< -0.02$ & $920g_{1}+447g_{2}+960g_{3}+106g_{8}+80g_{9}+795g_{10}+327g_{17}$ \\
+$z-U$ & $17013$ & $< -0.02$ & $16705g_{1}+24423g_{3}+4431g_{6}+2546g_{8}+2854g_{9}+2010g_{18}+5597g_{19}$ \\
+$2-x-y-z-2S$ & $24$ & $< -0.03$ & $8g_{1}+6g_{2}+4g_{8}+8g_{9}+21g_{11}+6g_{18}+25g_{19}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+These expansions prove the assertion.
+\end{proof}
+
+\subsection{A triangle involving a simple parameter}
+
+Assume $J$ fixed and a simple parameter available. Restore
+Lemma~\ref{lem:extra-only} and Proposition~\ref{prop:transferred} first. All
+lists and counts in this subsection are kept on returns with that same $J$.
+
+% PP 11_small/5_path.md#11_small/5_path::def::bridge
+\begin{definition}\label{def:bridge}
+Choose an opposite set with a simple parameter to $F$ or $F'$ and take any
+point in that set. Mark the points in $F,F'$ according as their relation with
+this point has a simple parameter or an extra prime. Both marks occur by
+Lemma~\ref{lem:extra-only} and constant column sums. As $J$ is connected by
+Proposition~\ref{prop:transferred}, an edge of $J$ joins different marks. Thus
+there is a triangle with parameters $p_0\in\{r,s\}$ and $pv$ and with the third
+side $J$. Use the relation with parameter $pv$ as target, in the terminology of
+Definition~\ref{def:path}. Find such a triangle on the intersection table by
+Lemma~\ref{lem:decisions}.
+\end{definition}
+
+% PP 11_small/5_path.md#11_small/5_path::lem::bridge_cost
+\begin{lemma}\label{lem:bridge-cost}
+On a uniform portion with all three projections, the positive completion degree
+over the target is $p_*g$ with $1\Le g\Le s/v$. The two cases $g=1$ and $g>1$
+have the following exponent pairs, including $n^{x-P}$ repetitions.
+\begin{equation*}
+  \begin{array}{c|cc}
+  &\text{ordinary}&\text{Frobenius}\\ \hline
+  g=1&W+6.1Q&W+6Q\\
+  g>1&W+2Q+9.5(S-t)&W+2Q+5(S-t)
+  \end{array}.
+\end{equation*}
+
+If $V_1=W+6Q\Le4$ and $V_2=W+2Q+9.5(S-t)\Le4.1$ these fit the budget. If no
+exit occurs and $J$ remains, the target relation must split.
+\end{lemma}
+
+\begin{proof}
+The sizes of the colors for $J$, the simple relation and the target are
+$|F|N,|F|q_F p_0,|F|q_F pv$. If the completion degree is $d$, counting through
+$J$ gives $N\mid q_Fpvd$. Thus $p_*\mid d$ since $q_F,v$ are prime to $N$. By
+Lemma~\ref{lem:projections} the degree is at most $N p_0/(pv)\Le p_*s/v$.
+
+The target width and repetitions have combined exponent $x+y+z+P+t+x-P=W$. At
+$g=1$ take a smaller call. Otherwise $g<p_*$ by Lemma~\ref{lem:gaps} and the
+full chain on a prime of $g$ gives the stated bounds by
+Lemma~\ref{lem:factors}. Even degrees and characteristic divisibility use
+Lemma~\ref{lem:orientation} and Lemma~\ref{lem:characteristic}. If $V_1\Le4$,
+the first ordinary exponent is at most $4+0.1Q<4.1$. For $V_2\Le4.1$ the second
+cost in its row saves at least $0.18$ if $S-t\Ge0.04$, and otherwise is at most
+$2.231+1+0.2$.
+
+Use Lemma~\ref{lem:projections}, continuing on the smaller uniform portion
+whenever available. The degree cannot decrease past $p_*$, so a refinement
+occurs within logarithmically many steps. The simple relation cannot split with
+$J$ fixed. Thus the target splits if the return conditions persist. The
+projection overhead of exponent $3$ per step fits since $x-P<0.5$. Indeed at
+fixed $J$ the number of actual target cuts per kind in a cell is at most
+$n^{x-P}$ by Lemma~\ref{lem:tail}.
+\end{proof}
+
+% PP 11_small/5_path.md#11_small/5_path::lem::lists
+\begin{lemma}\label{lem:lists}
+For the two partner cells of sizes $ab,ac$, write $Nd$ for each nonmultiple
+degree. With $Z=z,y$ respectively, the corresponding list satisfies
+\begin{equation*}
+  \sum d\Le n^{\rho_Z},\qquad
+  \sum_{v\nmid d}d\Le n^{\xi_Z} .
+\end{equation*}
+
+The lists can only change by additively partitioning individual entries, and a
+strict split of a nonmultiple gives a strict partition. In particular entries
+equal to one persist.
+\end{lemma}
+
+\begin{proof}
+Use the simple relation for the first bound and the relation with parameter
+$pv$ for the second. Each can be compared at either partner by transposition of
+the partner cell. In Lemma~\ref{lem:mixed-rows} the gcd with the simple degree
+is $p_0$ and the gcd with the other degree is $p$ when $v\nmid d$. This gives
+the bounds since $N/p_0\Ge r$.
+
+The sum of a list is at most $n^\rho<q$ by Lemma~\ref{lem:gaps}, where $q=n^Z$.
+For an old nonmultiple of size $Nd$, the sum of its new nonmultiple
+coefficients is $d$ modulo $q$, hence exactly $d$. For a multiple it is zero by
+the same reasoning. All degrees are positive, so splitting the former leaves a
+genuine partition of $d$ and no multiples. This comparison only needs the
+bounds at the two returns.
+\end{proof}
+
+% PP 11_small/5_path.md#11_small/5_path::lem::list_cuts
+\begin{lemma}\label{lem:list-cuts}
+Suppose $V_1>4$ or $V_2>4.1$ as in Lemma~\ref{lem:bridge-cost}. We may require
+all entries in the two lists which are prime to $v$ to equal one. If any entry
+is a multiple of $v$, choose the $ab$ cell when possible and the $ac$ cell
+otherwise. We may require its list to consist of ones and copies of $v$.
+\end{lemma}
+
+\begin{proof}
+For $d>1$ prime to $v$, use $d\Le n^\xi<r$ from Lemma~\ref{lem:lists} and
+Lemma~\ref{lem:gaps}. Cut $Nd$ by a prime of $d$. Counting by the number of
+entries in the last list, even the larger exponent is at most
+\begin{equation*}
+  1+2U+9.5\xi+\rho<1+4/3+9.5(0.138)+0.337<4 .
+\end{equation*}
+
+For a specified cell we use the sharper $\rho_Z$ throughout, since $R$ stays
+fixed.
+
+For a multiple $d>v$ take a prime of $d/v$. As $\rho<2t$ by
+Lemma~\ref{lem:gaps}, $d/v\Le n^{\rho_Z-t}<v<r$, and its full power lies there.
+Thus use Lemma~\ref{lem:factors} with the costs in
+Lemma~\ref{lem:coefficient-bounds}, including $n^{\rho_Z}$ repetitions. In the
+$ac$ case the $ab$ list has no multiple of $v$ but is nonempty, so
+$1-z-Q-t\Ge0$ by Lemma~\ref{lem:lists}, as required there.
+\end{proof}
+
+\subsection{Counting changes of the extra prime}
+
+Continue with the path in Definition~\ref{def:bridge}. Use
+Lemma~\ref{lem:bridge-cost} first whenever both tests there allow it. Otherwise
+use Lemma~\ref{lem:list-cuts}. The prime $v$ is the extra prime of the
+currently selected target and need not stay fixed.
+
+% PP 11_small/6_simple.md#11_small/6_simple::lem::need_factor
+\begin{lemma}\label{lem:need-factor}
+On a return after these tests at least one of the two lists contains a multiple
+of $v$.
+\end{lemma}
+
+\begin{proof}
+Otherwise Lemma~\ref{lem:list-cuts} gives just ones in both lists. Let $i,j,k$
+be the sums of coefficients in the three partner cells, using
+Proposition~\ref{prop:transferred} for the third cell also. By
+Lemma~\ref{lem:lists},
+\begin{equation*}
+  i\Le n/(cp_*v),\qquad j\Le n/(bp_*v),\qquad ij/a\Le n^{2\xi-x}=o(1),
+\end{equation*}
+by Lemma~\ref{lem:gaps}. If $U+Q+t>1.001$, Lemma~\ref{lem:three-sums} with
+$h=p_*v$ is already impossible. Otherwise Lemma~\ref{lem:third-bounds} gives
+\begin{equation*}
+  c<N,\qquad 2-x-y-z-2S<-0.03 .
+\end{equation*}
+
+Take a parameter from $C$ to $E$. Comparing with an exact partner row at $C$
+forces a common prime with $N$. The parameter is smaller than $N$, and their
+sum $b$ is prime. Thus some parameter has the form $rw$ with $s\nmid w$.
+
+Compare $crw$ with all $i$ exact rows. In the reverse direction compare $arw$
+with all partner nonmultiples of $E$, whose degrees are $Nd$. The gcds in
+Lemma~\ref{lem:mixed-rows} are respectively $r$ and at most $rw$. This gives
+\begin{equation*}
+  i\Le n/(csw),\qquad k\Le nw/(as),\qquad cik\Le n^2/(a s^2) .
+\end{equation*}
+
+For $D,E$ each mixed degree at $D$ shares a prime with the exact row at $D$ by
+Lemma~\ref{lem:short-rows} and Lemma~\ref{lem:mixed-rows}. As $c<N$, use a
+parameter containing $r$ in this cell too. The same comparison gives $bjk\Le
+n^2/(a s^2)$. Since the integer in Lemma~\ref{lem:three-sums} gives $a\Le
+Dk+ij$, we get
+\begin{equation*}
+  1\Le\frac{ij}{a}+\frac{cik+bjk}{bc}
+  \Le\frac{ij}{a}+\frac{2n^2}{abc s^2}=o(1) ,
+\end{equation*}
+a contradiction.
+\end{proof}
+
+% PP 11_small/6_simple.md#11_small/6_simple::lem::extra_count
+\begin{lemma}\label{lem:extra-count}
+Take the chosen partner cell from Lemma~\ref{lem:list-cuts}. Its list consists
+only of ones and copies of $v$, with at least one copy of $v$. Group the
+following operations by chosen cell, main target cell, kind $p$ and a dyadic
+interval for $v$.
+\begin{enumerate}
+\item If $t\Le0.2$, cut one row of degree $Nv$ in the chosen cell. The
+repetition exponent is at most $\xi$.
+\item If $t>0.2$, cut on the target as in Lemma~\ref{lem:bridge-cost}. The
+repetition exponent is at most $x-P-t+\xi$.
+
+\end{enumerate}
+Both operations fit the local budget.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{A split of the entry.} By Lemma~\ref{lem:lists} any cut of
+an entry $v$ strictly partitions it. By the next return under consideration at
+least one piece must be one. Otherwise the next prime $v'$ divides $v$ but
+cannot equal it after a strict partition. These ones persist. At any such
+return the number of ones is at most $n^{\xi_Z}\Le n^\xi$, since none is
+divisible by the current prime. Each group thus has at most one more call than
+this bound at its last return, even with other intervening cuts. In a dyadic
+interval all the bounds in sizes vary by at most constant factors.
+
+Since $y\Ge x\Ge P+t$ we have $\xi\Le1-U-2t$ and the latter is nonnegative by
+Lemma~\ref{lem:tail}. The full chain at $v$ costs ordinary exponent at most
+\begin{equation*}
+  1+2U+9.5t+1-U-2t=2+U+7.5t\Le3+5.5t\Le4.1 .
+\end{equation*}
+
+The second exponent is at most $2+U+3t\Le3+t<4$.
+
+\textup{(2)} \emph{A split on the target.} Every change of $v$ between returns
+to this group also produces a new one. Indeed an old $v$ cannot be partitioned
+entirely into copies of a different prime. Thus there are $O(n^\xi)$ runs of
+identical values with the sizes taken in the specified interval. Within a run
+the targets that actually split have equal parameter $pv$, so they are
+disjoint. There are at most $a/(pv)$ of them. A last call that ends the
+interval of fixed $J$ can be charged separately within the same bound.
+
+Subtract $t$ and add $\xi$ in the exponents of
+Lemma~\ref{lem:bridge-cost}. By $U+2t\Le1$ and $x+z+2U+7.5R>4.1$ we have
+\begin{equation*}
+  U<0.6,\qquad R>1.9/7.5,\qquad S<0.6-1.9/7.5 .
+\end{equation*}
+
+Moreover $2x+\xi\Le2(1-Q-t)$ since $x\Le y\Le1-Q-t$. The new width
+exponent is at most $3-2Q-2t$. For a prime completion the second exponent is at
+most
+\begin{equation*}
+  3+4Q-2t<3+4(0.6-1.9/7.5)-0.4<4 ,
+\end{equation*}
+and the ordinary exponent adds only $0.1Q$. In the other case both exponents
+are at most
+\begin{equation*}
+  3-2t+9.5(S-t)<3-0.4+9.5(0.4-1.9/7.5)<4 .
+\end{equation*}
+
+Projection tests use no larger count than in Lemma~\ref{lem:bridge-cost}.
+\end{proof}
+
+% PP 11_small/6_simple.md#11_small/6_simple::prop::simple_exit
+\begin{proposition}\label{prop:simple-exit}
+While $J$ is fixed we may assume all four main cells have only parameters $pv$
+with extra primes, and
+\begin{equation*}
+  L+2P+9.5t>4.1,
+\end{equation*}
+for every such parameter.
+\end{proposition}
+
+\begin{proof}
+If no simple parameter is present, apply Lemma~\ref{lem:first-simple}. Once a
+simple parameter occurs it persists. At any such return find a path by
+Definition~\ref{def:bridge}. Use Lemma~\ref{lem:bridge-cost} when the two
+bounds hold and otherwise first restore Lemma~\ref{lem:list-cuts}. Then
+Lemma~\ref{lem:need-factor} and Lemma~\ref{lem:extra-count} give a cut. Retain
+all histories until $J$ changes or the stage ends. Both rows of
+Lemma~\ref{lem:bridge-cost} share the repetition bound of Lemma~\ref{lem:tail}.
+List cuts use strict partitions as in Lemma~\ref{lem:list-cuts}, and the final
+calls use Lemma~\ref{lem:extra-count}. Every cut refines a color or gives an
+exit, and Lemma~\ref{lem:tracked} accounts for all changes of $J$.
+\end{proof}
+
+\subsection{Parameters with no single primes}
+
+Assume the conclusion of Proposition~\ref{prop:simple-exit} at the same fixed
+$J$ as in Lemma~\ref{lem:tracked}. Use Proposition~\ref{prop:transferred}
+throughout. In particular the nonmultiples within and between each of the three
+designated pairs have degrees divisible by $N$.
+
+% PP 12_large_rows/1_bounds.md#12_large_rows/1_bounds::def::large_rows
+\begin{definition}\label{def:large-rows}
+Take the parameters between $C$ and $D$ in Definition~\ref{def:main}. They all
+have the form $pv$ where $p\in\{r,s\}$ and $v<r$ is prime. Put
+\begin{equation*}
+  \beta=(2.1-2S)/9.5,\qquad D_0=1-U-2\beta .
+\end{equation*}
+
+A nonmultiple of degree $Nd$ is called small if $d\Le n^{D_0}$ and large
+otherwise.
+\end{definition}
+
+% PP 12_large_rows/1_bounds.md#12_large_rows/1_bounds::lem::large_bounds
+\begin{lemma}\label{lem:large-bounds}
+For each extra prime $v$ one has $\log_n v>\beta$. Also
+\begin{equation*}
+  \begin{gathered}
+  x>0.4436,\quad u>0.8907,\quad R>0.251,\quad S<0.354,\quad \beta>0.1465,\\
+  0<D_0<0.133,\quad U+3\beta>1.032,\quad
+  x+R+2\beta>1.043,\quad U-x-\beta<0.031 .
+  \end{gathered}
+\end{equation*}
+
+Suppose $x+U\Le1.0001$. Then $S<0.281$ and
+\begin{equation*}
+  u+U+5.75(u-U)<3.84 .
+\end{equation*}
+
+If also $u\Ge z+R+\beta$, then $y+U>1.025$, $z<U$ and
+\begin{equation*}
+  x+z+U+5.75(x+z-U)<3.92 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The bound $\log_n v>\beta$ follows from Proposition~\ref{prop:simple-exit}
+since $L\Le2$. Thus $D_0>0$ by Lemma~\ref{lem:tail}. Take any parameter $sv$
+and let $t=\log_n v$. The following quantities are nonnegative by
+Definition~\ref{def:extra}, Proposition~\ref{prop:transferred} and
+Proposition~\ref{prop:simple-exit}.
+\begin{equation*}
+  \begin{aligned}
+  (g_1,g_2,g_3)&=(y-x,z-y,1-y-z),\\
+  (g_4,g_5)&=(2/3-U,S-R),\\
+  g_6&=x-S-t,\\
+  (g_7,g_8,g_9)&=(x+z+2U+7.5R-4.1,L+2S+9.5t-4.1,1-U-S).
+  \end{aligned}
+\end{equation*}
+
+Use the convention of Definition~\ref{def:bounds}, with $d$ for the positive
+integer multiplier in place of $D$.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $d$ & Bound for $f$ & $A$ \\
+\midrule
+$-x$ & $513$ & $< -0.4436$ & $8g_{2}+84g_{3}+285g_{5}+437g_{6}+30g_{7}+46g_{8}$ \\
+$-u$ & $529$ & $< -0.8907$ & $497g_{1}+152g_{3}+570g_{5}+874g_{6}+60g_{7}+92g_{8}$ \\
+$-R$ & $285$ & $< -0.251$ & $114g_{1}+46g_{2}+84g_{3}+76g_{6}+30g_{7}+8g_{8}$ \\
+$S$ & $30$ & $< 0.354$ & $42g_{1}+23g_{2}+27g_{3}+38g_{6}+4g_{8}$ \\
+$D_0$ & $437$ & $< 0.133$ & $60g_{1}+60g_{3}+133g_{5}+60g_{7}$ \\
+$1-U-3\beta$ & $437$ & $< -0.032$ & $52g_{1}+52g_{3}+57g_{5}+52g_{7}$ \\
+$1-x-R-2\beta$ & $10051$ & $< -0.043$ & $202g_{1}+1950g_{3}+171g_{5}+8303g_{6}+1076g_{7}+874g_{8}$ \\
+$U-x-\beta$ & $798$ & $< 0.031$ & $38g_{2}+114g_{3}+597g_{4}+201g_{5}+722g_{6}+76g_{8}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+Now $\beta>0.1465$ by $S<0.354$. Add $g_{10}=1.0001-x-U$ for the next table,
+and $g_{11}=u-z-R-\beta$ only for its last three rows.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $d$ & Bound for $f$ & $A$ \\
+\midrule
+$S$ & $630$ & $< 0.281$ & $8g_{1}+84g_{3}+361g_{6}+46g_{7}+38g_{8}+437g_{10}$ \\
+$u+U+5.75(u-U)$ & $152$ & $< 3.84$ & $329g_{2}+697g_{3}+1380g_{5}+368g_{7}+1394g_{10}$ \\
+$1-y-U$ & $3908$ & $< -0.025$ & $10038g_{5}+3401g_{6}+2834g_{7}+358g_{8}+9785g_{10}+3192g_{11}$ \\
+$z-U$ & $616$ & $< -0.036$ & $437g_{3}+703g_{5}+258g_{7}+695g_{10}+437g_{11}$ \\
+$x+z+U+5.75(x+z-U)$ & $2464$ & $< 3.92$ & $13243g_{3}+28937g_{5}+9854g_{7}+39729g_{10}+13243g_{11}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+Expansion proves the bounds.
+\end{proof}
+
+\subsection{Small and large nonmultiples}
+
+Fix the cell from $C$ to $D$. Use Definition~\ref{def:large-rows} only on rows
+starting at one of these two sets. The opposite endpoint of a partner cell will
+not need its own list of extra primes.
+
+% PP 12_large_rows/2_sizes.md#12_large_rows/2_sizes::lem::large_list
+\begin{lemma}\label{lem:large-list}
+At $C$ and at $D$ consider every cell to another set of the same index or to
+itself. Leave out all matchings and the diagonal. Each nonmultiple has degree
+$Nd$ and in each cell
+\begin{equation*}
+  \sum_{\text{small}}d\Le n^{D_0}.
+\end{equation*}
+
+In the partner and internal cells at these two sources we can require $d=1$ on
+small rows. If a large row occurs, exactly two different extra primes $v_1<v_2$
+occur in the fixed main cell. Then $V=v_1v_2$ divides every large coefficient
+$d$.
+\end{lemma}
+
+\begin{proof}
+\emph{Missing divisors.} At a source of index $q$, if a nonmultiple of degree
+$w$ misses $p=r$ or $s$, compare it with a row $qpv$ as in
+Proposition~\ref{prop:transferred}. By Lemma~\ref{lem:short-rows} and
+Lemma~\ref{lem:large-bounds},
+\begin{equation*}
+  n\Ge w q p/v\Ge w p^2>n,
+\end{equation*}
+since $w>\sqrt n$ and $R>0.251$. Thus $w=Nd$.
+
+If $v\nmid d$ then $\gcd(Nd,qpv)=p$. Summing Lemma~\ref{lem:mixed-rows} for all
+rows in one cell missing $v$ gives
+\begin{equation*}
+  q p_* v\sum_{v\nmid d}d\Le n .
+\end{equation*}
+
+Here $x>S+\beta$ since a parameter belonging to $s$ occurs. Hence every summand
+is small, and every small $d$ misses every $v$ by $D_0<\beta$. This gives the
+sum bound.
+
+\emph{Cuts.} In the four specified cells cut a small $Nd$ with $d>1$ using
+Lemma~\ref{lem:factors} on $d$, since $d<r$. There are
+$O(n^{1-\kappa})$ strict refinements by Lemma~\ref{lem:short-rows}. Both exponents
+are at most
+\begin{equation*}
+  1+2(1-2\beta)+7.5D_0+1-\kappa<3.88 .
+\end{equation*}
+
+\emph{Large rows.} A large coefficient contains all the extra primes. There are
+at least two by the gcd in Lemma~\ref{lem:mixed-rows}, and three would give
+degree greater than $n^{U+3\beta}>n$.
+\end{proof}
+
+% PP 12_large_rows/2_sizes.md#12_large_rows/2_sizes::lem::multiple
+\begin{lemma}\label{lem:multiple}
+Let $X$ be $C$ or $D$ with index $q$, $qN>n$. If a large nonmultiple occurs at
+$X$ in the preceding cells, every nondiagonal row there with degree divisible
+by $q$ has degree of the form
+\begin{equation*}
+  q p v_i e,\qquad p\in\{r,s\},\quad i\in\{1,2\},\quad e\Le n^{D_0} .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Write $w$ for the cofactor of $q$ and $t'$ for the large degree. Then
+Lemma~\ref{lem:mixed-rows} gives
+\begin{equation*}
+  q t'/\gcd(t',w)\Le qwt'/\gcd(t',w)^2\Le n .
+\end{equation*}
+
+By Lemma~\ref{lem:large-list}, $NV\mid t'$. Missing both $r,s$ contradicts
+$qN>n$, and $w<N$ rules out containing both. Missing both extra primes now
+contradicts $qrV>n$ by Lemma~\ref{lem:large-bounds}. Finally $\log_n
+e\Le1-x-R-\beta\Le D_0$ since $x>S+\beta$.
+\end{proof}
+
+\subsection{Choosing the starting set}
+
+Keep $J$, the six sets and the cell $C,D$ fixed as in
+Lemma~\ref{lem:large-list}. Use $X'$ for the partner of $X$ when $X=C,D$. The
+two ranges below need different reasons for the choice of $X$.
+
+% PP 12_large_rows/3_choice.md#12_large_rows/3_choice::def::start
+\begin{definition}\label{def:start}
+Write $q=n^Z$ for the index of $X$ and $|X|=n^T$. We seek a color $K$ from $X$
+to $X'$ of degree $N$ such that
+\begin{equation*}
+  qN>n,\qquad N>\text{every proper divisor of }|X|.
+\end{equation*}
+\end{definition}
+
+% PP 12_large_rows/3_choice.md#12_large_rows/3_choice::lem::first_range
+\begin{lemma}\label{lem:first-range}
+Suppose $x+U\Le1.0001$. If a small row occurs from $C$ to $C'$, take $X=C$.
+Otherwise take $X=D$ and we
+have $u\Ge z+R+\beta$. In either case Definition~\ref{def:start} holds.
+\end{lemma}
+
+\begin{proof}
+A small row has degree $N$ by Lemma~\ref{lem:large-list}. For $C$ use $cN>n$ by
+Lemma~\ref{lem:transfer-bounds} and $b\Le\sqrt n<N$. If no small row occurs
+there, a large row occurs since $c\nmid ab$. A multiple of $c$ also occurs,
+since $N\nmid ab$. Now Lemma~\ref{lem:multiple} gives $ab\Ge cr n^\beta$. The
+fixed $J$ must be between $D,D'$ and can be used in either direction. We have
+$y+U>1.025$ and $z<U$ by Lemma~\ref{lem:large-bounds}.
+\end{proof}
+
+% PP 12_large_rows/3_choice.md#12_large_rows/3_choice::lem::second_range
+\begin{lemma}\label{lem:second-range}
+Suppose $x+U>1.0001$. Then $d_a=1$ and $d_b,d_c<0$. We can take $X$ of index $q$ with
+$d_q=-j\Le-3$. Then Definition~\ref{def:start} holds and the partner cell from
+$X$ has a large row.
+\end{lemma}
+
+\begin{proof}
+\emph{Signs.} At every positive index the direction test passes by
+Lemma~\ref{lem:positive-test} and Proposition~\ref{prop:transferred}, since
+$aN>n$. There cannot be two such indices by Lemma~\ref{lem:positives}, since
+$x>0.4436$ and $x+4u>4.006$ by Lemma~\ref{lem:large-bounds}. Thus the only
+positive index is $a$. Use Lemma~\ref{lem:negative-choice} to take $q=b$ or $c$
+with $3\Le j<q/a$. We have $qN>n$ and $N>n/a\Ge c$.
+
+\emph{Sums.} Use Lemma~\ref{lem:negative-row} and Lemma~\ref{lem:large-list},
+with $Y$ for the variable target set in Definition~\ref{def:coefficients}. Then
+$i>0$ and
+\begin{equation*}
+  i_Y=(1+j e_Y)i .
+\end{equation*}
+
+Indeed $i_Y\Le n/N<q$, and $(1+j)i/q\Le2i/a\Le2n/(aN)=o(1)$.
+
+If all the nonmultiples in the partner cell are small then $q s n^\beta i\Le n$
+by the comparison with a parameter belonging to $r$ in
+Lemma~\ref{lem:large-list}. Thus
+\begin{equation*}
+  ji\Le n/(a s n^\beta)\Le n^{D_0}.
+\end{equation*}
+
+If they are all large, $V\mid i$ and hence $V\mid i_Y$. The sum of the small
+coefficients in each cell is less than $V$, so no small row occurs in any of
+these cells. Replace the common divisor $N$ by $NV$ in
+Lemma~\ref{lem:negative-row} and divide all the coefficients by $V$. The new
+value of $ji$ is at most
+\begin{equation*}
+  q|X|/(aNV)=bc/(NV)\Le n^{D_0}.
+\end{equation*}
+
+\emph{Contradiction.} In either case all the resulting $i_Y$ are at most
+$2n^{D_0}$. After division by $q$ the last bound of
+Lemma~\ref{lem:negative-row} follows from
+\begin{equation*}
+  l_q j n^{2D_0}/q\Le n^{1-2x-y+2D_0}=o(1),
+\end{equation*}
+by Lemma~\ref{lem:few-sets} and Lemma~\ref{lem:large-bounds}. This contradicts
+$j\Ge3$. Hence both sizes occur, giving $K$ by Lemma~\ref{lem:large-list}.
+\end{proof}
+
+\subsection{Paths of two rows of equal degree}
+
+Keep the conclusions of Lemma~\ref{lem:large-list} and use the starting set $X$
+of Lemma~\ref{lem:first-range} or Lemma~\ref{lem:second-range}.
+
+% PP 12_large_rows/4_support.md#12_large_rows/4_support::lem::next_target
+\begin{lemma}\label{lem:next-target}
+There is a path starting at $X$ with both successive degrees $N$, ending in a
+target $B$ from $X$ to $X$ or $X'$ whose degree $t_B$ is large in the sense of
+Definition~\ref{def:large-rows} or is a multiple of $q$. Every uniform portion
+satisfies
+\begin{equation*}
+  t_B d_B=N d_1=N d_2\Le N^2,
+\end{equation*}
+with $d_1,d_2$ the numbers of completions over the successive edges.
+\end{lemma}
+
+\begin{proof}
+Use walks from $X$ along $K$ and its transpose alternately. The even-walk
+classes in $X$ are unions of rows, all of the same size, as in
+Lemma~\ref{lem:connected}. They have size at least $N$, so
+Definition~\ref{def:start} implies that every point of $X$ can be reached. If
+all the products starting at $X$ only reached the diagonal and small rows, then
+by Lemma~\ref{lem:large-list}
+\begin{equation*}
+  |X|-1\Le n^{U+D_0}=n^{1-2\beta},
+\end{equation*}
+contrary to $T\Ge u>0.8907$.
+
+At a first step reaching another color, some preceding color followed by $K$ or
+$K^\top$ reaches that target. The preceding color is small, since the diagonal
+followed by $K$ gives only $K$. This gives the path. The first and target
+colors start at $X$. The last step is $K$ or $K^\top$, of degree $N$ either
+way. Use Lemma~\ref{lem:projections} for the counts.
+\end{proof}
+
+% PP 12_large_rows/4_support.md#12_large_rows/4_support::lem::follow_target
+\begin{lemma}\label{lem:follow-target}
+For each fixed $J$ the following rule needs only a power of $\log n$ calls.
+Find a path as in Lemma~\ref{lem:next-target}. At each step either cut $B$
+directly or cut the completions over one of the three projections of degree
+greater than one. Keep a smaller uniform portion as long as possible in the
+latter case. After any true refinement first restore the preceding conditions.
+\end{lemma}
+
+\begin{proof}
+\emph{Colors.} Compare returns with the same choice of $X$. All relevant cells
+have matching exits. By Lemma~\ref{lem:large-list} and $qN>n$, no descendants
+of one color in either of the two cells from $X$ to $X,X'$ can mix multiples of
+$q$ with nonmultiples. Indeed if the old degree is divisible by $q$, the sum of
+the new nonmultiples is divisible by $qN$. If the old degree is divisible by
+$N$, the sum of the multiples is divisible by $qN$. Thus both path edges
+persist, using transposition if needed. A true refinement in the path must
+split $B$. All its descendants stay in the support of the product of the same
+two edges by coherence.
+
+\emph{Sizes.} For a multiple of $q$ continue with its smallest descendant. A
+large nonmultiple has a large descendant, since its coefficient exceeds
+$n^{D_0}$ and this bounds the sum of all the small coefficients by
+Lemma~\ref{lem:large-list}. Compare the old and new pairs of extra primes in
+$C,D$. If these pairs share a prime, it divides the sum of the new small
+coefficients within $B$, since it divides the old coefficient and all new large
+ones. The sum is less than that prime by Lemma~\ref{lem:large-list}, so all
+descendants are large. Again take the smallest. In both cases the degree at
+least halves.
+
+If the pairs are disjoint, allow a new path. Every old parameter
+$pv_i$ partitions into parameters of the same kind by Lemma~\ref{lem:tail}.
+Thus each old extra prime is a sum of at least two new ones. The least extra
+prime at least halves, and on all other returns it cannot increase. This
+argument is used on the subsequence with large targets. No pair is needed while
+following multiples of $q$.
+
+\emph{Calls.} Keep separate histories for each choice of $X$. There are $O(\log
+n)$ changes halving the least extra prime. Between changes one has $O(\log n)$
+target halvings and within each attempt $O(\log n)$ halvings of the path
+portion in Lemma~\ref{lem:projections}. This gives $O(\log^3 n)$ calls per
+fixed $J$. Searching on the intersection table for a path and working with the
+indicators as in Lemma~\ref{lem:projections} fit the local budget.
+\end{proof}
+
+\subsection{Paying for a path}
+
+Use Lemma~\ref{lem:next-target} with the repetition rule
+Lemma~\ref{lem:follow-target}. A split over $B$ costs the width $|X|t_B$ times
+the cost for $d_B$. A split over the first edge uses $|X|N$ and $d_1$. A direct
+cut of the row $B$ uses $|X|$ and $t_B$. Whenever a completion size is even or
+divisible by the characteristic, use Lemma~\ref{lem:orientation} or
+Lemma~\ref{lem:characteristic} as in Lemma~\ref{lem:path-cut}.
+
+% PP 12_large_rows/5_costs.md#12_large_rows/5_costs::lem::early_path
+\begin{lemma}\label{lem:early-path}
+For $x+U\Le1.0001$, every call at the starting set of
+Lemma~\ref{lem:first-range} fits the local
+budget.
+\end{lemma}
+
+\begin{proof}
+\emph{Large target.} When $d_B=1$ use $d_1=t_B/N$, divisible by $V$ by
+Lemma~\ref{lem:large-list}. The composite bound of Lemma~\ref{lem:local-bounds}
+gives both exponents at most
+\begin{equation*}
+  T+U+5.75(T-U)<3.92,
+\end{equation*}
+by Lemma~\ref{lem:large-bounds} for the chosen set. When $d_B>1$, use a smaller
+call over $B$. For $h=\log_n d_B$ we have $h\Le U-2\beta$ since $t_B\Ge NV$.
+Both costs are bounded by
+\begin{equation*}
+  1+2U+5.1(U-2\beta)<3.47,
+\end{equation*}
+since $U<1.0001-0.4436$.
+
+\emph{Multiple.} By Lemma~\ref{lem:mixed-rows} the degree $t_B$ shares a prime
+with $N$ at the source. It cannot be divisible by $qN$. Thus
+\begin{equation*}
+  t_B=q p e,\qquad d_B=p_* h,\qquad d_1=q e h,
+\end{equation*}
+using Lemma~\ref{lem:next-target}. Here $p=r$ or $s$, $p_*=N/p$, and $h\Le
+N/q$. In particular $t_B\Le p N$. For $h>1$ split over $B$ on the cofactor $h$.
+We have $\log_n h\Le U-x<0.113<R$. The bounds of Lemma~\ref{lem:factors} give
+both exponents at most
+\begin{equation*}
+  2+2(0.281)+9.5(0.113)<4 .
+\end{equation*}
+
+When $h=1$ use a smaller call over $B$. Both exponents are at most
+$1+2U+5.1S\Le3+3.1S<4$.
+\end{proof}
+
+% PP 12_large_rows/5_costs.md#12_large_rows/5_costs::def::windows
+\begin{definition}\label{def:windows}
+Now take $x+U>1.0001$. Use Lemma~\ref{lem:second-range} and
+Lemma~\ref{lem:large-list}. There are two extra primes in the fixed cell. Put
+\begin{equation*}
+  t=\log_n v_1,\qquad w=\log_n v_2,\qquad g=1-y-z,\qquad f=1-x-R-t .
+\end{equation*}
+
+Consider the following three sets of inequalities, one per row.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cc@{}}
+\toprule
+Case & Inequalities \\
+\midrule
+I & $x+z+2U+5(U-t-w)\Ge4$ \\
+II & $2U+5S\Ge3+y-x+g,\quad11.5U\Ge3.1+7.5x+8.5(y-x)+g+2S$ \\
+III & $x+z\Ge U+t+w,\quad x+z+U+2(t+w)+7.5t\Ge4.1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definition}
+
+% PP 12_large_rows/5_costs.md#12_large_rows/5_costs::lem::late_path
+\begin{lemma}\label{lem:late-path}
+For $x+U>1.0001$, if none of the three cases in Definition~\ref{def:windows}
+holds, every call
+fits the local budget.
+\end{lemma}
+
+\begin{proof}
+\emph{Large target with $d_B>1$.} Use a smaller call over $B$. Put $h=\log_n
+d_B\Le U-t-w$. Then the second exponent is at most
+\begin{equation*}
+  T+2U+5h\Le x+z+2U+5(U-t-w).
+\end{equation*}
+
+If this bound is at most four, the ordinary bound is at most $4+0.1h<4.1$.
+This covers case I.
+
+\emph{Multiple.} By Lemma~\ref{lem:multiple} and Lemma~\ref{lem:next-target},
+\begin{equation*}
+  t_B=q p v_i e,\qquad d_B=p_* h,\qquad d_1=q v_i e h\Le N .
+\end{equation*}
+
+When $e>1$ cut $B$ directly on $e$ by Lemma~\ref{lem:factors}, since $e<v_1$.
+Both exponents are at most $3+7.5(0.133)<4$. Otherwise if $h>1$ split over $B$
+on $h$. Since $\log_n h\Le U-x-\beta<0.031$ by Lemma~\ref{lem:large-bounds},
+the exponents are at most $2+2(0.354)+9.5(0.031)<4$.
+
+It remains that $e=h=1$. Put $h_0=\log_n v_i$, so $Z+h_0\Le U$. The width over
+$B$ has exponent $W=T+Z+P+h_0\Le T+2U-Q$, with $Q=\log_n p_*$. Try a smaller
+call on $p_*$. If $W+6Q\Le4$ both costs fit. Otherwise
+\begin{equation*}
+  4<W+6Q\Le T+2U+5Q\Le3+3Q,
+\end{equation*}
+by $U+S\Le1$. Thus $Q>1/3$ and $Q=S$, since $R\Le1/3$. The same display gives
+$2U+5S>3+y-x+g$ since $T\Le x+z$.
+
+Now try cutting $B$ directly on $v_i$. The second exponent is at most
+$3+3(0.231)<4$. If the ordinary bound fails, use $T+Z=x+y+z$ to get
+\begin{equation*}
+  4.1<T+2(Z+R)+9.5h_0
+  \Le1+x-g+11.5U-2S-8.5y .
+\end{equation*}
+
+This is case II.
+
+\emph{Large target with $d_B=1$.} Use $d_1=t_B/N$, which is divisible by $V$
+and at most $n^{T-U}$. With at least three prime factors use
+Lemma~\ref{lem:local-bounds} at exponents at most $1+U+4.5(1-U)<4$. Otherwise
+$d_1=V$. Split on $v_1$ by Lemma~\ref{lem:factors}. The second exponent is at
+most $1+U+3.5(1-U)<4$, and the ordinary exponent is at most
+\begin{equation*}
+  T+U+2(t+w)+7.5t .
+\end{equation*}
+
+Since $U+t+w\Le T\Le x+z$, only case III remains.
+\end{proof}

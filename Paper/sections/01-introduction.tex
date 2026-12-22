@@ -1,0 +1,166 @@
+\section{Deterministic factorization}\label{sec:introduction}
+% PP 1_arithmetic/1_model.md#1_arithmetic/1_model::def::input
+Let $p$ be a prime in binary. A monic irreducible polynomial
+$b\in\mathbb F_p[Z]$ of degree $e\Ge1$ defines
+\begin{equation*}
+  F=\mathbb F_p[Z]/(b),\qquad q=p^e,\qquad M=\lceil\log_2 p\rceil .
+\end{equation*}
+Given a nonzero $g\in F[X]$, we seek its leading coefficient, its
+distinct monic irreducible factors and their multiplicities.
+Both polynomials are dense. We use the power basis of $F$ with
+$M$ bits for each prime field coefficient. Put
+\begin{equation*}
+  d=\max(2,\deg g),\qquad
+  r=\max\bigl(2,\#\{P\in F[X]: P\text{ monic irreducible},\ P\mid g\}\bigr).
+\end{equation*}
+A constant has an empty factor list.
+
+% PP 1_arithmetic/1_model.md#1_arithmetic/1_model::def::time
+We count worst-case bit operations on a deterministic machine with
+finite control, a fixed number of stacks and random access to bits
+initially zero. A stack step costs one. A read or write at a binary
+address of length $a$ on the address stack costs $1+a$. Input and
+output use separate stacks. We charge for writing the output. Costs given in
+bits count
+bit operations. All arrays have polynomial length for fixed algorithm
+parameters. Forming an index, producing its address
+and accessing a bit thus cost at most a logarithmic power, as does
+storing a return address.
+
+Throughout, $\widetilde O$ suppresses fixed powers of $\log(2deM)$
+or the corresponding local logarithms. The constants and powers
+may depend on the fixed exponents in a bound. Logarithms without
+a subscript are natural. Decimals in exponents stand for exact
+rational numbers.
+
+% PP 1_arithmetic/1_model.md#1_arithmetic/1_model::as::RH
+\begin{assumption}\label{as:RH}
+The Riemann hypothesis holds for the Dedekind zeta functions of
+\begin{equation*}
+  \mathbb Q(\zeta_\ell,p^{1/\ell})
+  \quad(\ell\Le r\text{ an odd prime},\ \ell\ne p),
+\end{equation*}
+and, for odd $p$, of $\mathbb Q(i,\sqrt p)$.
+Here $\zeta_\ell$ is a primitive $\ell$th root of unity.
+\end{assumption}
+
+% PP 1_arithmetic/1_model.md#1_arithmetic/1_model::as::multiplication
+\begin{assumption}\label{as:multiplication}
+Fix $9/4<\omega\Le3$. For every prime $p$ and size $v$, a bilinear
+formula multiplies two $v$ by $v$ matrices over $\mathbb F_p$ in
+$\widetilde O_\omega(v^\omega)$ scalar operations, including the
+linear combinations. The formula works over every commutative
+$\mathbb F_p$-algebra by extension of scalars. One deterministic
+program for $\omega$ produces all indices and scalar coefficients
+from $p,v$ in $\widetilde O_\omega(v^\omega M)$ bit operations.
+\end{assumption}
+
+Define
+\begin{equation}\label{eq:alpha}
+  \alpha(\omega)=1+\frac{102}{115}\biggl(\omega+\frac72\biggr)
+    =\frac{61}{10}+\frac{102}{115}\biggl(\omega-\frac94\biggr).
+\end{equation}
+
+% PP 28_factorization/3_main.md#28_factorization/3_main::thm::factorization
+\begin{maintheorem}\label{thm:factorization}
+Under Assumptions~\ref{as:RH} and~\ref{as:multiplication}, for each
+fixed $\epsilon>0$ a deterministic algorithm factors $g$ completely
+with bit complexity
+\begin{equation}\label{eq:main}
+  \widetilde O_{\omega,\epsilon}\Bigl(
+  (d^4+r^{\alpha(\omega)+\epsilon})eM+
+   \bigl(r^{6+\epsilon}e^{1+\epsilon}+(de)^{1+\epsilon}\bigr)M^2
+  \Bigr).
+\end{equation}
+In particular the cost is
+\begin{equation*}
+  \widetilde O_{\omega,\epsilon}
+  \bigl(d^{\alpha(\omega)+\epsilon}eM+
+        d^{6+\epsilon}e^{1+\epsilon}M^2\bigr).
+\end{equation*}
+If Assumption~\ref{as:multiplication} holds at exponents arbitrarily
+close to $9/4$ from above, both estimates hold with $\alpha(\omega)$
+replaced by $61/10$.
+\end{maintheorem}
+
+Ordinary matrix multiplication satisfies Assumption~\ref{as:multiplication}
+at $\omega=3$ by generating the three loops in index order.
+This gives $\alpha(3)=778/115$. The value $9/4$ serves as the reference
+point for the exponent calculation.
+
+\subsection{Splitting a product of linear factors}
+
+The largest degree exponents arise when splitting a product of
+distinct linear factors. Indeed, the algebra fixed by the $q$th power map on
+$F[X]/(g)$ has one scalar coordinate for each primary factor.
+The distinct values of a nonconstant element are the roots of a split
+squarefree polynomial. They partition the primary components into at
+least two groups. We can thus charge root finding
+to the number of distinct factors, even when $g$ has high multiplicities.
+
+\citet{KedlayaUmans} obtain fast randomized factorization by modular
+composition and multivariate evaluation. We use their digit expansion
+and small grids to evaluate in towers, keeping the dependence on $M$
+separate. For prime fields the first theorem of \citet{OpenAI} gives
+an unconditional deterministic polynomial bound. We use the pair
+orientations, cyclic cover and lattice of divisors at infinity from
+that work over the given extension field. To bound the cost of the
+auxiliary fields in terms of $r,e,M$, we use the conditional prime
+bound of \citet{GrenieMolteni}. This is where Assumption~\ref{as:RH}
+enters.
+
+It suffices to find one proper factor on a set of $n>1$ roots with a
+regular tournament. Finish the smaller part first. A root returned
+there separates the rest by the two edge directions. The regular
+score bounds every resulting part by half the original size.
+
+Let $P$ be a product of an odd number $s>1$ of distinct linear factors
+with $p\nmid s$. Choose a prime $\ell\mid s$. On the cover
+$Y^\ell=P(X)$ the roots of $P$ give ramification points.
+A chain of divisions of divisor classes gives labels at those points.
+A nonconstant label splits $P$ by a gcd. Pairing classes at complementary
+levels shortens
+the chain. When $\ell^2$ divides $s$ it also reduces the extension
+degree needed. The cost of the polynomial matrix operations still grows rapidly
+with $\ell$.
+
+\subsection{Where the two exponents enter}
+
+To avoid a large prime divisor we refine partitions of ordered pairs
+and triples of roots. A difference in a count may already reveal
+a factor. When the counts agree, divisibility and spectral bounds
+restrict the sizes of the remaining rows. Fixing an ordered edge
+then allows partitions of the choices for a fourth point. While a partition is
+maintained, its refinements retain all earlier
+distinctions. We can then charge a return to a strict change of that
+partition.
+
+In the remaining prime order case there are $m$ nondiagonal edge
+colors, each with $k$ neighbors at every point. The cost of fixing
+a color and working over all its edges carries a factor $nk$.
+While the global colors stay fixed, we count all triple refinements
+over all colors together, including returns after a set splits.
+Separately we count $O(m\log^2 n)$ stages over one chosen color.
+Each sum uses
+\begin{equation}\label{eq:width}
+  mnk=n(n-1).
+\end{equation}
+At the reference value $9/4$, after fixing an edge the powers of $n$
+in the ordinary work and the iterated Frobenius work are
+$41/10$ and $4$, up to arbitrarily small increases. The two powers
+of $n$ from the edges give $61/10$ and $6$.
+
+The threshold for handling a composite valency directly is
+$k\Le n^{102/115}$. The ordinary cost there is bounded in terms of
+$n k^{\omega+7/2}$, giving the first expression in \eqref{eq:alpha}.
+Above the threshold the width already paid for an edge limits the
+prime $\ell$ in each use of the cover. This yields the same dependence
+on $\omega$ without changing the Frobenius term.
+
+Sections~\ref{sec:reduction}--\ref{sec:fields} reduce factorization to
+a single split and prepare the auxiliary fields.
+Sections~\ref{sec:cover}--\ref{sec:evaluation} give the cost of division
+and the two tests on a cyclic cover.
+Sections~\ref{sec:relations}--\ref{sec:minima} establish the row bounds
+and force a split. Section~\ref{sec:cost} assembles the algorithm and
+proves Theorem~\ref{thm:factorization}.

@@ -1,0 +1,703 @@
+\section{The three lists and their minimum degrees}\label{sec:minima}
+
+The divisors available at $C,D,E$ constrain the three parameter
+lists simultaneously. Once their distinct entries agree, we can apply
+the signed count equations. The last degree tests use a minimum over
+a whole partner cell. This minimum can come from a different row
+than the one followed through earlier refinements.
+
+\subsection{Using the three partner cells}
+
+Restore Proposition~\ref{prop:third-divides}. Choose $H_a,H_b,H_c$ dividing
+the sums of the nonmultiples in the
+respective partner cells. Put
+\begin{equation*}
+  B_*=\frac{H_aH_bH_c}{\operatorname{lcm}(H_a,H_b,H_c)} .
+\end{equation*}
+
+By Lemma~\ref{lem:common-moduli}, $B_*\Le3nw$ for any actual mixed parameter
+$w$. We will use only the lists of sums $a,b$ for this bound.
+
+% PP 26_moduli/1_bound.md#26_moduli/1_bound::lem::three_main
+\begin{lemma}\label{lem:three-main}
+The number $G$ has exactly three factors.
+\end{lemma}
+
+\begin{proof}
+Otherwise by Proposition~\ref{prop:third-list} we have $t_C=G$ with four
+factors and $G_b\mid G$. Use $H_b=H_c=G$ by Proposition~\ref{prop:divides} and
+$H_a=G_b$ by Proposition~\ref{prop:third-divides}. Thus $B_*=GG_b$. For a
+smallest parameter $w$ between $C,E$, $G_b/w$ contains at least one prime of
+$G$. By Lemma~\ref{lem:coprime-four} this gives $B_*/w>4n$, impossible.
+\end{proof}
+
+% PP 26_moduli/1_bound.md#26_moduli/1_bound::def::moduli
+\begin{definition}\label{def:moduli}
+Use Lemma~\ref{lem:three-main}. Keep the conclusions of
+Proposition~\ref{prop:third-list} and Proposition~\ref{prop:third-divides}. The
+initial divisors that we can use for the partner sums at $E,D,C$ respectively
+are
+\begin{equation*}
+  G_b,\qquad \operatorname{lcm}(G,K_c),\qquad
+  \operatorname{lcm}(G,G_b),
+\end{equation*}
+by Lemma~\ref{lem:local-list}. They divide each respective partner nonmultiple.
+Write $\Gamma=\log_n G_b$. The symbol $K_c$ refers to the entries with weights
+removed as in Definition~\ref{def:weighted}.
+\end{definition}
+
+% PP 26_moduli/1_bound.md#26_moduli/1_bound::lem::third_size
+\begin{lemma}\label{lem:third-size}
+Let $w$ be a smallest entry of the list of sum $b$. Then
+\begin{equation*}
+  \Gamma>1.5\sigma,\qquad \log_n(G_b/w)\Ge P_2 .
+\end{equation*}
+
+For every choice of the partner divisors in Lemma~\ref{lem:common-moduli},
+\begin{equation*}
+  B_*<t_FG_b,\qquad B_*<t_FG\qquad(F=C,D).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{The first two bounds.} If $G_b$ has four factors, $G_b=t_C$ and $G_b/w$
+has two factors of logarithms above $\beta$, with $2\beta>1/4>P_2$. For three
+factors the entries are the three pairwise products, so $G_b/w$ is the largest
+prime. At least two of those primes come from $G$. If $G_b=G$ we have
+$\Gamma=\Lambda\Ge1.5H$.
+
+Otherwise $t_C=Gp_4$ and $G_b$ contains $p_4$ outside $G$ and two main primes.
+Since the four primes are distinct, Lemma~\ref{lem:four-cost} gives
+\begin{equation*}
+  P_4>(3.1-2\Lambda)/9.5\Ge(2.1-H)/9.5 .
+\end{equation*}
+
+Indeed $2P_3+H\Le2(P_3+P_2)<1$. Thus $\Gamma\Ge H+P_4>1.5\sigma$.
+
+\emph{The product bounds.} For a side with four factors the least prime
+logarithm is at most $P_2$, so $U_F+P_2>1+\log_n4$ by
+Lemma~\ref{lem:four-cost}. For five factors use Lemma~\ref{lem:five-margin}.
+Apply Lemma~\ref{lem:common-moduli} with $w$ and with $h_3$, since
+$G/h_3=p_3>p_2$.
+\end{proof}
+
+\subsection{A pair of primes on the last side}
+
+Assume Definition~\ref{def:moduli}. We compare an entry between $D,E$ with a
+partner nonmultiple at $E$. Its actual parameter includes its weight.
+
+% PP 26_moduli/2_pairs.md#26_moduli/2_pairs::lem::four_both
+\begin{lemma}\label{lem:four-both}
+If $t_C=Gp_4$ and $t_D=Gp_5$, then
+\begin{equation*}
+  J+P_5>1,\qquad J=x+P_1+P_4 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+If $P_5=P_1$, use $J\Ge U$ and $U+P_1>1$ by Lemma~\ref{lem:four-cost}.
+Otherwise only the first alternative of that test at $D$ is possible. Since
+$\Lambda<1.5x$ it gives $P_5>(3.1-3x)/9.5$. For $x\Le0.47$ use $J>3.6/4.375$ by
+Lemma~\ref{lem:extra-bounds}.
+
+For $x\Ge0.47$ the least prime logarithm in $t_C$ is at most $(J-x)/2$. Use
+$U\Le J$ and $u\Le x+0.5$ in Lemma~\ref{lem:four-cost} to get
+\begin{equation*}
+  J>\min\{(3.6+2.75x)/5.75,(3.6+0.5x)/4.5\}>0.850 .
+\end{equation*}
+
+Now use $P_5>16/95$.
+\end{proof}
+
+% PP 26_moduli/2_pairs.md#26_moduli/2_pairs::lem::third_pairs
+\begin{lemma}\label{lem:third-pairs}
+Each two-factor entry $w$ between $D,E$ divides every partner nonmultiple
+$t$ at $E$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:third-divides}, $G_b\mid t$. Suppose $w\nmid t$.
+Choose a prime $s\mid w/\gcd(t,w)$ and write $g=\gcd(t,wd)$ with $d$ the
+weight. By Lemma~\ref{lem:mixed-rows} and Lemma~\ref{lem:weights},
+\begin{equation*}
+  n\Ge (t/g)a(wd/g),\qquad
+  G_b/\gcd(G_b,w)\mid t/g,\qquad s\mid wd/g .
+\end{equation*}
+
+Indeed $d$ is prime to $G_b$ whose primes have logarithms above $\beta$. At
+most one factor of $w$ cancels against $G_b$.
+
+\emph{Four factors in $G_b$.} At least three remain, including at least two
+main primes. As $s$ has logarithm above $\beta$ by Lemma~\ref{lem:list-shapes},
+the logarithm on the right of the inequality is at least
+$x+H+2\beta>2\sigma+2\beta>1$.
+
+\emph{Three factors and $s=p_5$.} This alternative refers to $t_D=Gp_5$. If two
+main primes remain in $t/g$, use $x+H+P_5>1$ from Lemma~\ref{lem:extra-bounds}.
+Otherwise $G_b$ contains $p_4$ outside $G$, and $t/g$ retains it and at least
+one main prime. Use Lemma~\ref{lem:four-both}.
+
+\emph{Three factors and a missing main prime.} In the remaining case $s\mid G$
+and it occurs only once in $w$ by Lemma~\ref{lem:list-shapes}. Hence $s\nmid
+t$, so $G_b\ne G$. Now $G_b$ contains $p_4$ outside $G$ and two main primes
+different from $s$. If $p_4$ remains in $t/g$, one other main prime remains
+with it. Including $s$ gives logarithm at least $x+H+P_4>1$.
+
+Otherwise $p_4\mid w$ and $p_4=p_5$. By Lemma~\ref{lem:local-list}, both
+$H_b,H_c$ can be taken equal to $t_C$, since adjoining $p_4$ to $G$ on each
+side gives $Gp_4$. With $H_a=G_b$ this gives $B_*=t_CG_b$, contrary to
+Lemma~\ref{lem:third-size}.
+\end{proof}
+
+\subsection{A triple of primes on the last side}
+
+It remains to test entries $rsp_i$ between $D,E$ when $t_D=Grs$. Their weight
+is one. We will follow a smallest partner nonmultiple at $E$ if the extra
+product is missing there.
+
+% PP 26_moduli/3_triples.md#26_moduli/3_triples::lem::missing_extra
+\begin{lemma}\label{lem:missing-extra}
+Suppose $rsp_i$ occurs between $D,E$ and $t=n^B$ is a partner nonmultiple at
+$E$ with $rs\nmid t$. Then $G_b$ has three factors and
+\begin{equation*}
+  \gcd(rs,G G_b)=1 .
+\end{equation*}
+
+Write $rs=vv_*$ with $\gcd(t,rs)=v$ prime, and put $R=\log_n v$, $R_*=\log_n
+v_*$. Then
+\begin{equation*}
+  \begin{gathered}
+  B\Le1-x+P_i+R-R_*\Le1-P_2+R-R_*,\\
+  B<\Gamma+R+R_*,\qquad B-\Gamma-R<1-2\sigma-R_* .
+  \end{gathered}
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{What cancels.} Coprimality follows from Lemma~\ref{lem:five-d}, since
+$G_b$ divides $G$ or $Gp_4$. Put $g=\gcd(t,rsp_i)$. We have $G_b\mid t$ and
+$(t/g)a(rsp_i/g)\Le n$ by Proposition~\ref{prop:third-divides} and
+Lemma~\ref{lem:mixed-rows}. If $G_b$ has four factors it equals $t_C$, so
+\begin{equation*}
+  \log_n(a t/g)\Ge x+U-P_i\Ge U+P_2>1,
+\end{equation*}
+by Lemma~\ref{lem:third-size} and its proof.
+
+Suppose neither extra factor occurs in $t$. For $G_b=G$ we have $\log_n(a
+t/g)\Ge x+H$. Otherwise $G_b$ contains $p_4$ outside $G$ and two main primes,
+giving $\log_n(a t/g)\Ge J$ as in Lemma~\ref{lem:extra-bounds}. Both
+$x+H+2\alpha$ and $J+2\alpha$ exceed one, using $x>21/55$, $H>\sigma$. Thus $t$
+contains one copy of the extra factors. This includes $r=s$.
+
+\emph{The degree bound.} Use $g\Le vp_i$ in the comparison to obtain the first
+line. By Lemma~\ref{lem:third-size}, $\Gamma+P_2>2\sigma$, giving the last
+inequality. We also have
+\begin{equation*}
+  \Gamma+P_2+2R_*>1.0003 .
+\end{equation*}
+
+For $R_*>0.135$ use $2\sigma+0.27>1.0003$. Otherwise we have a small square and
+$V>(3.1-8.5R_*)/2$ by Lemma~\ref{lem:row-tests}. Thus $\Lambda=V-2R_*>0.706$
+and $P_1\Ge\Lambda-0.5>0.206$. Now $\Gamma>2(0.206)+16/95$ since any
+replacement prime $p_4$ has $P_4>16/95$. Use $R_*>\alpha$ to conclude.
+Substitution in the first line gives $B<\Gamma+R+R_*$.
+\end{proof}
+
+% PP 26_moduli/3_triples.md#26_moduli/3_triples::prop::no_extra_entry
+\begin{proposition}\label{prop:no-extra-entry}
+Within the local budget we can exclude $rsp_i$ between $D,E$.
+\end{proposition}
+
+\begin{proof}
+Suppose such an entry occurs. Use
+\begin{equation*}
+  H_b=Grs,\qquad H_c=\operatorname{lcm}(G,G_b),
+\end{equation*}
+by Lemma~\ref{lem:local-list}. If every partner nonmultiple at $E$ is divisible
+by $rs$, take $H_a=G_brs$ since $rs$ is coprime to $GG_b$ by
+Lemma~\ref{lem:five-d}. This gives $B_*=t_DG_b$, impossible by
+Lemma~\ref{lem:third-size}. Thus Lemma~\ref{lem:missing-extra} applies. In
+particular the smallest partner nonmultiple $t=n^B$ at $E$ must miss $rs$,
+since any degree containing it is at least $G_brs$.
+
+\emph{Small powers.} If $l\Le\beta$ we have $r=s$, $B\Le1-P_2<0.818$. Cut the
+single copy of $r$ in $t$ by part 1 of Lemma~\ref{lem:factors}, at ordinary
+total at most $1+2(0.818)+7.5\beta<4.1$ and second total below four.
+
+Otherwise, by $y+P_3+R+R_*\Le1$ and Lemma~\ref{lem:extra-bounds},
+\begin{equation*}
+  B\Le2-u-2R_*<2-164/195-2\beta<0.866 .
+\end{equation*}
+
+Write $t=G_b v d_0$. We have $\log_n d_0<1-2\sigma-\beta<0.123$. All prime
+logarithms in $G_bv$ exceed $\alpha>0.123$, so $\gcd(d_0,G_bv)=1$. If $d_0>1$
+use a prime of $d_0$ with its full multiplicity. The two costs are at most
+$1+2(0.866)+7.5(0.123)<4$.
+
+\emph{Four distinct primes.} If $d_0=1$ use Lemma~\ref{lem:four-cost} with
+$T_0=y+z$. Unless a cut is available, $B+p>1+\log_n4$ where $p$ is the least
+prime logarithm of $t$. Here $p\Le R<P_1$ by Lemma~\ref{lem:five-d}, so
+$B>1-P_2$. The first bound in Lemma~\ref{lem:missing-extra} forces $R>R_*$.
+Thus $v=s$ and all partner nonmultiples at $E$ contain $s$, since any missing
+it has logarithm at most $1-P_2$ and would be smaller.
+
+Take $H_a=G_b s$. This gives $B_*=G G_b s=Gt$. Applying
+Lemma~\ref{lem:common-moduli} with $h_3$ now gives $3n\Ge tp_3>4n$, a
+contradiction.
+
+\emph{Repetitions.} Fix $G,t_C,t_D$ using Lemma~\ref{lem:complement-count} and
+compare the returns with the same $G_b$, of which there are boundedly many
+choices since $G_b\mid t_C$. Every active cut uses $B<0.866$. We have
+$\gcd(a,G_b)=1$ since $G_b\mid t$ and $a\nmid t$. The multiple descendants of
+the old minimum have total divisible by $aG_b$ since all partner nonmultiples
+are divisible by $G_b$ on both returns. As $x+\Gamma>2.5\sigma>0.866$, this
+total is zero. Thus every active cut at least halves the minimum, as required
+for the stated costs.
+\end{proof}
+
+\subsection{Equality of the three lists}
+
+The choices of partner divisors can now use all three lists, retaining the
+weights only for the actual parameters between $D,E$.
+
+% PP 26_moduli/4_equal.md#26_moduli/4_equal::prop::equal_lists
+\begin{proposition}\label{prop:equal-lists}
+We may impose Definition~\ref{def:common-lists}, with the weights in
+Lemma~\ref{lem:weights}. All three internal cells at $C,D,E$ and their partner
+cells have every nonmultiple divisible by $G$.
+\end{proposition}
+
+\begin{proof}
+Use Proposition~\ref{prop:no-extra-entry} and Lemma~\ref{lem:third-pairs} to
+obtain the three partner divisors
+\begin{equation*}
+  H_a=\operatorname{lcm}(G_b,K_c),\quad
+  H_b=\operatorname{lcm}(G,K_c),\quad
+  H_c=\operatorname{lcm}(G,G_b).
+\end{equation*}
+
+Thus $B_*=H_b\gcd(H_a,H_c)$, since $H_b\mid\operatorname{lcm}(H_a,H_c)$.
+The same holds under cyclic permutation.
+
+If $K_c\ne G$, some entry between $D,E$ does not divide $G$. Indeed, otherwise
+the entries, all of two factors, would be precisely the three $h_i$ since their
+gcd is one. By Lemma~\ref{lem:list-shapes} we must have $t_D=Gp_5$ and
+$H_b=t_D$. Thus $B_*\Ge t_DG_b$, impossible by Lemma~\ref{lem:third-size}.
+
+Similarly if $G_b\ne G$ then $H_c=t_C$ and $B_*\Ge t_CG$. Therefore
+$G_b=K_c=G$. The gcd condition gives all three products in each list. Apply
+Proposition~\ref{prop:third-divides} and Proposition~\ref{prop:divides} for the
+asserted divisibilities.
+\end{proof}
+
+% PP 26_moduli/4_equal.md#26_moduli/4_equal::def::minima
+\begin{definition}\label{def:minima}
+For $F=C,D$ write $m_F$ for the smallest degree of a partner nonmultiple and
+$M_F=\log_n m_F$. These minima may differ from the tracked degrees. We have
+$G\mid m_F$.
+\end{definition}
+
+% PP 26_moduli/4_equal.md#26_moduli/4_equal::lem::minimum_cost
+\begin{lemma}\label{lem:minimum-cost}
+Cuts of either $m_F$ can use just the source charge $T$. We may require $m_D$
+coprime to every weight $d$ of Lemma~\ref{lem:weights}.
+\end{lemma}
+
+\begin{proof}
+While the main values are fixed, every old partner nonmultiple has only
+nonmultiple descendants on the returns in question since $qG>n$ by
+Lemma~\ref{lem:pair-cases}. Thus the minimum cannot increase and each active
+cut at least halves it. Use Lemma~\ref{lem:complement-count}. Follow
+descendants of the tracked rows as before, without restarting them on choosing
+a new minimum.
+
+If some $d>1$, then $M_D\Le V\Le0.84$ by Lemma~\ref{lem:weights}. A common
+prime $\ell$ of $m_D,d$ has logarithm $l<\beta$ and thus does not divide $G$.
+Write $j$ for its multiplicity in $m_D$. Then $jl\Le0.84-1.5\sigma$. Part 1 of
+Lemma~\ref{lem:factors} gives ordinary total at most
+\begin{equation*}
+  1+2(0.84)+\max\{7.5\beta,4.25(0.84-1.5\sigma)\}<4.1,
+\end{equation*}
+by separating $j=1$ from $j\Ge2$. The second total is at most
+$1+2(0.84)+3(0.84-1.5\sigma)<4$.
+\end{proof}
+
+\subsection{A final test of the minimum degrees}
+
+Restore Proposition~\ref{prop:equal-lists} and Lemma~\ref{lem:minimum-cost}. We
+use a small part of the arbitrary increase in the ordinary exponent from
+Definition~\ref{def:budget}. It gives a fixed gap for a final application of
+the direction equations.
+
+% PP 27_final_cases/1_minima.md#27_final_cases/1_minima::def::slack
+\begin{definition}\label{def:slack}
+Choose any fixed rational $0<\xi\Le10^{-5}$ and write $\theta=4.1+100\xi$. In
+the concluding estimates put
+\begin{equation*}
+  p=P_1,\quad r=P_2,\quad t=P_3,\quad H=p+r,\quad K=r+t,\quad
+  u'=x+z,\quad W=y+z .
+\end{equation*}
+
+Thus $\Lambda=H+t$, $L=u+W$, $T=u,u'$ at $C,D$ respectively. We use $M=M_F$ for
+the logarithm of the minimum at the side under consideration.
+\end{definition}
+
+% PP 27_final_cases/1_minima.md#27_final_cases/1_minima::lem::last_main
+\begin{lemma}\label{lem:last-main}
+We may require
+\begin{equation*}
+  u+W+2H+7.5p>\theta,\qquad 2H+t\Le1+\xi .
+\end{equation*}
+
+In particular
+\begin{equation*}
+  \begin{gathered}
+  \sigma<H\Le2(1+\xi)/5,\quad
+  0.1733<p\Le(1+\xi)/5,\quad t<0.270,\quad K<0.462,\qquad
+  y+3p>1 .
+  \end{gathered}
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Repeat the test of $bh_3$ in Lemma~\ref{lem:pair-cases} with ordinary limit
+$\theta$. This costs only logarithmic powers in repetitions by
+Lemma~\ref{lem:complement-count}. Use Proposition~\ref{prop:static-counts} with
+$\epsilon_0=\xi$, possible by Proposition~\ref{prop:equal-lists}, $x>21/55$ by
+Definition~\ref{def:all-pairs} and $u>164/195$ by Lemma~\ref{lem:extra-bounds}.
+This gives the second inequality.
+
+Now $t\Ge H/2$, $2p\Le H$ and $7.5p>\theta-2-2H$. The size bounds follow using
+$K\Le1+\xi-H-p$. Finally
+\begin{equation*}
+  2y+6p>\theta-2-\xi-0.5p>2,
+\end{equation*}
+since $u\Le2y$, $W\Le1$ and $2H\Le1+\xi-p$.
+\end{proof}
+
+% PP 27_final_cases/1_minima.md#27_final_cases/1_minima::lem::minimum_tests
+\begin{lemma}\label{lem:minimum-tests}
+For both $F=C,D$ we may impose
+\begin{equation*}
+  T+2M+7.5p>\theta,\qquad M+W\Le1+2K .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{Cutting a minimum.} Suppose the first bound fails. If $p_1$ occurs just
+once in $m_F$, use part 1 of Lemma~\ref{lem:factors}. For $m_F=G p_1$ use part
+2, since
+\begin{equation*}
+  T+3M+3p\Le1+3(\Lambda+2p)\Le4+3\xi .
+\end{equation*}
+
+Otherwise $m_F=G p_1 d$ with $d>1$. Compare with $qh_3$ by
+Lemma~\ref{lem:mixed-rows} to get $q p_3 p_1 d\Le n$. Thus $\log_n d<p$ by
+Lemma~\ref{lem:last-main} and $y+3p>1$. Hence every prime of $d$ lies outside
+$G$ and has the same multiplicity in $d$ as in $m_F$. Cut on any such prime at
+full multiplicity. In all cases the second total is at most $3+3p<4$.
+Repetitions use Lemma~\ref{lem:minimum-cost}.
+
+\emph{Summing the comparison.} Let $N_i$ count entries $h_i$ between $F,E$ with
+their weights. We have $q\sum N_i h_i=bc$. By Lemma~\ref{lem:minimum-cost} the
+gcd of $m_D$ with any weight is one, and from $C$ all weights are one. Thus
+Lemma~\ref{lem:mixed-rows} gives
+\begin{equation*}
+  n\Ge q m_F\sum_i N_i/h_i\Ge m_Fbc/n^{2K} .
+\end{equation*}
+
+This proves the other bound.
+\end{proof}
+
+\subsection{The prime in the minimum quotient}
+
+Use Lemma~\ref{lem:last-main} and Lemma~\ref{lem:minimum-tests}. At this point
+the first two indices and both minimum degrees are large enough for the
+remaining sign tests.
+
+% PP 27_final_cases/2_prime.md#27_final_cases/2_prime::lem::last_sizes
+\begin{lemma}\label{lem:last-sizes}
+At either side let $R_F=M_F-\Lambda$. Then
+\begin{equation*}
+  \begin{gathered}
+  x>0.4+97\xi,\qquad x+\Lambda>1+97\xi,\qquad
+  u>0.8666,\qquad y>0.4333,\\
+  M_F>0.8+97\xi,\qquad M_F+p>1+97\xi,\qquad
+  0.165<R_F<2-\theta/2+\xi+1.75p<0.3001 .
+  \end{gathered}
+\end{equation*}
+
+All positive indices pass their direction tests.
+\end{lemma}
+
+\begin{proof}
+Use $M_F\Le1+2K-W$, $K\Le1+\xi-H-p$ and $H\Ge2p$ below. Add the first estimate
+of Lemma~\ref{lem:last-main} to that of Lemma~\ref{lem:minimum-tests} at $D$.
+Then add twice the main estimate to the minimum estimate at $C$. This gives
+\begin{equation*}
+  \begin{aligned}
+  2\theta&<2x+2+2H+4K+15p\Le2x+6+4\xi+7p,\\
+  3\theta&<3u+2+4H+4K+22.5p\Le3u+6+4\xi+18.5p .
+  \end{aligned}
+\end{equation*}
+
+Use $p\Le(1+\xi)/5$ for the first line of the conclusion, adding $\Lambda\Ge3p$
+before substitution for $x+\Lambda$. Thus $qG>n$ even at $q=a$. Since the first
+sets were chosen as in Definition~\ref{def:main}, Lemma~\ref{lem:positive-test}
+and Proposition~\ref{prop:equal-lists} show that all positive indices pass.
+
+Since $T\Le W$,
+\begin{equation*}
+  M_F>\theta-1-2K-7.5p\Ge\theta-3-2\xi-1.5p .
+\end{equation*}
+
+This gives the two bounds for $M_F$ and $M_F+p$. Use $\Lambda\Le1+\xi-H$ and
+$H>\sigma$ for the lower bound on $R_F$. For the upper bound substitute
+$2W>\theta-2H-7.5p$ in
+\begin{equation*}
+  R_F\Le1+\Lambda-2p-W .
+\end{equation*}
+\end{proof}
+
+% PP 27_final_cases/2_prime.md#27_final_cases/2_prime::lem::last_prime
+\begin{lemma}\label{lem:last-prime}
+For both sides we may require $m_F=G v_F$ with $v_F$ prime, possibly dividing
+$G$.
+\end{lemma}
+
+\begin{proof}
+If $m_F/G$ is composite its least prime logarithm is at most $R_F/2<p$ by
+Lemma~\ref{lem:last-sizes}. Use part 1 of Lemma~\ref{lem:factors} at full
+multiplicity. The ordinary total by Lemma~\ref{lem:minimum-cost} is at most
+\begin{equation*}
+  1+2M_F+4.25R_F
+  \Le3+2\xi-4p+6.25(2-\theta/2+\xi+1.75p)<4.076,
+\end{equation*}
+using $\Lambda\Le1+\xi-2p$ and $p\Le(1+\xi)/5$. The second total is at most
+$3+2R_F<4$. Since $R_F>0$, the result follows.
+\end{proof}
+
+\subsection{An extra parameter in a partner cell}
+
+Apply Lemma~\ref{lem:last-prime}. We will need a lower bound for the width at a
+side with an extra cofactor in the partner cell. The actual minimum supplies
+the necessary comparisons.
+
+% PP 27_final_cases/3_partner.md#27_final_cases/3_partner::lem::last_cofactors
+\begin{lemma}\label{lem:last-cofactors}
+At $F=C,D$ consider each degree $qw$ in its partner cell, with $q=c,b$
+respectively. We may require $w\mid m_F$ and
+\begin{equation*}
+  w=h_i\qquad\text{or}\qquad w=v_Fp_i,\quad w\nmid G .
+\end{equation*}
+
+Call the latter an extra cofactor. We also have $M_F+y-t>1$.
+\end{lemma}
+
+\begin{proof}
+\emph{Cutting the quotient.} Use Lemma~\ref{lem:other-rows} with $m_F$ as the
+nonmultiple and $J=T-Z$ there. Its comparison and its count for cutting $qw$
+need only $qG>n$, independently of how this nonmultiple is selected. Thus the
+bound on the quotient and number of rows has exponent
+\begin{equation*}
+  V_0=(1+T-2Z-M_F)/2 .
+\end{equation*}
+
+At $C$ use $T\Le2Z$ to get $V_0<0.1$. For $D$ first apply
+Lemma~\ref{lem:minimum-tests} at $C$.
+\begin{equation*}
+  W<1+2K-(\theta-2y-7.5p)/2\Le3+2\xi-\theta/2+y-2.25p .
+\end{equation*}
+
+Thus at $D$, using $T\Le W$ and Lemma~\ref{lem:last-sizes},
+\begin{equation*}
+  V_0<(1-\theta/2+1.5T+3.75p-2y)/2
+  \Le(5.5+3\xi-1.25\theta+0.375p-0.5y)/2<0.117 .
+\end{equation*}
+
+All prime logarithms in $qm_F$ exceed $0.165$. Thus the divisibility test of
+Lemma~\ref{lem:other-rows} applies.
+
+\emph{Counting the factors.} Use $K\Le1+\xi-H-p$ and $t\Le1+\xi-2H$ in the
+estimate $M_F>\theta-1-2K-7.5p$. By Lemma~\ref{lem:last-main},
+\begin{equation*}
+  \begin{aligned}
+  M_F+y-t
+  &>\theta-4-3\xi+4H-5.5p+(\theta-1-2H-7.5p)/2\\
+  &\Ge1.5\theta-4.5-3\xi-3.25p>1 .
+  \end{aligned}
+\end{equation*}
+
+Here $2y>\theta-1-2H-7.5p$ and $H\Ge2p$. Both $w$ and $m_F/w$ have logarithms
+at most $1-Z$ by Lemma~\ref{lem:mixed-rows}. This is below both $\Lambda$ and
+$M_F-t$. These are the smallest candidates for a product of three factors in
+logarithms. Thus $w$ and $m_F/w$ each have two factors, giving precisely the
+asserted possibilities.
+\end{proof}
+
+% PP 27_final_cases/3_partner.md#27_final_cases/3_partner::lem::extra_side
+\begin{lemma}\label{lem:extra-side}
+There is a side with an extra cofactor. Every such side satisfies
+\begin{equation*}
+  T-Z\Ge M_F-K .
+\end{equation*}
+
+If $C$ has no extra cofactor, then $u-z\Ge K$.
+\end{lemma}
+
+\begin{proof}
+If neither side has an extra cofactor, use Lemma~\ref{lem:product-counts} with
+$m_C,m_D$. The size condition follows from Lemma~\ref{lem:last-sizes} and the
+weight condition from Lemma~\ref{lem:minimum-cost}. On a side with an extra
+cofactor use $T-Z\Ge R_F+p=M_F-K$ since $qv_F p_i\Le n^T$.
+
+If $C$ has no extra cofactor let $Y_i$ count the rows of degree $ch_i$ to its
+partner. From $ab=eG+c\sum Y_i h_i$ reduce modulo $p_i$ to get $A_i B_i\equiv
+C_i Y_i$. As in Lemma~\ref{lem:product-counts}, $B_i,Y_i\Le nh_i/(c m_C)$ while
+$A_i,C_i\Le c/h_i$. Thus both sides are at most $n/m_C<p_i$. The resulting
+equality gives $Y_i>0$ for all $i$. Now $ch_1\Le ab$ gives the last assertion.
+\end{proof}
+
+\subsection{The three gaps for the matrix argument}
+
+Keep $x,y,z$ in increasing order. We will be able to order the indices anew
+when taking the two signed classes.
+
+% PP 27_final_cases/4_gaps.md#27_final_cases/4_gaps::lem::final_gaps
+\begin{lemma}\label{lem:final-gaps}
+We have
+\begin{equation*}
+  L_1=3x+2u\Ge3+\xi,\qquad
+  L_2=x+3u\Ge3+\xi,\qquad
+  L_3=4x+3y+2z\Ge4+\xi .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:last-main}, Lemma~\ref{lem:minimum-tests} and
+Lemma~\ref{lem:extra-side} take
+\begin{equation*}
+  \begin{aligned}
+  (g_1,g_2,g_3)&=(z-y,H-2p,t-H+p),\\
+  g_4&=1-2H-t,\\
+  g_5&=u+W+2H+7.5p-4.1,\\
+  g_6&=u+2M_C+7.5p-4.1,\\
+  g_7&=u'+2M_D+7.5p-4.1,\\
+  g_8&=u-z-M_C+K,\\
+  (g_9,g_{10})&=(u'-y-M_D+K,u-z-K).
+  \end{aligned}
+\end{equation*}
+
+Here $g_1,g_2,g_3\Ge0$, $g_4\Ge-\xi$ and $g_5,g_6,g_7>100\xi$. Use the rows
+marked $C$ if $C$ has an extra cofactor, so $g_8\Ge0$. Otherwise $D$ has an
+extra cofactor and $g_9,g_{10}\Ge0$.
+
+Each row gives an identity $D(L_i-c)=A$ and a lower bound for
+$A/\xi$ obtained from the preceding inequalities.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+Side & $i$ & $c$ & $D$ & Bound for $A/\xi$ & $A$ \\
+\midrule
+$C$ & $1$ & $63/20$ & $40$ & $6839$ & $125g_{1}+213g_{2}+31g_{3}+161g_{4}+5g_{5}+65g_{6}+130g_{8}$ \\
+$C$ & $2$ & $63/20$ & $40$ & $6839$ & $65g_{1}+253g_{2}+71g_{3}+161g_{4}+25g_{5}+45g_{6}+90g_{8}$ \\
+$C$ & $3$ & $81/20$ & $40$ & $8793$ & $95g_{1}+371g_{2}+137g_{3}+207g_{4}+55g_{5}+35g_{6}+70g_{8}$ \\
+$D$ & $1$ & $121/40$ & $80$ & $8873$ & $491g_{2}+217g_{3}+127g_{4}+35g_{5}+55g_{7}+110g_{9}+200g_{10}$ \\
+$D$ & $2$ & $61/20$ & $40$ & $4917$ & $279g_{2}+133g_{3}+83g_{4}+35g_{5}+15g_{7}+30g_{9}+80g_{10}$ \\
+$D$ & $3$ & $4$ & $10$ & $1958$ & $96g_{2}+42g_{3}+42g_{4}+15g_{5}+5g_{7}+10g_{9}+10g_{10}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+Each lower bound exceeds $D$. In the last row $c=4$, so it is the increase in
+the two cut thresholds that supplies the fixed gap.
+\end{proof}
+
+\subsection{The last negative index}
+
+The positive direction tests already pass. In the case of a single positive
+index we obtain the second set of signs from the side with an extra cofactor.
+
+% PP 27_final_cases/5_exit.md#27_final_cases/5_exit::lem::minimum_divides
+\begin{lemma}\label{lem:minimum-divides}
+At a side with an extra cofactor we can require $m_F$ to divide every
+nonmatching nonmultiple from $F$ to every target of its index $q$.
+\end{lemma}
+
+\begin{proof}
+Write the degree as $t'=n^B$. It exceeds $\sqrt n$ by
+Lemma~\ref{lem:short-rows} and shares a prime with every main parameter by
+Lemma~\ref{lem:mixed-rows}. Thus $t'$ contains two distinct primes of $G$.
+
+\emph{A missing main prime.} If $G\nmid t'$, write $a_1\Le a_2$ for the
+logarithms of the two present primes and $a_3$ for that of the missing prime.
+Compare with the main value on the first and third of these primes. Thus by
+Lemma~\ref{lem:last-main} and Lemma~\ref{lem:last-sizes}
+\begin{equation*}
+  B\Le1-y+a_1-a_3\Le1-y+r-p<0.621 ,
+\end{equation*}
+since $a_1\Le r$ and $r-p=H-2p$. The quotient by the two present primes has
+logarithm
+\begin{equation*}
+  0<B-a_1-a_2\Le1-y-a_2-a_3\Le1-y-H<0.179 .
+\end{equation*}
+
+Indeed $a_1+a_2\Le K<0.462$ and
+\begin{equation*}
+  y+H>\max(0.4333+2p,1.55-3.75p)>0.821 ,
+\end{equation*}
+using $2y+2H+7.5p>3.1$ and the intersection of the two lines. This quotient has
+logarithm below $p$ since $y+3p>1$. Cut on any of its prime factors by part 1
+of Lemma~\ref{lem:factors}. The source times the number of targets is at most
+$n$, and there are at most $\sqrt n$ nonmatching rows per cell. Each cut
+increases the number of colors in that cell, which has at most one matching.
+This count therefore covers all qualifying returns. Both totals are at most
+$1.5+2(0.621)+7.5(0.179)<4.1$, with the second below four using $3$ in place of
+$7.5$.
+
+\emph{The extra prime.} Now $G\mid t'$. If $m_F=Gv_F\nmid t'$, the extra
+cofactor $w=v_Fp_i$ from Lemma~\ref{lem:last-cofactors} satisfies
+$\gcd(t',w)=p_i$. Indeed $w\nmid G$ and if $v_F$ is a main prime then $w$ is
+its square. Comparing with $qw$ gives $qGv_F/p_i\Le n$, contradicting
+$M_F+y-t>1$.
+\end{proof}
+
+% PP 27_final_cases/5_exit.md#27_final_cases/5_exit::prop::final_exit
+\begin{proposition}\label{prop:final-exit}
+After Proposition~\ref{prop:equal-lists} we can split or exit the stage
+within the local budget.
+\end{proposition}
+
+\begin{proof}
+Restore Lemma~\ref{lem:last-main}, Lemma~\ref{lem:minimum-tests},
+Lemma~\ref{lem:last-prime}, Lemma~\ref{lem:last-cofactors} and
+Lemma~\ref{lem:extra-side}. The fixed gaps in Lemma~\ref{lem:final-gaps} and
+$x>0.4$ by Lemma~\ref{lem:last-sizes} give the size conditions of
+Definition~\ref{def:sign-data}. The local notation $p,r,t$ in
+Definition~\ref{def:slack} is no longer needed.
+
+\emph{Two positive indices.} Their direction tests pass by
+Lemma~\ref{lem:last-sizes}. Order them increasingly for the first two indices
+of Definition~\ref{def:sign-data} with $\eta=1$. This contradicts
+Proposition~\ref{prop:sign-obstruction}.
+
+\emph{One positive index.} This must be $a$ by Lemma~\ref{lem:negative-choice}.
+Take a side with an extra cofactor and use Lemma~\ref{lem:minimum-divides}
+there. For its index $q$ write $d_q=-j$. In Lemma~\ref{lem:negative-total} with
+divisor $m_F$, all targets together give $I\Le n/m_F$. Hence by $j<q/a$ and
+Lemma~\ref{lem:last-sizes},
+\begin{equation*}
+  jI^2/q\Le n^{2-x-2M_F}\Le n^{-291\xi}=o(1).
+\end{equation*}
+
+Thus $j=1$, $l_q=3$, and all off-diagonal direction sums in this class are
+signs modulo $q$. Take $a,q$ as the first two indices of
+Definition~\ref{def:sign-data} with $\eta=-1$. Again
+Proposition~\ref{prop:sign-obstruction} gives a contradiction.
+
+The strict refinements at every test persist. Each test uses the indicated
+bound on its own subsequence of returns. The extra ordinary exponent $100\xi$
+in Definition~\ref{def:slack} can be made arbitrarily small.
+\end{proof}

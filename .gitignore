@@ -1,0 +1,32 @@
+# Local research and review notes
+/.work/
+/REVIEW.md
+.directory
+.DS_Store
+
+# Keep all formalization work local
+Lean/
+LeanPlan/
+LEAN_PLAN.md
+*.lean
+*.olean*
+*.ilean
+*.ir
+.lake/
+lean-toolchain
+lake-manifest.json
+lakefile.toml
+
+# LaTeX intermediates
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex*
+*.thm
+*.toc
+*.pdf
+!/Paper/main.pdf

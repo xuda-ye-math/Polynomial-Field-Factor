@@ -1,0 +1,275 @@
+\section{The cost of complete factorization}\label{sec:cost}
+
+We return to the field $F$ and its input parameters. In the cost
+estimates $p$ is again the characteristic and $M$ the number of bits
+per prime field coefficient. We first count a complete stage, then
+all stages for one proper split, and finally all the split queries
+arising from the fixed algebra.
+
+\subsection{Order of the tests}
+
+We work over one fixed global edge color in the case of
+Definition~\ref{def:large}. The triple calculation has reached
+Proposition~\ref{prop:alternatives}. Charge smaller calls as in \eqref{eq:nominal}.
+
+% PP 28_factorization/1_stage.md#28_factorization/1_stage::prop::all_stages
+\begin{proposition}\label{prop:all-stages}
+Every stage ends by an exit. Apart from the permutation at an exit, its sizes
+relative to the edge are $(n^{4.1},n^4)$ with arbitrarily small exponent
+increases.
+\end{proposition}
+
+\begin{proof}
+\emph{Choosing sets.} Use Lemma~\ref{lem:stage-cost} on all sets. For the list
+with a composite index apply Proposition~\ref{prop:exclude-composite},
+including the choices in Definition~\ref{def:special-cell} when needed. For the
+list with prime indices fix partners as in Definition~\ref{def:main}. If $m=2$,
+the sums in Definition~\ref{def:direction} depend only on triples. Make the
+choices for failed tests before refining the rows and keep them for the stage.
+
+Impose Lemma~\ref{lem:short-rows} on the six sets, from them to all sets of
+their respective indices, and to them from all sets. Apply
+Lemma~\ref{lem:main-lower}. For $m\Ge4$ use
+Proposition~\ref{prop:many-colors}.
+
+\emph{Two colors and three primes.} Use the following tests in order. After a
+strict split within the stage, restore Lemma~\ref{lem:stage-cost},
+Lemma~\ref{lem:short-rows}
+and Lemma~\ref{lem:main-lower}, then start at the first test, preserving the
+six sets, the row partitions and the histories of all earlier calls.
+\begin{itemize}
+\item \emph{Prime cells.} Use Proposition~\ref{prop:prime-exit} whenever all
+parameters in one main cell are prime. On a return to such a cell resume any
+pending chain of Lemma~\ref{lem:auxiliary-cut} first. The temporary exchange of
+partners there ends on leaving this test.
+\item \emph{Small degrees.} Apply Proposition~\ref{prop:small-exit} if either
+chosen partner cell at $C,D$ contains a nonmultiple of size at most $n^{2/3}$.
+Then impose Proposition~\ref{prop:divides} for the original $C,D$.
+\item \emph{Main parameters.} Use the tracked rows of
+Definition~\ref{def:three-lists} with Lemma~\ref{lem:tracking}. Restore
+Lemma~\ref{lem:factor-test}, Lemma~\ref{lem:main-shapes} and
+Proposition~\ref{prop:semiprime-test}. Apply Proposition~\ref{prop:no-triples}
+and then Proposition~\ref{prop:only-semiprimes}.
+\item \emph{Other two lists.} Apply Lemma~\ref{lem:pair-cases},
+Lemma~\ref{lem:small-powers},
+Lemma~\ref{lem:row-tests}, Proposition~\ref{prop:no-three-rows} and
+Proposition~\ref{prop:third-list}. Restore
+Proposition~\ref{prop:third-divides}. By Lemma~\ref{lem:three-main} only three
+factors of $G$ remain. Impose Proposition~\ref{prop:equal-lists}.
+\item \emph{Minimum degrees.} Use Lemma~\ref{lem:minimum-cost} and
+Proposition~\ref{prop:final-exit}, with the minima and the tracked rows kept
+separately. The choice in Definition~\ref{def:slack} can make $100\xi$ smaller
+than any prescribed positive allowance.
+\end{itemize}
+
+\emph{Progress and costs.} If Lemma~\ref{lem:projections} replaces a path
+portion by a smaller uniform one, continue within the same attempt until a
+strict refinement or exit.
+
+Restoring an earlier condition never removes a refinement. The bounds at each
+test count its own calls, including those separated by calls in other tests. In
+particular, update each tracked nonmultiple only at returns with its
+prerequisites restored. Keep its parent throughout intervening splits. At the
+next such return choose a smallest nonmultiple among all its descendants, as in
+Lemma~\ref{lem:chain-count}. The costs therefore add.
+
+The comparisons and choices use Lemma~\ref{lem:decisions}. Upper bounds on the
+number of calls and the contradictions used to prove that a choice exists need
+not be computed.
+
+A split of a preceding variable exits, and every other successful cut strictly
+increases the number of colors within the stage. There are at most $n^2$
+colors. The last test excludes a state in which all the conditions have been
+restored. This proves termination and the stated bound.
+\end{proof}
+
+\subsection{The cost of one proper split}
+
+Let the preceding family consist of copies of $F$. Assume the large field
+condition (Definition~\ref{def:avoidance-grid}) and the common table of
+Lemma~\ref{lem:field-table}. A split of any variable preceding the query is an
+allowed outcome.
+
+% PP 28_factorization/2_split.md#28_factorization/2_split::prop::proper_split
+\begin{proposition}\label{prop:proper-split}
+For $2\Le n\Le r$ one proper split has sizes $(n^{\alpha(\omega)},n^6)$ in
+\eqref{eq:sizes}, with $\alpha(\omega)$ as in \eqref{eq:alpha}.
+This includes all repetitions and smaller calls.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)} \emph{Keeping the global colors.} First charge smaller calls as in
+Definition~\ref{def:budget}. Use Proposition~\ref{prop:entry}. In the remaining
+case of Definition~\ref{def:large}, keep both refinements of
+Definition~\ref{def:triples}. Obtain Proposition~\ref{prop:common-sizes} at all
+sources and apply Proposition~\ref{prop:alternatives}. Fix one edge color for
+Proposition~\ref{prop:all-stages}. If an exit splits a set, retain this split
+in the triple partition, restore Proposition~\ref{prop:common-sizes} and repeat
+on the same edge color. Any split of a global color ends this calculation. A
+split of $S$ or an earlier variable finishes the procedure.
+
+\textup{(2)} \emph{Adding the reference charges.} At fixed global colors,
+Lemma~\ref{lem:upkeep} and Lemma~\ref{lem:matching-blocks} together cost at
+most $(n^6,n^5)$. By Definition~\ref{def:source} and
+Proposition~\ref{prop:common-sizes} all triple tests over all sources and
+returns together have sizes at most
+\begin{equation*}
+  mnk\,(n^{4.1},n^4).
+\end{equation*}
+
+By Lemma~\ref{lem:three-changes} there are $O(m\log^2 n)$ stages, including a
+possible last exit to an earlier level. Each has edge width $nk$. Hence
+Proposition~\ref{prop:all-stages} gives the same total bound up to logarithms.
+The two sums are separate. The triple calculation retains the entire history at
+every source, and only one edge color is used for the stages.
+
+In an exit by Lemma~\ref{lem:stage-cost}, the permutation acts on $N=nkT_s\Le
+n^3/m$ triples. Each prime divisor of $N$ is at most $n$. For
+Lemma~\ref{lem:permutation} the cumulative sizes, up to logarithms, are at most
+\begin{equation*}
+  m\bigl((n^3/m)^2+n^3(n^3/m),\ n^2(n^3/m)\bigr)
+  \ \ll\ (n^6,n^5).
+\end{equation*}
+
+This last cost includes the edge. By \eqref{eq:width}, the sum of
+the reference charges has exponents at most $(61/10,6)$.
+
+\textup{(3)} \emph{Changing the matrix exponent.} Write
+$\Delta=\omega-\frac94$. Use Assumption~\ref{as:multiplication} at the given
+exponent $\omega$ throughout.
+
+In Proposition~\ref{prop:split-cost} only the first ordinary term changes. Its
+multiplier is $\ell^{2\Delta}$. The Frobenius charge is unchanged. For a
+composite order $n$, the least prime factor is at most $\sqrt n$, so the first
+exponent is at most $23/4+\Delta\Le\alpha(\omega)$.
+
+Consider the exits in Proposition~\ref{prop:entry}. For composite $k\Le
+n^{102/115}$ the single anchor and the composite bound cost at most
+\begin{equation*}
+  n k^{23/4+\Delta}\Le n^{1+(102/115)(\omega+7/2)}.
+\end{equation*}
+
+With at least three prime factors in $k$, the least is at most $n^{1/3}$. The
+exponent is at most $35/6+2\Delta/3$. The two-factor case with a prime at most
+$n^{0.41}$ gives at most $\max\{3+(7.5+2\Delta)0.41,4+3(0.41)\}$. At prime
+valency the direct cut uses a row of size at most $n^{3/4}$ with at least
+three distinct prime factors by Lemma~\ref{lem:prime-valency}, giving
+$2+(9/2)(3/4)+\Delta/2$. All these bounds are at most
+$\alpha(\omega)$.
+
+In the remaining case every use of the cyclic cover in the triple tests and the
+stages is over an ordered edge, possibly with further anchors. Even when a
+projection changes the edge, the projected color over the first point has size
+at least $k$. The maintenance and permutation costs in step 2 use no such
+matrix products. Let $H\Ge1$ collect the logarithms and arbitrarily small
+powers in the reference bound $H n^{61/10}$. Orientation and the characteristic
+test keep their original charges. For each cyclic cover the retained
+nonnegative summand of Definition~\ref{def:budget} satisfies
+\begin{equation*}
+  n^{1+102/115}\ell^{19/2}
+  \Le nk\,s^2\ell^{11/2}\ell^{1+i}
+  \Le H n^{61/10},
+\end{equation*}
+by \eqref{eq:large}, $s\Ge\ell$ and $i\Ge1$. This uses the upper estimate
+$\ell^{1+i}$ for the extension degree in the reference sum. Raising the
+resulting inequality for $\ell^{19/2}$ to $4\Delta/19\Le1$ gives
+\begin{equation*}
+  \ell^{2\Delta}\Le H n^{(102/115)\Delta},
+  \qquad \frac{61/10-1-102/115}{19/2}=\frac{51}{115}.
+\end{equation*}
+
+A smaller call of size $s$ receives the new nominal first charge
+$s^{\alpha(\omega)}$, a factor $s^{(102/115)\Delta}$ above the old one. This
+too is within the same multiplier. Summing once over the retained charges gives
+$H^2 n^{\alpha(\omega)}$. Fixed powers of logarithms remain fixed powers.
+Choose the original exponent allowances sufficiently small for any prescribed
+increase.
+
+\textup{(4)} \emph{Removing the nominal charges.} After each strict global
+refinement restore global coherence by Lemma~\ref{lem:upkeep}. A split of $S$
+or an earlier variable finishes the calculation. Otherwise the configuration is
+homogeneous. The old valency is a sum of equal new valencies and at least one
+such sum has two terms. Thus Proposition~\ref{prop:prime-order} bounds the
+number of restarts by $O(\log n)$.
+
+The direct exponents are at most $(2\omega+5,5)$, and
+$2\omega+5-\alpha(\omega)\Le5$. Apply Lemma~\ref{lem:truncation} with
+$a=\alpha(\omega)$. At every level, Lemma~\ref{lem:tests} either implements the
+same choices over the preceding family or returns a split there. The field $F$
+stays fixed, the query sizes decrease and each new width has already been
+charged. A bounded number of levels suffices for each exponent allowance. If a
+required choice justified only for sufficiently large $n$ is unavailable, one
+can use Lemma~\ref{lem:local-bounds} directly at that node. This changes only
+the constant for bounded $n$.
+
+This gives the two exponents with arbitrarily small increases. To read them in
+the convention of Definition~\ref{def:cost} with a prescribed $\delta>0$, use
+bit allowance $\delta/2$ there and take each final exponent increase below
+$\delta/(1+\delta)$. For $a=\alpha(\omega),6$ this gives
+$(a+\delta/(1+\delta))(1+\delta/2)\Le a(1+\delta)$.
+\end{proof}
+
+\subsection{Summation over the queries}
+
+\begin{proof}[Proof of Theorem~\ref{thm:factorization}]
+\emph{Preparation.} A constant needs only its leading coefficient. Otherwise
+use Lemma~\ref{lem:queries}. The dimension of the fixed algebra gives the
+number of distinct irreducible factors, so we know $r$ before solving a query.
+Each query has size at most $r$, and \eqref{eq:arity} bounds their sum by
+$2r$. For any
+fixed $\delta>0$ the reduction and reconstruction cost
+\begin{equation*}
+  \widetilde O_{\omega,\delta}\bigl(d^4eM+(de)^{1+\delta}M^2\bigr).
+\end{equation*}
+
+If $q\Le C d^3$ use Lemma~\ref{lem:enumeration} with the constant of
+Definition~\ref{def:avoidance-grid}. Otherwise construct the common table
+of Lemma~\ref{lem:field-table} once at cost
+$\widetilde O_{\omega,\delta}(r^5 e^{1+\delta}M^2)$.
+
+\emph{Solving the queries.} By Proposition~\ref{prop:proper-split} and
+\eqref{eq:sizes} with $w=e$, a regular node of size $n>1$
+needs at most
+\begin{equation*}
+  \widetilde O_{\omega,\delta}\bigl((e n^{\alpha(\omega)})^{1+\delta}M+(e n^6)^{1+\delta}M^2\bigr),
+\end{equation*}
+bit operations for a proper split. Taking a common logarithmic factor for all nodes,
+we have a bound whose quotient by $n^2$ is nondecreasing.
+Apply Lemma~\ref{lem:balance} to obtain all the roots.
+For a query of size $N$ the orientation term in \eqref{eq:balanced}
+$N(eN^2)^{1+\delta}M^2$ is absorbed by
+$(eN^6)^{1+\delta}M^2$. For each exponent $t\Ge1$ the query sizes satisfy
+\begin{equation*}
+  \sum N^t\Le r^{t-1}\sum N\Le 2r^t.
+\end{equation*}
+
+Including the common table gives
+\begin{equation*}
+  \widetilde O_{\omega,\delta}\bigl((e r^{\alpha(\omega)})^{1+\delta}M+(e r^6)^{1+\delta}M^2\bigr).
+\end{equation*}
+
+\emph{The extension degree.} It suffices to consider $0<\epsilon\Le1$.
+Take $\delta=\epsilon^2/32$.
+Since $6\delta\Le\epsilon$, the terms with $M^2$ fit. For the ordinary term use
+\begin{equation*}
+  (er^{\alpha(\omega)})^{1+\delta}
+  \Le (er^{\alpha(\omega)+\epsilon})^{1-\epsilon/32}
+      (e^{1+\epsilon}r^{6+\epsilon})^{\epsilon/32}.
+\end{equation*}
+The powers of $e$ agree. Since $\alpha(\omega)\Le7$, the exponent
+of $r$ on the right is at least $\alpha(\omega)+31\epsilon/32$.
+On the left we add at most $7\delta$ to $\alpha(\omega)$. This
+weighted geometric mean is at most the larger argument.
+Multiply by $M$ and use $M\Le M^2$. This proves \eqref{eq:main}. The degree
+bound follows from $r\Le d$.
+
+\emph{Approaching the lower endpoint.} Given $\epsilon>0$, choose an available
+$\omega$ with $0<\omega-\frac94<\min\{\epsilon/2,1/2\}$ before reading the
+input. Apply the bound with allowance $\epsilon/2$. Since $102/115<1$,
+\begin{equation*}
+  \alpha(\omega)+\epsilon/2\Le61/10+\epsilon .
+\end{equation*}
+
+The two other exponents use only $\epsilon/2$ of the allowance. The same
+program therefore gives the limiting bounds.
+\end{proof}

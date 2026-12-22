@@ -1,0 +1,679 @@
+\section{Refinement over an ordered edge}\label{sec:four}
+
+A row left by Proposition~\ref{prop:alternatives} can still be too
+large for a direct split. Keep its edge fixed and partition the pairs
+of remaining choices. A split in one of the resulting rows can lead to
+more work over that same edge. We distinguish the cost of refining
+these rows from the cost of returning to the triple calculation.
+
+\subsection{The number of stages}
+
+Fix a single global color $i$ until the global colors change. In the two-color
+case take it to be the forward direction. Keep the common list of
+Proposition~\ref{prop:alternatives} whenever it holds, and otherwise restore it
+by Proposition~\ref{prop:common-sizes}.
+
+% PP 6_four_points/1_restarts.md#6_four_points/1_restarts::def::stage
+\begin{definition}\label{def:stage}
+Let $(X,Y)$ vary over $E_i$. A stage starts with one of the common lists. Use
+its nonsingleton rows over $(X,Y)$ as the fibers of a coherent configuration.
+To distinguish the levels, call these fibers \emph{sets} and their ordered
+products \emph{cells}. A row now refers to a color of this configuration from a
+point $Z$ in a specified source set. Its size is the number of choices for the
+fourth point. The diagonal is excluded when discussing rows.
+
+An exit from a stage means splitting a set, the global edge, $S$ or an earlier
+variable. After splitting a set, restore the triple calculation while retaining
+the split. The local budget for a stage is $(4.1,4)$ in exponents before
+multiplying by $nk$.
+\end{definition}
+
+% PP 6_four_points/1_restarts.md#6_four_points/1_restarts::lem::three_changes
+\begin{lemma}\label{lem:three-changes}
+While the global colors stay fixed, the number of stages that end by an exit is
+$O(m\log^2 n)$. This bound holds if the two kinds of lists alternate.
+\end{lemma}
+
+\begin{proof}
+Count consecutive appearances of each kind separately. Between two appearances
+there is a genuine refinement on the fixed edge color. Once a singleton is
+created it persists. A new singleton occurs in at most $m$ transitions per kind
+by Lemma~\ref{lem:matching-blocks}. On every other stretch the old sizes are
+nonnegative integral combinations of the new, and at least one row splits.
+
+\emph{Three prime indices.} If two sizes persist the three primes are unchanged
+and Lemma~\ref{lem:unique} precludes a split. If no size persists, the minimum
+decreases by at least a factor two. If only $ab$ persists, write $c,c'$ for the
+third primes. In an expression for $ac$ the coefficient of $bc'$ is zero by
+reduction modulo $a$ and the coefficient bound from Lemma~\ref{lem:unique}.
+Likewise for $bc$. Hence
+\begin{equation*}
+  c=A b+B c'=C a+D c',\qquad B,D\Ge1 .
+\end{equation*}
+
+Positivity follows since $c$ is prime and different from both $a,b$. If $B=D=1$
+then $ab\mid c-c'$. Yet every prime in either list is at most $n/\sqrt G$,
+since the product of the two smaller primes exceeds $G$. Since
+$1-\gamma/2<\gamma$, this is impossible. Thus $abc'\Le abc/2$.
+
+\emph{One composite index.} This list has $m=2$, hence no new singleton. Its
+smallest size is $pv$. In its representation by $p'v',p'Q',v'Q'$, both larger
+sizes cannot occur, as their sum exceeds
+$2Q'\sqrt{p'v'}>n^{2\beta+\gamma/2}>n^{2\rho}$. If just one larger size occurs,
+say $p'Q'$, all terms are divisible by $p'$. Then $p'$ equals one of $p,v$ and
+$Q'$ is larger than the other, again impossible. A changed minimum therefore at
+least halves.
+
+With unchanged minimum use the same $p,v$. Expressing $pQ,vQ$ and reducing
+modulo $p,v$, respectively, gives
+\begin{equation*}
+  Q=A v+B Q'=C p+D Q',\qquad B,D\Ge1 .
+\end{equation*}
+
+This time positivity uses coprimality. If $B=D=1$, then $pv\mid Q-Q'$ and
+$Q,Q'<n^{0.705}<pv$. Equality precludes any split. Otherwise $Q'\Le Q/2$.
+
+The minimum never increases on a stretch without new singletons. Between its
+halvings the product of the three indices at least halves at every transition.
+Both quantities are polynomially bounded in $n$, giving the asserted count.
+\end{proof}
+
+% PP 6_four_points/1_restarts.md#6_four_points/1_restarts::lem::stage_cost
+\begin{lemma}\label{lem:stage-cost}
+Within the local budget maintain coherence, the global edge restrictions, odd
+degrees prime to the characteristic, and the triple colors on every choice of
+three among the four positions. Each index $s$ admits two designated sets of
+size $T_s$ related by a nonidentity coordinate permutation of the triple. In
+the two-color case any chosen set can serve as the first. A nondiagonal
+matching within a set or a matching between such partners
+gives an exit. Between two other sets of equal
+size one may retain at most one matching. A permutation used to exit is charged
+separately, at total exponents $(6,5)$ over all stages.
+\end{lemma}
+
+\begin{proof}
+\emph{Implementation.} Use Proposition~\ref{prop:closure} with anchors $X,Y$.
+The two additional triple faces are imposed by marking each triple color
+indicator with one unused coordinate. Lift and permute in the unrestricted
+algebra on four coordinates, restricting $(X,Y)$ to $E_i$.
+
+More economically, reduce the two anchor axes first. For a fixed $i$, the other
+two axes then have size $n^2$ and marking an already restricted indicator costs
+$(n^2,0)$ relative to $nk$, by Lemma~\ref{lem:mark}. There are $O(mn)$
+indicators by Proposition~\ref{prop:common-sizes}. Even the unrestricted cost
+$n^4$ per indicator fits after division by $nk$, since $m^2 n^3=O(n^4)$.
+
+Degree tests are paid as in Lemma~\ref{lem:upkeep}, at sizes $(n^4,n^4)$
+relative to $nk$.
+
+\emph{Partners.} Take a triple from cell $(i,i^*)$ of index $s$, possible since
+$v_s>0$ by Lemma~\ref{lem:count-symmetry}. Its rotation $(X,Y,Z)\mapsto(Z,X,Y)$
+still starts with color $i$ and is a different triple color by
+Lemma~\ref{lem:upkeep}. With two colors, any triple has three forward ordered
+edges giving three distinct choices in its coordinate orbit. Select a partner
+from those choices.
+
+\emph{Exit.} A matching between partners composed with the inverse coordinate
+permutation is fixed-point free on one of the triple colors. Indeed the
+matching preserves both initial endpoints, while a nonidentity coordinate
+permutation of distinct entries cannot preserve both. Internally compare a
+matching with the identity, and for two matchings compare one with the other.
+Use linear row factors and substitutions to read the images. In
+Lemma~\ref{lem:permutation}, $N=nkT_s\Le n^3/m$ and every prime divisor is at
+most $n$. The output is a split of a set or of an earlier variable. The cost
+per exit is
+\begin{equation*}
+  (N^2+n^3 N,n^2 N).
+\end{equation*}
+
+Summation by Lemma~\ref{lem:three-changes} gives the claimed separate bound.
+\end{proof}
+
+\subsection{Costs within a stage}
+
+Use Lemma~\ref{lem:stage-cost} and retain all previous refinements. At a fixed
+stage a successful row split either increases the number of colors in the cell
+or gives an exit. We give estimates for cumulative costs, including returns to
+a cell.
+
+% PP 6_four_points/2_rows.md#6_four_points/2_rows::def::cells
+\begin{definition}\label{def:cells}
+A set of index $q$ has size $T_q=P/q$. In a mixed cell, between indices $q,r$
+with remaining index $s$, the forward and reverse degrees are $qh,rh$,
+respectively, for a positive integer $h$ called the parameter. In a cell
+between sets of the same index the two degrees are equal. We call rows from
+such a set whose degree is not divisible by $q$ \emph{nonmultiples} when the
+index is clear.
+\end{definition}
+
+% PP 6_four_points/2_rows.md#6_four_points/2_rows::lem::mixed_rows
+\begin{lemma}\label{lem:mixed-rows}
+Each mixed cell has at least two colors, the parameters are odd and sum to $s$.
+Hence they have gcd one when $s$ is prime. A refinement partitions an old
+parameter additively. Fix a point of the source set and one row of size $t$
+there. For any family
+of other distinct rows at this point, of sizes $t_i$, we have
+\begin{equation*}
+  \sum_i\frac{t t_i}{\gcd(t,t_i)^2}\Le 2n ,
+\end{equation*}
+with the stronger bound $n$ for $m=2$.
+\end{lemma}
+
+\begin{proof}
+The size equations follow from equal color counts in the two directions and
+coprimality of $q,r$. Every global nonidentity color occurs on a mixed cell.
+Indeed the error in density from Lemma~\ref{lem:bessel} is at most $\sqrt
+n/G=o(k/n)$ since $\gamma>1/2+13/115$. Oddness follows from
+Lemma~\ref{lem:stage-cost}. The simultaneous bound is Lemma~\ref{lem:rows} and
+Lemma~\ref{lem:bessel} at a point of the source set.
+\end{proof}
+
+% PP 6_four_points/2_rows.md#6_four_points/2_rows::lem::short_rows
+\begin{lemma}\label{lem:short-rows}
+Choose a pair of partners per index by Lemma~\ref{lem:stage-cost}, six sets in
+all. Within the local budget the following conditions can be maintained.
+\begin{enumerate}
+\item In cells with both ends among the six sets all rows have size greater than
+$\sqrt{2n}$. From any
+fixed bounded number of sets to all sets of their respective indices one may
+require the same of all nonmatching rows. One may also impose this on
+nonmatching rows from every set to a bounded
+number of targets.
+\item In cells with both ends among the six sets all rows have size greater than
+$n^\kappa$ with
+$\kappa=62/115$, and none is a prime power.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Following descendants.} Within a chosen ordered cell take
+the smallest nonmatching row below or at the specified threshold and use a
+smaller call. Unless a matching is created or the stage ends, a smallest child
+at most halves the size. A first matching leaves another nonempty part of the
+split row. Following a second chain would give another matching and hence an
+exit. Thus every cell tested in a given direction requires only $O(\log n)$
+calls. If a smaller matching appears before a call, only the second chain may
+be needed. A cell with a matching can only have equal set sizes.
+
+A call on $t$ carries the extra source width $T_q$. A fixed source times the
+number of targets of its size is at most $n$. For boundedly many targets the
+source widths sum to $O(n)$. Thus the first tests have exponents
+$(1+6.1/2,1+6/2)$.
+
+\textup{(2)} \emph{Composite rows.} Within the six sets all distinct rows at a
+source share a prime factor by Lemma~\ref{lem:mixed-rows}. Their gcd is one,
+since the internal and partner totals differ by one and neither has a matching.
+Hence there is no prime power among them. Split any remaining small row there
+by Lemma~\ref{lem:local-bounds}, always following a smallest child, restoring
+the earlier tests first. The exponents are $1+5.75\kappa=4.1$ and
+$1+3.5\kappa<3$.
+\end{proof}
+
+% PP 6_four_points/2_rows.md#6_four_points/2_rows::lem::chain_count
+\begin{lemma}\label{lem:chain-count}
+Let $q$ be prime. Fix a cell between sets of index $q$, possibly internal. In
+states with no off-diagonal matching in the cell, consider cuts to eliminate
+all nonmultiples of size at most a fixed bound $B$. One can follow a smallest
+nonmultiple descendant for this test, even if it is only used on some returns.
+The number of such cuts per cell is
+\begin{equation*}
+  \widetilde O(1+\sqrt n/q),
+\end{equation*}
+up to an exit or appearance of a matching there. The same bound applies to
+following a single nonmultiple without the size restriction.
+\end{lemma}
+
+\begin{proof}
+Keep the first selected row. At any later qualifying return take a smallest
+nonmultiple among its descendants. There is always one since degrees add. After
+a split the minimum strictly decreases, even with intervening refinements. It
+remains within the bound. Upon entering a lower dyadic interval take the
+selected row there as the new parent. This is a test for all rows under the
+bound since one eligible parent always suffices to continue as long as such
+states recur.
+
+In an interval $[A,2A)$ consider the first and last cuts. Just before the last,
+only one nonmultiple remains within the parent. Two would force the smaller
+below $A$. Write its degree as $t$ and those of all its siblings at this return
+as $q d_i$. Every earlier cut here contributed a further part, since all
+refinements persist. Now
+\begin{equation*}
+  \sum_i d_i\Le 2A/q,\qquad
+  \sum_i 1/d_i\Le 2n/(qt),
+\end{equation*}
+by Lemma~\ref{lem:mixed-rows}, since $\gcd(t,qd_i)\Le d_i$. Cauchy--Schwarz
+bounds the sibling count by $2\sqrt n/q$. Sum over the intervals.
+\end{proof}
+
+% PP 6_four_points/2_rows.md#6_four_points/2_rows::lem::power_cost
+\begin{lemma}\label{lem:power-cost}
+When a degree $t=n^U$ has at least four prime factors and is not a prime power,
+one split costs exponents at most $(4.125U,3U)$ before the source width.
+\end{lemma}
+
+\begin{proof}
+Use the smallest prime factor in part 2 of Lemma~\ref{lem:factors}. Write $l$
+for its logarithm, $j$ for its multiplicity and $i=\lceil j/2\rceil$. Then
+$l\Le U/4$ and $il\Le U/2$ since $jl\Le U-l$. Thus $2U+(6.5+i)l\Le4.125U$ and
+$3U+(2+i)l\Le4U$.
+\end{proof}
+
+\subsection{Direction sums for two global colors}
+
+Suppose $m=2$, and keep $H$ for the signed tournament matrix of
+Definition~\ref{def:two}. The entries of the following small matrices are
+determined by the triple colors, before any refinement of a fourth point.
+
+% PP 6_four_points/3_directions.md#6_four_points/3_directions::def::direction
+\begin{definition}\label{def:direction}
+For two sets $F,J$ over the same edge, let $\beta_{FJ}$ be the row sum of $H$
+on $F\times J$. It is constant by Lemma~\ref{lem:rows}, including the case
+$F=J$ as in Lemma~\ref{lem:parity}. It is known from the triple intersection
+numbers, and satisfies $|F|\beta_{FJ}=-|J|\beta_{JF}$. The test at a prime
+index $q$ with $d_q=1$ is
+\begin{equation}\label{eq:direction}
+  \beta_{FJ}\equiv\pm1\bmod q\qquad
+  (F\ne J\text{ of index }q).
+\end{equation}
+\end{definition}
+
+% PP 6_four_points/3_directions.md#6_four_points/3_directions::lem::positive_test
+\begin{lemma}\label{lem:positive-test}
+If the test fails, choose the offending $F$ as one designated set of this index
+before making the cuts in Lemma~\ref{lem:short-rows}. On every return without
+an exit, $F$ has an internal nonmultiple. For any prime index $q$ with $d_q=1$,
+if internal nonmultiples at $F$ exist and are all divisible by $G_0$, then
+\begin{equation*}
+  q\nmid G_0,\qquad qG_0<|F| .
+\end{equation*}
+
+For a mixed row of degree $qh$ from $F$ with $h\mid G_0$ we also have $q^2
+G_0\Le n h$.
+\end{lemma}
+
+\begin{proof}
+We have $T_q\equiv1\bmod q$ by Lemma~\ref{lem:unique}. Since the stage contains
+all sets, the product of the block $H_{FJ}$ with its transpose lies in the
+internal color algebra by Lemma~\ref{lem:stage-cost}. Its diagonal is $T_q$ and
+its row sums are $\beta_{FJ}^2$. If all internal off-diagonal degrees are
+divisible by $q$, the test passes. A partner of the chosen set is available by
+Lemma~\ref{lem:stage-cost}.
+
+The sum of the internal nonmultiples is divisible by $q$ and strictly less than
+$|F|$. Hence it is at least $qG_0$. For a mixed row as stated, its degree has
+gcd $h$ with each such internal degree. Use Lemma~\ref{lem:mixed-rows} with
+bound $n$ to get $q^2G_0/h\Le n$.
+\end{proof}
+
+% PP 6_four_points/3_directions.md#6_four_points/3_directions::def::block_form
+\begin{definition}\label{def:block-form}
+Order the indices as $p,v,Q$, keeping the composite index last if present, for
+either list with three indices. Call their classes of sets $A,B,C$, of sizes
+$vQ,pQ,pv$ respectively. Use $l_A,d_A$ for $l_p,d_p$ and likewise for $B,C$.
+Write
+\begin{equation*}
+  T=\begin{pmatrix}0&1&1\\-1&0&1\\-1&-1&0\end{pmatrix},
+  \qquad R=2I+T^2=\nu\nu^\top-I,\qquad \nu=(1,-1,1)^\top .
+\end{equation*}
+
+For a fixed forward edge $(X_0,Y_0)$ let $L,M,N$ have rows
+$(1,H_{X_0Z},H_{Y_0Z})$ for sets of classes $A,B,C$ respectively and any point
+$Z$ of the indicated set. Write $P_A=L^\top L$, $P_B=M^\top M$, $P_C=N^\top N$.
+\end{definition}
+
+% PP 6_four_points/3_directions.md#6_four_points/3_directions::lem::square
+\begin{lemma}\label{lem:square}
+In the order of Definition~\ref{def:block-form} the matrix
+\begin{equation*}
+  \mathcal F=
+  \begin{pmatrix}
+  T&\sqrt{vQ} L^\top&\sqrt{pQ} M^\top&\sqrt{pv} N^\top\\
+  -\sqrt{vQ}L&B_A&\sqrt{pv} X&\sqrt{pQ} V\\
+  -\sqrt{pQ}M&-\sqrt{pv} X^\top&B_B&\sqrt{vQ} W\\
+  -\sqrt{pv} N&-\sqrt{pQ}V^\top&-\sqrt{vQ}W^\top&B_C
+  \end{pmatrix},
+\end{equation*}
+satisfies $\mathcal F^2=-nI$. Here each $B_j$ is the skew matrix of direction
+sums within the class $j$. The matrices $X,V,W$ are integral with odd entries,
+and
+\begin{equation*}
+  P_j=l_j I+d_j R\qquad(j=A,B,C),
+\end{equation*}
+are positive definite.
+\end{lemma}
+
+\begin{proof}
+Adjoin a point preceding all vertices of $H$. The enlarged matrix squares to
+$-nI$ by Lemma~\ref{lem:parity} and $H\mathbf1=0$. Keep the added point and the
+two endpoints as individual blocks. The space of block-constant vectors is
+invariant. Use the orthonormal basis consisting of the block indicators divided
+by the square roots of the block sizes. The matrix there is $\mathcal F$,
+since, for example, the direction sum from class $A$ to class $B$ is $p$ times
+a signed sum of parameters, which is odd by Lemma~\ref{lem:mixed-rows} since
+their sum is $Q$. Equivalently $X_{ij}$ is that signed sum.
+
+The three transitive positions give rows $(1,1,1),(1,1,-1),(1,-1,-1)$. Each
+occurs $w_j$ times by Lemma~\ref{lem:parity} and the three span. The remaining
+row is $\nu^\top$, occurring $3b_j$ times. The four different outer products
+sum to $4I$. This gives the asserted Gram matrices.
+\end{proof}
+
+% PP 6_four_points/3_directions.md#6_four_points/3_directions::lem::lifted
+\begin{lemma}\label{lem:lifted}
+Suppose $d_A=1$, the test of Definition~\ref{def:direction} passes there and
+$l_A=o(p)$. Take $S_A$ skew with each off-diagonal entry the unique
+representative $\pm1$ of the corresponding entry of $B_A$ modulo $p$. Put
+$D_A=(B_A-S_A)/p$. Then $D_A$ is even integral and
+\begin{equation*}
+  S_A^2=LL^\top-(l_A+2)I,\qquad S_A L=-L T .
+\end{equation*}
+
+The analogous assertion holds at the second index after reordering.
+\end{lemma}
+
+\begin{proof}
+The entries of $B_A$ off the diagonal are odd. In Lemma~\ref{lem:square} reduce
+the $AA$ block of the square modulo $p$, and reduce the $A0$ block after
+dividing by $\sqrt{vQ}$. Use $vQ\equiv1\bmod p$ and $n=2+l_AvQ+l_BpQ+l_Cpv$.
+The differences in the asserted equations have integer entries of magnitude
+$O(1+l_A)<p$ for large $n$.
+\end{proof}
+
+\subsection{A sum over two positions}
+
+Use the three classes of Definition~\ref{def:block-form}. The same tournament
+acts independently on the first and the third coordinates of an ordered triple.
+This commutation imposes a restriction on the block $V$ of
+Lemma~\ref{lem:square}.
+
+% PP 6_four_points/4_axes.md#6_four_points/4_axes::lem::axes
+\begin{lemma}\label{lem:axes}
+Suppose $d_A=1$ and $B_C N=-NT$. Put $Y=V N$. It is impossible to have all of
+the conditions
+\begin{equation*}
+  Y=L K,\qquad K\text{ an invertible }3\times3\text{ matrix},\qquad
+  TK=-KT,\qquad 4l_A\|Y\|^2<v ,
+\end{equation*}
+where the norm is the Euclidean operator norm.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Three parameters.} Put $D=\operatorname{diag}(1,-1,1)$. The
+equation with $T$ gives
+\begin{equation*}
+  K=D\begin{pmatrix}a&b&c\\b&c&a\\c&a&b\end{pmatrix}D .
+\end{equation*}
+
+These matrices anticommute with $T$. The solution space has dimension
+three, since $K$ commutes with $T^2$, is scalar on the kernel and anticommutes
+with a quarter-turn on the perpendicular plane.
+
+By Lemma~\ref{lem:parity} and $d_A=1$ the matrix $L$ has all four sign rows and
+$l_A\Ge9$. Each entry of $Y=VN$ is odd since $l_C$ is odd. Subtracting two rows
+of $Y$ whose rows in $L$ differ only in position two shows that $a,b,c$ are
+integers. For columns $j,j'$,
+\begin{equation*}
+  Y_{ij}-Y_{ij'}\equiv\sum_h(N_{hj}-N_{hj'})\pmod4,
+\end{equation*}
+since every $V_{ih}$ is odd. Taking the same difference of two rows shows the
+entries in row two of $K$ have the same parity. Thus all entries of $K$ are
+odd, since $Y$ is odd.
+
+\textup{(2)} \emph{Commutation.} On functions of ordered triples $(x,y,z)$ in
+the original point set use
+\begin{equation*}
+  (H_x f)(x,y,z)=\sum_u H_{xu}f(u,y,z),\qquad
+  (H_z f)(x,y,z)=\sum_u H_{zu}f(x,y,u).
+\end{equation*}
+
+The two skew operators commute. For the real inner product over all triples,
+including repetitions,
+\begin{equation*}
+  \langle H_x f,H_z g\rangle=\langle H_x g,H_z f\rangle .
+\end{equation*}
+
+Let $f_0$ indicate triples of distinct points in class $C$. This condition is
+permutation invariant by Definition~\ref{def:triples}. With
+$\alpha=(H_{xy},H_{yz},H_{zx})$ put $f_1=\alpha_1 f_0$ and $f_2=\alpha_2 f_0$.
+
+\textup{(3)} \emph{Evaluating the sums.} For distinct points regard $x$ or $z$
+as the third point over the other two in forward order. Its sign vector is
+respectively
+\begin{equation*}
+  u_x=\begin{cases}(1,-\alpha_1,\alpha_3)^\top&\alpha_2=1,\\
+  (1,\alpha_3,-\alpha_1)^\top&\alpha_2=-1,\end{cases}
+  \quad
+  u_z=\begin{cases}(1,-\alpha_3,\alpha_2)^\top&\alpha_1=1,\\
+  (1,\alpha_2,-\alpha_3)^\top&\alpha_1=-1\end{cases}.
+\end{equation*}
+
+Number the coordinates $0,1,2$, with unit vectors $e_j$. Let $i(+1)=1$,
+$i(-1)=2$. The input on the $C$ sets is $N v_x(j)$ or $N v_z(j)$ with the
+following columns.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$j$ & $v_x(j)$ & $v_z(j)$ \\
+\midrule
+$0$ & $e_0$ & $e_0$ \\
+$1$ & $-e_{i(\alpha_2)}$ & $\alpha_1 e_0$ \\
+$2$ & $\alpha_2 e_0$ & $e_{3-i(\alpha_1)}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In class $A$ the outputs are $p u_x^\top K v_x(j)$ and $p u_z^\top K v_z(j)$ by
+the direction sums in Lemma~\ref{lem:square}. In class $C$ replace $pK$ by
+$-T$. In class $B$ the outputs are $v$ times integer entries obtained from
+$WN$. The two relevant row labels are determined by the triple color and
+permutations.
+
+\textup{(4)} \emph{Eight signs.} For $J=A,C$ the number of triples of sign
+pattern $\alpha$ is $nk T_J$ times
+\begin{equation*}
+  w_J(\alpha)=(l_J-d_J)/4+d_J\mathbf1_{\alpha_1=\alpha_2=\alpha_3},
+\end{equation*}
+where $T_J$ denotes the size of a set of class $J$. This follows from
+Lemma~\ref{lem:parity}. For a matrix $P$ define
+\begin{equation*}
+  U_J(P;j,j')=\sum_{\alpha\in\{\pm1\}^3}
+  w_J(\alpha)(u_x^\top P v_x(j))(u_z^\top P v_z(j')).
+\end{equation*}
+
+Among repeated triples only $x=z\ne y$ can contribute. Then
+$\alpha_1=s=-\alpha_2$ and the repeated point is endpoint $i(s)$ in both
+orderings. The outputs are $pv$ times the entries in that position of $P_C
+v_x(j)$ and $P_C v_z(j')$ respectively. The corresponding sum after removing
+$nk(pv)^2$ is
+\begin{equation*}
+  E(j,j')=\sum_{s=\pm1}
+  (e_{i(s)}^\top P_C v_x(j))(e_{i(s)}^\top P_C v_z(j')).
+\end{equation*}
+
+Substituting $\alpha_3=\pm1$ for each of the four pairs $(\alpha_1,\alpha_2)$
+in the preceding table gives the following values. The last column is
+$G_A(j,j')=U_A(K;j,j')-U_A(K;j',j)$.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$(j,j')$ & $U_C(T;j,j')=U_C(T;j',j)$ & $E(j,j')=E(j',j)$ & $G_A(j,j')$ \\
+\midrule
+$(0,1)$ & $0$ & $0$ & $(l_A-1)a(c-b)$ \\
+$(1,2)$ & $-2(l_C-d_C)$ & $-2d_C^2$ & $2(l_A-1)(a-b)(a-c)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textup{(5)} \emph{Rank.} Subtract the two inner products for $f_j,f_{j'}$.
+Class $C$ and the repeated points cancel separately. Divide by $nk\,pvQ$. The
+factors of the remaining terms are $(vQ)p^2/(pvQ)=p$ and $(pQ)v^2/(pvQ)=v$.
+Consequently
+\begin{equation*}
+  pG_A(j,j')+vG_B(j,j')=0,
+\end{equation*}
+for integers $G_B(j,j')$ by step 3 and the common triple color sizes. Each of
+the two terms in the difference defining $G_A$ sums over $2l_A$ row labels,
+with the two orientations of the fixed edge counted. Each product is bounded by
+$\|Y\|^2$. Thus $|G_A|\Le4l_A\|Y\|^2<v$. Coprimality forces both displayed
+differences to be zero. Since $a$ is odd the first gives $b=c$, and the second
+gives $a=b=c$. This contradicts invertibility.
+\end{proof}
+
+\subsection{A large third index}
+
+Take the blocks of Lemma~\ref{lem:square}. When the last index is large enough,
+two of the block equations separate into smaller integer equations. Use the
+Euclidean operator norm.
+
+% PP 6_four_points/5_large_index.md#6_four_points/5_large_index::lem::few_sets
+\begin{lemma}\label{lem:few-sets}
+For distinct classes $i,j,k$ with indices $p_i,p_j,p_k$ one has $l_i p_i p_j\Le
+n$. Thus all three counts are at most $n$ divided by the product of the two
+largest indices.
+\end{lemma}
+
+\begin{proof}
+Compare one set of class $j$ with all sets of class $i$ at the triple level in
+Lemma~\ref{lem:repeated}, using the bound $n$ from Lemma~\ref{lem:bessel} for
+two colors. Each term is $T_i T_j/p_k^2=p_i p_j$. For the last assertion use
+also $l_i T_i\Le n$.
+\end{proof}
+
+% PP 6_four_points/5_large_index.md#6_four_points/5_large_index::def::wide
+\begin{definition}\label{def:wide}
+Take the first two indices $p,v$ prime and $d_A=1$. Put $x=\log_n p$, $y=\log_n
+v$, $z=\log_n Q$ and $\psi=\max(1-x-z,1-y-z)$. Assume
+\begin{equation*}
+  x,y>0.38,\qquad 0\Le\psi\Le0.032,\qquad z\Ge0.51+2\psi .
+\end{equation*}
+
+In particular $z<0.62$ and $x+y-z>0.14$. All three counts are at most
+$n^\psi$ by Lemma~\ref{lem:few-sets}.
+\end{definition}
+
+% PP 6_four_points/5_large_index.md#6_four_points/5_large_index::lem::column_rank
+\begin{lemma}\label{lem:column-rank}
+Under Definition~\ref{def:wide}, put $Y=VN$ and $Z=WN$. Then
+\begin{equation*}
+  B_C N=-NT,\qquad Y^\top Y=P_C P_B .
+\end{equation*}
+
+In particular $Y$ has column rank three.
+\end{lemma}
+
+\begin{proof}
+\emph{Bounds.} By Lemma~\ref{lem:square} the whole operator has norm $\sqrt n$.
+By Definition~\ref{def:wide} and the number of sign rows,
+\begin{equation*}
+  \|L\|,\|M\|,\|N\|,\|V\|,\|W\|=O(n^{\psi/2}),\quad
+  \|X\|\Le n^{(1-x-y)/2},\quad \|Y\|,\|Z\|=O(n^\psi).
+\end{equation*}
+
+In the block from the three singletons to $C$, divide the square equation by
+$\sqrt{pv}$ to obtain
+\begin{equation*}
+  T N^\top+N^\top B_C=-Q(L^\top V+M^\top W).
+\end{equation*}
+
+The left side has norm $O(n^{(1+\psi)/2})=o(Q)$ and integer entries. Thus it
+vanishes, proving the first assertion.
+
+\emph{Column products.} Right-multiply the $CC$ block of the square by
+$N$. Using $B_C^2 N=NT^2$ gives
+\begin{equation*}
+  Q(p V^\top Y+v W^\top Z)=N(nI+T^2-pvP_C).
+\end{equation*}
+
+By $n=2+l_A vQ+l_B pQ+l_C pv$ and $(v+d_B p)Q=1-d_C pv$ from
+Lemma~\ref{lem:unique}, the right side is $QN(pP_B+vP_A)$. Thus
+\begin{equation*}
+  p(V^\top Y-NP_B)+v(W^\top Z-NP_A)=0 .
+\end{equation*}
+
+The two parentheses have integer entries of magnitude
+$O(n^{3\psi/2})=o(\min(p,v))$. Coprimality forces each to vanish. Multiply
+the first by $N^\top$ to get the identity. The two Gram matrices are positive
+definite by Lemma~\ref{lem:square} and commute since both are linear
+combinations of $I,R$.
+\end{proof}
+
+% PP 6_four_points/5_large_index.md#6_four_points/5_large_index::prop::wide_test
+\begin{proposition}\label{prop:wide-test}
+Under Definition~\ref{def:wide} the direction test at $p$ must fail.
+\end{proposition}
+
+\begin{proof}
+\emph{Reducing the cross block.} If the test passes, $l_A=O(n^\psi)=o(p)$, so
+use Lemma~\ref{lem:lifted} to write $B_A=S_A+pD_A$. Divide the $AC$ block
+equation by $\sqrt{pQ}$ and multiply by $N$. By Lemma~\ref{lem:column-rank},
+\begin{equation*}
+  S_A Y-YT+pD_A Y+v(XZ-LP_C)=0 .
+\end{equation*}
+
+Put $\delta=v+d_B p$. By Lemma~\ref{lem:unique}, $|\delta|=|1-d_C pv|/Q$. Hence
+\begin{equation*}
+  |\delta|\Ge(pv-1)/Q>n^{0.139},\qquad |\delta|/p\Le3n/Q^2 ,
+\end{equation*}
+using $0<|d_C|\Le l_C\Le n/(vQ)$ by Lemma~\ref{lem:few-sets}. The norm of $S_A
+Y-YT$ is $O(n^{2\psi})=o(|\delta|)$.
+
+Moreover
+\begin{equation*}
+  \frac{|\delta|}{p}\|XZ-LP_C\|
+  =O\bigl(n^{1-2z+(1-x-y)/2+\psi}\bigr)
+  =O\bigl(n^{1/2-z+2\psi}\bigr)=o(1).
+\end{equation*}
+
+For the middle bound use $x,y\Ge1-z-\psi$ and the norm estimates of
+Lemma~\ref{lem:column-rank}. In particular $\psi\Le1-x-y$ here since
+$z\Ge\max(x,y)$, so $\|LP_C\|=O(n^{3\psi/2})$ also fits. For the last use
+Definition~\ref{def:wide}. Thus after replacing $v$ by $\delta$ modulo $p$, the
+two terms outside $pD_AY$ have sum of norm $o(p)$. This sum is entrywise
+divisible by $p$, so it vanishes. Since the first has norm smaller than
+$|\delta|$, both vanish. In particular $S_A Y=YT$.
+
+\emph{The column space.} The square $S_A^2$ is $-(l_A+2)I$ perpendicular to the
+columns of $L$ by Lemma~\ref{lem:lifted}. But $S_A^2Y=YT^2$, and $T^2$ has
+eigenvalues $0,-3$. As $l_A\Ge9$, the columns of $Y$ lie in the span of $L$.
+
+By Lemma~\ref{lem:column-rank}, $Y=LK$ with $K$ invertible. Then $S_A L=-LT$
+gives $TK=-KT$. Finally $4l_A\|Y\|^2=O(n^{3\psi})<v$. This contradicts
+Lemma~\ref{lem:axes}.
+\end{proof}
+
+\subsection{Decisions using degrees}
+
+The inequalities that select a split use degrees read from the configuration.
+We separate their cost from the calls that manipulate field elements.
+
+% PP 6_four_points/6_decisions.md#6_four_points/6_decisions::lem::decisions
+\begin{lemma}\label{lem:decisions}
+Within the local budget, after each strict refinement one may inspect all
+degrees and their prime factors, sum and compare degrees, and form gcds and
+least common multiples of lists of degrees. Comparisons of fixed rational
+linear forms in logarithms to base $n$ can be exact. One may use linear scans
+of the list of colors up to logarithmic factors, or quadratic scans in a
+bounded number of cells. One may also find a path using the table of a bounded
+number of cells with at most $O(\sqrt n)$ colors in each, at most $O(n^2)$
+times over a stage.
+\end{lemma}
+
+\begin{proof}
+The table is maintained by Proposition~\ref{prop:closure}. There are at most
+$n^2$ colors and $O(n^2)$ changes of state. Each cell has at most $n$ colors.
+Sieve positive integers through $n$ once, storing the factor lists. In taking a
+least common multiple take maxima of exponents, with total bit length bounded
+by the sum of the input lengths up to a constant factor. Use product trees when
+the result is large.
+
+To compare logarithmic forms clear denominators and exponentiate with base $n$.
+This compares products with fixed integer exponents. All such operations fit a
+cost of $\widetilde O(n^2)$ per state by Lemma~\ref{lem:arithmetic} or
+elementary integer arithmetic on short operands. The path search takes
+$O(n^{3/2})$ table operations by checking the three colors and testing their
+intersection numbers.
+\end{proof}

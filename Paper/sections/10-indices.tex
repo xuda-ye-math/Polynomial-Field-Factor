@@ -1,0 +1,1044 @@
+\section{The indices of the row sizes}\label{sec:indices}
+
+The alternatives in Proposition~\ref{prop:alternatives} differ in
+whether one of the three indices is composite. In the composite case
+there are only two edge colors, so the direction sums impose additional
+congruences. For three prime indices, four or more edge colors give
+a stronger size bound instead.
+
+\subsection{The composite index}
+
+Suppose the list has type II. By Proposition~\ref{prop:alternatives} there are
+two global colors. A stage has the local budget $(4.1,4)$. We first restrict
+the sizes of the three indices and the mixed rows at a failed direction test.
+
+% PP 7_composite_index/1_parameters.md#7_composite_index/1_parameters::def::special
+Use $p,v,Q$ as in Definition~\ref{def:exceptional}, ordered so that $d_p=1$
+and $d_v<0$. Use the classes $A,B,C$ of
+Definition~\ref{def:block-form}, of sizes $vQ,pQ,pv$. Put
+\begin{equation*}
+  x=\log_n p,\quad y=\log_n v,\quad z=\log_n Q,\quad
+  \psi=\max(1-x-z,1-y-z).
+\end{equation*}
+
+% PP 7_composite_index/1_parameters.md#7_composite_index/1_parameters::lem::ranges
+\begin{lemma}\label{lem:ranges}
+One can exit or assume
+\begin{equation*}
+  \begin{gathered}
+  0.393<x,y<0.44,\quad 0.56<z<0.587,\quad
+  0\Le\psi<\min(0.031,1.875(z-0.56)),\\
+  2x+5.75z>4.1,\qquad
+  y\Le (1.875(0.44)+x)/2.875 .
+  \end{gathered}
+\end{equation*}
+
+Each class contains at most $n/(Q\max(p,v))\Le n^\psi$ sets.
+\end{lemma}
+
+\begin{proof}
+Temporarily arrange $x\Le y$, without regard to signs. Try splitting one set of
+size $pQ$ by the smallest prime in $Q$. Its multiplicity is at most two since
+$p\nmid Q$. The first term in part 2 of Lemma~\ref{lem:factors} has exponent at
+most $2x+5.75z$. The other term is bounded by $3+1.5z$, less than $4.1$ if the
+first bound is within budget since $x>0.295$. The second cost exponent is at most
+$3.5$. Hence we may take $2x+5.75z>4.1$, or $\psi<1.875(z-0.56)$.
+
+Take a pair row of size $pv$ from the forward to the reverse fiber in
+Lemma~\ref{lem:connected}. There is a larger row in that cell since $pv\nmid
+k$, and the pair occurs by Lemma~\ref{lem:count-symmetry}. For a path to such a
+target both input degrees are $pv$. For target $pQ$ we have $d_L=vg$, for
+target $vQ$ we have $d_L=pg$, where $g\Le pv/Q<\min(p,v)$. Use
+Lemma~\ref{lem:path-cut}. At $g=1$ the two exponents are at most
+$1+6.1(0.44)<4$. Otherwise the ordinary exponent is bounded by
+\begin{equation*}
+  x+z+2y+9.5(x+y-z),
+\end{equation*}
+using $x\Le y$ to compare the two targets. The second is at most
+$1+2(0.44)+5(0.32)<4$. Hence the display may be taken greater than $4.1$.
+
+Here $\psi=1-x-z$. The last strict inequality reads
+$10.5\psi+11.5(1-y-z)+30.5(z-0.56)<0.82$. Together with $\psi<1.875(z-0.56)$ it
+gives
+\begin{equation*}
+  \psi<\frac{1.875(0.82)}{30.5+10.5(1.875)}<0.031,\qquad
+  x>0.44-\frac{2.875(0.82)}{30.5+10.5(1.875)}>0.393 .
+\end{equation*}
+
+Also $z<0.56+0.82/30.5<0.587$. Restore the signs. Both $x,y$ are at most
+$1-z$ and greater than $0.44-2.875(z-0.56)$, giving the stated bound on
+$y$. As $Q>p,v$,
+Lemma~\ref{lem:few-sets} gives the bound on all three classes.
+\end{proof}
+
+% PP 7_composite_index/1_parameters.md#7_composite_index/1_parameters::def::special_cell
+\begin{definition}\label{def:special-cell}
+If the test of Definition~\ref{def:direction} fails at $p$, fix $F$ of class
+$A$ as in Lemma~\ref{lem:positive-test}. Choose a set $C_0$ of class $C$ with
+$X_0\to Z$ for every $Z\in C_0(X_0,Y_0)$ over the forward edge $X_0\to Y_0$.
+This exists by Lemma~\ref{lem:parity}. Take these as two of the six designated
+sets. Use Lemma~\ref{lem:short-rows}, including the rows to $C_0$ from every
+set and from $F$ to every set of class $A$.
+
+The parameters $h$ in $F\to C_0$ sum to $v$ and have gcd one. Write $H=\log_n
+h$. Every internal nonmultiple $u$ at $F$ satisfies
+\begin{equation*}
+  g=\gcd(u,h)>1,\qquad uph/g^2\Le n,
+\end{equation*}
+by Lemma~\ref{lem:mixed-rows} and Lemma~\ref{lem:short-rows}.
+\end{definition}
+
+% PP 7_composite_index/1_parameters.md#7_composite_index/1_parameters::lem::shapes
+\begin{lemma}\label{lem:shapes}
+Within the local budget one can impose the following list at all returns. Here
+$r,s$ are primes and $R,S$ their logarithms to base $n$.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cc@{}}
+\toprule
+Parameter & Bounds \\
+\midrule
+prime & $H>0.233$ \\
+$rs$, possibly square & $0.15<R\Le S$ \\
+$r^2s$, $r\ne s$ & $0.13<R<0.145$, $0.15<S<0.18$, $x>0.409$ \\
+$r^3$ & $0.129<R<0.147$ \\
+$r^4$ & $0.10<R<0.11$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At returns with no prime parameter one can further require just semiprimes and
+cubes, with
+\begin{equation*}
+  H>K=\frac{3.1-2x}{5.75}>0.386,\qquad
+  R>R_0=\frac{3.1-2x-3y+K}{7.5}>0.171,
+\end{equation*}
+where the bound on $R$ applies only to the smaller factor of a semiprime. Its
+other factor then has $S<0.269$.
+\end{lemma}
+
+\begin{proof}
+\emph{All returns.} Use a smallest parameter first. For $1<h\Le n^{0.233}$ use
+the full chain on a factor of $h$ in the degree $ph$ by
+Lemma~\ref{lem:factors}. The ordinary exponent including source width is
+$1+2(0.44)+9.5(0.233)<4.1$. For $h=1$ the degree is below the threshold in
+Lemma~\ref{lem:short-rows}. The smallest parameter never increases and at least
+halves upon every such cut. Later mixed cuts cost at most $1+y-0.233<1.207$ in
+source width and repetitions, since a cut increases the number of parameters by
+Lemma~\ref{lem:mixed-rows}.
+
+For a nonsquare semiprime with $R\Le0.15$ use the full chain at $r$. For a
+square use complementary levels at $r$. For both the first ordinary term costs
+at most $1.207+4(0.44)+7.5(0.15)<4.1$ and the square has second ordinary term
+at most $1.207+3(0.44)+9(0.15)<4.1$.
+
+For all higher powers and products use the full chain. The increment over
+$2(x+H)$ for a smallest factor of multiplicity $j$ is $(6.5+j)R$. For three
+distinct primes this is at most $2.5H$, for four factors other than a fourth
+power at most $9.5H/4$, and for five or more at most $2.3H$. For $r^2s$ use $r$
+if $R\Le0.13$ or $s$ if $S\Le0.15$. For a fourth power cut when $R\Le0.10$. All
+these cuts fit by
+\begin{equation*}
+  1.207+4(0.44)+\max\{2.5(0.44),8.5(0.13),7.5(0.15),10.5(0.10)\}<4.1 .
+\end{equation*}
+
+For a cube with $R\Le0.129$ use $1.207+2(0.44)+15.5(0.129)<4.1$. In the
+remaining $r^2s$ case the bounds on $R,S$ follow from $2R+S<0.44$. The smaller
+of $8.5R,7.5S$ is at most $(255/94)H$. Thus $x\Le0.409$ permits a cut since
+\begin{equation*}
+  1.207+2(0.409)+(2+255/94)(0.44)<4.1 .
+\end{equation*}
+
+\emph{No primes.} For $H\Le K$ cut the smallest parameter. For a semiprime the
+two ordinary bounds are $1+2x+5.75K$ and $1+3x+4.5K$ by
+Lemma~\ref{lem:factors}, with $1.25K>x$. The other shapes have full-chain
+increment at most $3.75H$. The smallest parameter argument applies even if
+prime parameters occur between these returns.
+
+Now the combined exponent for source width and repetitions is at most
+$1+y-K<1.054$. Eliminate $r^2s$ and fourth powers by
+\begin{equation*}
+  1.054+4(0.44)+(255/94)(0.44)<4.1 .
+\end{equation*}
+
+For a semiprime with $R\Le R_0$ we have $K<H<y$ by $h<v$, so $2R_0<K$. Thus $r$
+occurs once. The full-chain bound is $1+y-K+2(x+y)+7.5R_0=4.1$.
+
+\emph{Second costs.} Every chosen factor is smaller than $p$, with its maximal
+power inside $h$. For logarithm $l\Ge0.025$ the second exponent saves at least
+$4.5(0.025)$ from the first ordinary term. Otherwise the second exponent is at
+most $1.207+4(0.44)+0.05+0.44<4$.
+\end{proof}
+
+\subsection{Internal degrees at a failed test}
+
+Keep $F,C_0$ of Definition~\ref{def:special-cell} and restore
+Lemma~\ref{lem:shapes} after each cut. Set $U=\log_n u$ for the size $u$ of an
+internal nonmultiple at $F$. Such rows exist by Lemma~\ref{lem:positive-test}.
+Any common divisor $\Gamma$ of all their degrees must satisfy
+\begin{equation*}
+  p\Gamma<n,\qquad \Gamma/h\Le n^{1-2x}<n^{0.214}\quad\text{if }h\mid\Gamma,
+\end{equation*}
+for a mixed parameter $h$ from $F$ to $C_0$.
+
+% PP 7_composite_index/2_internal.md#7_composite_index/2_internal::lem::internal_lower
+\begin{lemma}\label{lem:internal-lower}
+One can require $U>1-x$ within the local budget. Consequently $\gcd(u,h)>\sqrt
+h$ for each mixed parameter.
+\end{lemma}
+
+\begin{proof}
+\emph{Tracking.} Use Lemma~\ref{lem:chain-count} at $B=n^{1-x}$. The source
+width and number of cuts together cost exponent at most $1.5-x<1.107$. While
+$U\Le1-x<0.607$, use Lemma~\ref{lem:local-bounds} if there are at least three
+prime factors. For two distinct primes use the smaller one if its exponent is
+at most $0.226$. A prime power is excluded by Lemma~\ref{lem:short-rows}. The
+ordinary exponent is bounded by
+\begin{equation*}
+  1.107+\max\{4.5(0.607),2(0.607)+7.5(0.226)\}<4.1 .
+\end{equation*}
+
+\emph{Two larger primes.} Let $u=aw$ with both primes exceeding $n^{0.226}$. In
+a dyadic interval of the tracking argument at most one cut of this kind is
+needed. Otherwise just before the second, a sibling divisible by $p$ would also
+have to share one of the two primes with the current row by
+Lemma~\ref{lem:short-rows} and Lemma~\ref{lem:mixed-rows}. Its size would
+exceed $n^{x+0.226}>B$. We may therefore charge just the source width.
+
+Both primes must occur in the mixed parameters since their gcd is one and each
+meets $u$. If no parameter is prime, Lemma~\ref{lem:shapes} gives $U<2(0.269)$
+and $1+5.75(0.538)<4.1$ suffices. If a parameter is prime, all internal
+nonmultiples contain that prime. If two prime parameters were distinct, take
+their product for $\Gamma$ and
+either one for $h$ in the bound above. The other would be below
+$n^{0.214}$, whereas both divide $u$ and exceed $n^{0.226}$. Denote the
+only prime parameter by $a$. For $\min(a,w)\Le n^{0.25}$ the exponent is at
+most $1+2(0.607)+7.5(0.25)<4.1$.
+
+\emph{A different row.} Now $a,w>n^{0.25}$. Some parameter misses $a$ and is
+divisible by $w$. By Lemma~\ref{lem:shapes} it is $wr$ with $r$ prime and
+$R=\log_n r<0.19$. The common divisor bound with $\Gamma=aw$ shows some
+internal nonmultiple $u'$ misses $w$. Therefore $r\mid u'$ and
+\begin{equation*}
+  \log_n u'\Le1-x+R-\log_n w<1-x+y-2(0.25)<0.547,
+\end{equation*}
+by Definition~\ref{def:special-cell}. Split this row instead. For two factors
+$r$ occurs once, and otherwise there are at least three factors. Charge these
+cuts by all internal colors, at most $O(\sqrt n)$ by
+Lemma~\ref{lem:short-rows}. The exponent is
+\begin{equation*}
+  1.5+\max\{2(0.547)+7.5(0.19),4.5(0.547)\}<4.1 .
+\end{equation*}
+
+Keep the old tracking record while making these other cuts. All second
+exponents fit by $1.5+3.5(0.607)<4$. Once $U>1-x$, the last assertion follows
+from $uph/\gcd(u,h)^2\Le n$.
+\end{proof}
+
+% PP 7_composite_index/2_internal.md#7_composite_index/2_internal::lem::prime_parameter
+\begin{lemma}\label{lem:prime-parameter}
+At a failed direction test the presence of a prime parameter in $F\to C_0$ can
+be eliminated within the local budget.
+\end{lemma}
+
+\begin{proof}
+Assume Lemma~\ref{lem:internal-lower}. There is at most one distinct prime
+parameter $a$ and all the internal nonmultiples contain it. Choose a parameter
+$h$ missing $a$. A cube or fourth power forces its base squared or cubed
+respectively to divide every nonmultiple, since $\gcd(u,h)>\sqrt h$. These
+powers exceed $n^{0.214}$ by Lemma~\ref{lem:shapes}, contradicting
+Lemma~\ref{lem:positive-test} with $a$ times that power.
+
+\emph{Semiprime.} Write $h=rs$, $R\Le S$ for the two logarithms. Every
+nonmultiple contains $s$ and hence $as$. The bound on the common divisor gives
+$S\Le1-2x$. If $R\Le0.17$, cut the mixed row by $r$, using complementary levels
+for a square. With mixed color counts as in Lemma~\ref{lem:shapes}, the two
+ordinary terms are at most
+\begin{equation*}
+  1.207+2x+2(1-2x)+9.5(0.17)<4.1,\qquad
+  1.207+3(0.44)+9(0.17)<4.1,
+\end{equation*}
+where the second term is needed only for a square.
+
+Now $R>0.17$. An internal nonmultiple missing any factor of $h$, with
+multiplicity, has $U\Le1-x+S-R<0.651$. All internal nonmultiples have at least
+three prime factors. Otherwise one equals $as$, contradicting $pas\Le n$ and
+Lemma~\ref{lem:internal-lower}. Eliminate all those with $U\Le0.651$ using
+Lemma~\ref{lem:chain-count} and $1.107+4.5(0.651)<4.1$. Now $ah$ is a common
+divisor, contradicting Lemma~\ref{lem:positive-test} since $h>n^{0.214}$.
+
+\emph{The parameter $r^2s$.} By Lemma~\ref{lem:shapes} we have $x>0.409$,
+$0.13<R<0.145$, $S<0.18<2R$. Every internal nonmultiple contains $r$ by
+Lemma~\ref{lem:internal-lower}. If it misses any factor of $h$, then
+$\log_n(h/\gcd(u,h))\Ge R$ and $U\Le1-x+H-2R<0.771$. Eliminate all $U\Le0.771$
+in this case. For the smallest prime with exponent $l<0.145$ its full power has
+exponent at most $U-0.233$ because of $a$. In part 2 of Lemma~\ref{lem:factors}
+this gives, with Lemma~\ref{lem:chain-count},
+\begin{equation*}
+  1.091+\max\{2U+6.5l,3U+2l\}+(U-0.233+l)/2<4.1 .
+\end{equation*}
+
+Again $ah$ is now impossible as a common divisor.
+
+For the mixed cuts the second costs are bounded as in Lemma~\ref{lem:shapes}.
+The internal cuts use at most $1.107+3.5(0.771)<4$ in the second exponent. Keep
+a separate parent for each fixed upper bound in Lemma~\ref{lem:chain-count},
+regardless of changes of the mixed parameters.
+\end{proof}
+
+% PP 7_composite_index/2_internal.md#7_composite_index/2_internal::lem::common_three
+\begin{lemma}\label{lem:common-three}
+At a failed direction test one can exit or assume
+\begin{equation*}
+  0.393<x<0.4,\qquad h_i=\Gamma/r_i,\qquad
+  \Gamma=r_1r_2r_3 ,
+\end{equation*}
+where $r_1,r_2,r_3$ are distinct primes. The $h_i$ are exactly the distinct
+parameters from $F$ to $C_0$. Every internal nonmultiple at $F$ is divisible by
+$\Gamma$. With $\Lambda=\log_n\Gamma$ and $H_*=\max_i\log_n h_i$,
+\begin{equation*}
+  0.60<1.5K<\Lambda<0.607,\qquad
+  0.193<\log_n r_i<0.207,\qquad H_*<2\Lambda-2K .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{Divisibility.} By Lemma~\ref{lem:shapes} and
+Lemma~\ref{lem:prime-parameter} the parameters are cubes or semiprimes. All
+internal nonmultiples have at least three prime factors. A cube forces the
+square of its base and there is no prime power among the rows. With only
+semiprimes, the larger prime of each divides every nonmultiple by
+Lemma~\ref{lem:internal-lower}. At least two of these primes are different
+since the parameters have gcd one, and two such factors alone would give
+$U<0.538<1-x$.
+
+For a semiprime $rs$, $R\Le S$, failure of divisibility implies
+\begin{equation*}
+  U\Le1-x+S-R<1-x+y-2R_0<0.658 .
+\end{equation*}
+
+Indeed use $y\Le(1.875(0.44)+x)/2.875$ from Lemma~\ref{lem:ranges} and the
+formula for $R_0$ from Lemma~\ref{lem:shapes}. The resulting affine bound is
+less than $0.658$ at both $x=0.393$ and $x=0.44$. Cut all $U\Le0.658$ at cost
+$1.107+4.5(0.658)<4.1$ by Lemma~\ref{lem:chain-count}.
+
+For a cube, failure implies $U\Le1-x+0.147<0.754$. A nonmultiple contains the
+base squared and a different prime of exponent greater than $0.129$ from a
+parameter missing that base. Hence its smallest prime has exponent $l<0.147$
+and its full power has exponent at most $U-0.129$. For all $U\Le0.754$ in the
+presence of a cube, the same calculation as in Lemma~\ref{lem:prime-parameter}
+gives
+\begin{equation*}
+  1.107+\max\{2U+6.5l,3U+2l\}+(U-0.129+l)/2<4.1.
+\end{equation*}
+
+For the bound on the full power, if the smallest prime is different from the
+base then the base itself suffices. The second costs are bounded by
+$1.107+3.5(0.754)<4$.
+
+\emph{Supports.} The least common multiple $\Gamma$ of the parameters now
+divides all internal nonmultiples, so $p\Gamma<n$ by
+Lemma~\ref{lem:positive-test}. Two coprime parameters give $\Gamma>n^{2K}$,
+impossible since $x+2K>1$. As the gcd of all parameters is one, no cube or
+square remains. Pairwise intersecting two-element supports must form a triangle
+by the argument of Lemma~\ref{lem:sets}. Thus $\Lambda>1.5K$. For $x\Ge0.4$ one
+has $x+1.5K\Ge1$. Hence $x<0.4$, $K>0.4$, $\Lambda<1-x<0.607$. Each $\log_n
+r_i$ lies between $2K-\Lambda$ and $\Lambda-K$. This gives all the stated
+inequalities.
+\end{proof}
+
+\subsection{Propagation along an internal edge}
+
+Keep a failed test, the cell of Definition~\ref{def:special-cell} and the three
+primes of Lemma~\ref{lem:common-three}. All estimates on the mixed parameters
+are restored as needed. In particular $1-x-\Lambda<0.007$. The symbols
+$r_i,\Gamma$ refer to the current return.
+
+% PP 7_composite_index/3_propagation.md#7_composite_index/3_propagation::lem::other_sets
+\begin{lemma}\label{lem:other-sets}
+For each set $F'$ of class $A$, all parameters $h'$ from $F'$ to $C_0$ can be
+required to exceed $p$ within the local budget.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{An equal-size cell.} For $F'=F$ this follows from $H>K>0.4$.
+If there is a matching from $F$ to $F'$, composition with it takes the colors
+from $F'$ to $C_0$ bijectively to the colors from $F$ to $C_0$. Indeed a color
+becomes a union of colors by coherence and the inverse map has the same
+property.
+
+Otherwise some row from $F$ to $F'$ has size $u$ prime to $p$ since
+$vQ\equiv1\bmod p$. Every such $u$ meets each $h_i$ by
+Definition~\ref{def:special-cell}, Lemma~\ref{lem:short-rows} and
+Lemma~\ref{lem:mixed-rows}, so it contains at least two $r_j$. If it misses
+$r_i$, compare with a parameter $r_i r_j$ containing one of these others to get
+\begin{equation*}
+  \log_n u\Le 1-x+\log_n r_j-\log_n r_i<0.621 .
+\end{equation*}
+
+Two factors alone give size below $n^{0.414}$, hence every such $u$ has at
+least three factors, including two different primes. Cut all nonmultiples up to
+$n^{0.621}$ by Lemma~\ref{lem:chain-count}. The number of target sets times the
+common source width is at most $n$, so $1.107+4.5(0.621)<4.1$ and
+$1.107+3(0.621)<4$ suffice. Keep one parent per target and threshold. The test
+is for the entire fixed size range even when $\Gamma$ changes. If a matching
+appears use the first paragraph. Thus $\Gamma\mid u$ for every remaining
+nonmultiple.
+
+\textup{(2)} \emph{Small parameters.} When some $h'\Le p$, take a smallest one
+in this cell. If composite, its smallest prime has all occurrences in $h'$.
+Apply part 2 of Lemma~\ref{lem:factors} to $ph'$. Summing the widths of $F'$
+costs at most $n$. With $H'=\log_n h'$ the ordinary exponent is at most
+\begin{equation*}
+  1+\max\{2x+5.75H',3x+4.5H'\}\Le1+7.75x<4.1 .
+\end{equation*}
+
+Its second exponent is at most $1+2x+3.5H'<4$. Parameter one is excluded by
+Lemma~\ref{lem:short-rows}. A prime $w=p$ is excluded by comparing the degree
+$p^2$ with the reverse of a nonmultiple in step 1. For a prime $w<p$, the full
+chain suffices through $W=\log_n w\Le(3.1-2x)/9.5$, costing $1+2x+9.5W$ and
+$1+2x+5W$. The smallest parameter halves at each of these cuts.
+
+\textup{(3)} \emph{A larger prime.} Suppose
+\begin{equation*}
+  (3.1-2x)/9.5<W\Le x,\qquad h'=w .
+\end{equation*}
+
+Then $W>0.242$. Comparing $pw$ with the reverse of a nonmultiple $u$ of step 1
+gives $w\mid u$. By Lemma~\ref{lem:common-three}, $w$ is distinct from all
+$r_i$. Thus $u=\Gamma w m_0$ and $p\Gamma m_0\Le n$ by the same comparison,
+giving $m_0<n^{0.007}$.
+
+If $m_0>1$ split by one of its primes. Its full power is confined to $m_0$.
+Even counting $O(\sqrt n)$ nonmatching colors per cell by
+Lemma~\ref{lem:short-rows}, the larger exponent is at most
+$1.5+2+7.5(0.007)<4$. Hence we may take a row from $F$ to $F'$ of size $\Gamma
+w$.
+
+By Lemma~\ref{lem:positive-test} there is an internal nonmultiple $\Gamma d_0$
+at $F$ with $w\nmid d_0$, since $p\Gamma w>n$. Take a fixed target set of class
+$B$. Write the degrees from $F$ to it as $pu_j$, with $\sum_j u_j=Q$. If $w\mid
+u_j$ set $a=\gcd(\Gamma,u_j)$. Comparing with the internal row gives
+\begin{equation*}
+  n\Ge\frac{p\Gamma}{a}
+  \frac{d_0(u_j/a)}{\gcd(d_0,u_j/a)^2}
+  \Ge\frac{p\Gamma w}{a}.
+\end{equation*}
+
+Hence $\log_n a\Ge x+\Lambda+W-1>0.235$, so $a$ contains at least two $r_i$.
+Then $u_j\Ge w\min_i h_i>n^{0.642}>Q$.
+
+Thus $w$ divides no $u_j$. Also $u_j\Le Q<\Gamma$, so $\gcd(\Gamma w,pu_j)\Le
+n^{H_*}$. Apply Lemma~\ref{lem:mixed-rows} to the row $\Gamma w$ and all
+$pu_j$. This gives $n\Ge\Gamma w pQ/n^{2H_*}$, whereas
+\begin{equation*}
+  \begin{aligned}
+  \Lambda+W+x+z-2H_* &> W+4K-3+4x+z\\
+  &>\frac{3.1-2x}{9.5}+4\frac{3.1-2x}{5.75}
+  -3+4x+\frac{4.1-2x}{5.75}>1.001 .
+  \end{aligned}
+\end{equation*}
+
+Here Lemma~\ref{lem:ranges} bounds $z$ from below. The affine expression
+increases with $x$ and at $0.393$ equals $54716/54625$. This contradiction
+completes the proof.
+\end{proof}
+
+% PP 7_composite_index/3_propagation.md#7_composite_index/3_propagation::prop::special_signs
+\begin{proposition}\label{prop:special-signs}
+In type II we exit or the direction test at $p$ passes for all sets
+of class $A$.
+\end{proposition}
+
+\begin{proof}
+Suppose it fails. Apply Lemma~\ref{lem:other-sets} after
+Lemma~\ref{lem:ranges}, Lemma~\ref{lem:shapes}, Lemma~\ref{lem:internal-lower},
+Lemma~\ref{lem:prime-parameter} and Lemma~\ref{lem:common-three}. In the
+forward fiber of $X_0$ use the internal triple color $C_0$, of valency $pv$.
+Let $D(Y)$ be the union of all sets of class $A$ over $(X_0,Y)$.
+
+Take $Z\in C_0(X_0,Y)$ and $Z'\in D(Y)$. In the stage, the row from $Z$ to the
+set of $Z'$ has size $Qh'>pQ$. By Lemma~\ref{lem:stage-cost} this whole row
+lies in one triple color over $(X_0,Z)$. Its size exceeds $pQ$, and $pv<pQ$. It
+must therefore be of class $A$. It follows that $D(Y)\subseteq D(Z)$, and
+equality holds by equal sizes.
+
+The internal relation $C_0$ connects the fiber by Lemma~\ref{lem:connected}.
+Thus $D(Y)$ is independent of $Y$ throughout the forward fiber. It omits $Y$
+itself, so it misses this whole fiber. Yet by Lemma~\ref{lem:parity} class $A$
+occurs in transitive positions with $X_0\to Z'$. This contradiction proves the
+result.
+\end{proof}
+
+\subsection{Excluding the composite index}
+
+The same block calculation applies to both lists with three indices. For the
+composite index the path test gave the required separation.
+
+% PP 7_composite_index/4_exclusion.md#7_composite_index/4_exclusion::prop::exclude_composite
+\begin{proposition}\label{prop:exclude-composite}
+Every stage with one composite index admits an exit within its local budget,
+apart from the separate permutation cost of Lemma~\ref{lem:stage-cost}.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:ranges} and Proposition~\ref{prop:special-signs}. If
+neither exits, then
+\begin{equation*}
+  2\psi-(z-0.56)<(2-1/1.875)(0.031)<0.046,\qquad
+  z>0.51+2\psi.
+\end{equation*}
+
+All the conditions of Definition~\ref{def:wide} hold. This contradicts
+Proposition~\ref{prop:wide-test} since the test at $p$ passes.
+\end{proof}
+
+\subsection{Three prime indices and their partners}
+
+We consider only type I of Proposition~\ref{prop:alternatives}.
+We name sets by size. Each stage exponent includes the source width
+but excludes the fixed edge of width $nk$.
+
+% PP 8_prime_indices/1_parameters.md#8_prime_indices/1_parameters::def::main
+\begin{definition}\label{def:main}
+Order the primes $a<b<c$ and put
+\begin{equation}\label{eq:indices}
+  x=\log_n a,\qquad y=\log_n b,\qquad z=\log_n c,\qquad
+  u=x+y,\quad L=x+2y+z .
+\end{equation}
+
+Write $C,C'$ for partners of size $ab$, $D,D'$ for partners of size $ac$ and
+$E,E'$ for partners of size $bc$. Their indices are $c,b,a$ respectively. Use
+Lemma~\ref{lem:stage-cost} and Lemma~\ref{lem:short-rows}. The four cells from
+$C,C'$ to $D,D'$ have degrees $ch,bh$ in the two directions. We call these the
+main cells. In each one the parameters sum to $a$ and have gcd one by
+Lemma~\ref{lem:mixed-rows}.
+
+When $m=2$, call $q$ positive if $d_q=1$ and negative if $d_q<0$.
+Test \eqref{eq:direction} at each positive index before
+choosing the sets. In case of failure designate an offending set as the first
+of its index. Make this choice separately for every positive index. Within each
+such index one offending set suffices. Showing that every designated first set
+at a positive index has all internal rows divisible by that index suffices for
+all tests to pass by Lemma~\ref{lem:positive-test}.
+\end{definition}
+
+% PP 8_prime_indices/1_parameters.md#8_prime_indices/1_parameters::lem::main_lower
+\begin{lemma}\label{lem:main-lower}
+One can exit or impose
+\begin{equation*}
+  u>\gamma,\quad y+z\Le1,\quad 2u+7.5x>4.1,\qquad
+  \log_n h>H=\frac{4.1-L}{9.5},
+\end{equation*}
+in all four main cells. If $m\Ge4$ then
+\begin{equation*}
+  2u+z<2,\quad u<0.8,\quad 1/3<x<0.4,\quad
+  y>0.356,\quad z<0.574,\quad
+  0.256<H<0.282 .
+\end{equation*}
+
+In this case all the main parameters can be required to be prime.
+\end{lemma}
+
+\begin{proof}
+The size bounds follow from Definition~\ref{def:families}. Cut a set of size
+$ab$ directly with $a$ by Lemma~\ref{lem:factors} if $2u+7.5x\Le4.1$, at second
+exponent at most $2+3x<4$. For the mixed cuts use the side of size $ac$, of row
+degree $bh$. We have $h<a<b$ and $h=1$ is excluded since $b\Le\sqrt n$. For
+$h\Le n^H$ the full chain for a prime of $h$ has ordinary exponent at most
+$L+9.5H=4.1$. Its second exponent is at most $L+5H\Le2+5(4.1-2)/9.5<3.11$ since
+$L\Le2$. In each cell always cut a smallest parameter. It at least halves,
+paying for repetitions.
+
+For $m\Ge4$, Proposition~\ref{prop:alternatives} gives $2u+z<2$. Since $z\Ge
+u/2$ we have $u<0.8$, so $x>1/3$. The other bounds follow from $y\Ge u/2$,
+$2\gamma<2u\Le L<2-x$. Now cut all composite parameters. Charge $n^{x-H}$
+repetitions by the number of colors in each cell at a return. Each such cut
+strictly increases that number. Part 2 of Lemma~\ref{lem:factors} on the
+cofactor $h$ gives the two ordinary bounds
+\begin{equation*}
+  x-H+x+z+2y+5.75x\Le 2+2.875u-H,\qquad
+  x-H+x+z+3y+4.5x\Le 2+2.75u-H ,
+\end{equation*}
+both below $4.05$ by $x\Le u/2$. The second exponent is at most $2+2u-H<3.35$.
+\end{proof}
+
+% PP 8_prime_indices/1_parameters.md#8_prime_indices/1_parameters::lem::sum_bound
+\begin{lemma}\label{lem:sum-bound}
+At a designated source of size $n^T$ and index $q=n^Z$ take a nonmultiple of
+size $t$. For any mixed cell there with parameter sum $n^J$ put
+$g=\max_h\gcd(t,h)$. Then
+\begin{equation*}
+  tq n^J/g^2\Le2n,\qquad
+  2\log_n(t/g)\Le1+T-Z-J+\log_n2 .
+\end{equation*}
+
+For $m=2$ omit the factors of two on the right of the first inequality and in
+the logarithm on the right of the second.
+\end{lemma}
+
+\begin{proof}
+Sum Lemma~\ref{lem:mixed-rows} against the rows $qh$. Their gcd with $t$
+divides $h$ and is at most $g$. Multiply the first estimate by $t/(qn^J)$ and
+use $t\Le n^T$ for the second.
+\end{proof}
+
+% PP 8_prime_indices/1_parameters.md#8_prime_indices/1_parameters::lem::partner_sums
+\begin{lemma}\label{lem:partner-sums}
+Suppose all four main cells have exactly the same two distinct prime parameters
+$r<s$, both less than $a$, with $rs>a$. Suppose also that in each internal and
+partner cell of $C,C',D,D'$ every nondiagonal degree at the source of index $q$
+is divisible by $rs$, $qr$ or $qs$. Then
+\begin{equation*}
+  \begin{aligned}
+  a &= A r+B s,\\
+  ab &= i\,rs+c(Xr+Ys),\\
+  ac &= j\,rs+b(X'r+Y's),
+  \end{aligned}
+\end{equation*}
+for positive integers, with $A,B$ the multiplicities in every main cell.
+For $D_0=ac/b$ we have
+\begin{equation*}
+  \begin{gathered}
+  XX'\equiv A^2\bmod s,\qquad YY'\equiv B^2\bmod r,\\
+  A^2-XX'\Le24sD_0/r^2,\qquad B^2-YY'\Le24D_0/s .
+  \end{gathered}
+\end{equation*}
+
+In particular $24D_0<r^2$ is impossible.
+\end{lemma}
+
+\begin{proof}
+\emph{Integers.} The first representation is unique by reduction modulo $r,s$.
+In the partner cells sum the degrees, assigning a multiple of $rs$ to the first
+term. Each has a nonmultiple since $q$ does not divide the set size. Thus
+$i,j>0$, and reduction modulo $r,s$ shows that $X,Y,X',Y'$ are positive.
+Multiply the last two identities and reduce modulo $s$ and $r$ to get the
+congruences.
+
+\emph{Rank vectors.} For each of the four sets $F$ take vectors $U_F,V_F$ such
+that $\langle U_F,U_G\rangle$ counts the colors between them with degree prime
+to $s$, including diagonals, and $\langle V_F,V_G\rangle$ counts those prime to
+$r$. These are the rank vectors of the quotient in Lemma~\ref{lem:trace-rank},
+applied to the union of four sets. Indeed the trace diagonal entry there is the
+size of the relation. All four set sizes are prime to both moduli, so the same
+proof works with unequal sizes and all four idempotents.
+
+Put $W_F=(\sqrt r\,U_F,\sqrt s\,V_F)$. For any left set $F=C,C'$ and right set
+$G=D,D'$ the inner products for $U,V,W$ are respectively $A,B,a$. An internal
+color contributing a weight $r$ or $s$ outside the diagonal has degree at least
+$qr$ or $qs$, respectively, and cannot contribute both. Hence
+\begin{equation*}
+  \begin{gathered}
+    \|W_F\|^2\Le ab/c+r+s,\qquad \|W_G\|^2\Le ac/b+r+s,\\
+    \|W_F-(b/c)W_G\|^2\Le(r+s)(1+(b/c)^2).
+  \end{gathered}
+\end{equation*}
+
+\emph{Averages.} Compare $C,C'$ with a common $G$, and $D,D'$ with a common
+$F$. This gives
+\begin{equation*}
+  \|W_C-W_{C'}\|^2\Le4(r+s)(1+(b/c)^2),\quad
+  \|W_D-W_{D'}\|^2\Le4(r+s)(1+(c/b)^2).
+\end{equation*}
+
+The squared norm of an average of two vectors equals their inner product plus
+one quarter of the squared distance. Now $\langle U_C,U_{C'}\rangle\Le X$ and
+similarly on the other side. Apply Cauchy--Schwarz to the two averages in each
+space to get
+\begin{equation*}
+  A^2\Le(X+4s/r)(X'+4(s/r)(c/b)^2),\qquad
+  B^2\Le(Y+4)(Y'+4(c/b)^2).
+\end{equation*}
+
+Use $Xr,Ys\Le ab/c$, $X'r,Y's\Le D_0$ and $s(c/b)^2\Le D_0$ since $Y\Ge1$.
+Expand to get the errors.
+
+If $24D_0<r^2$, the errors are smaller than the two moduli. The congruences
+give $XX'\Ge A^2$, $YY'\Ge B^2$. But
+\begin{equation*}
+  a^2>(Xr+Ys)(X'r+Y's)
+  \Ge(r\sqrt{XX'}+s\sqrt{YY'})^2\Ge a^2,
+\end{equation*}
+by $i,j>0$, a contradiction.
+\end{proof}
+
+\subsection{At least four global colors}
+
+Assume $m\Ge4$ and use Lemma~\ref{lem:main-lower}. Write $H=(4.1-x-2y-z)/9.5$.
+All main parameters are now primes of exponent greater than $H>0.256$. Call
+$C,C'$ the left sets and $D,D'$ the right sets.
+
+% PP 8_prime_indices/2_many_colors.md#8_prime_indices/2_many_colors::lem::two_primes
+\begin{lemma}\label{lem:two-primes}
+At each left set the two incident main cells have the same two distinct
+parameters $r<s$. This also holds at each right set if $z<0.496$. In the latter
+case all four cells share the same two primes.
+\end{lemma}
+
+\begin{proof}
+Take a row to the same-size partner whose degree $t$ is not divisible by the
+index $q$. It exists as the total degree is prime to $q$. By
+Lemma~\ref{lem:mixed-rows} and Lemma~\ref{lem:short-rows} each incident main
+parameter divides $t$. There are at least two different primes by the parameter
+sum.
+
+If there are three distinct primes, use Lemma~\ref{lem:sum-bound} on a left set
+with the mixed target $D$. Each parameter there is a prime, so $t/g$ still
+contains at least two of the three primes. This gives
+\begin{equation*}
+  4H<1+y-z+\log_n 2,
+\end{equation*}
+which is impossible for large $n$. On a right set use $E$ as target. The
+parameters sum to $c$ and $z<0.496<2H$, so each contains at most one of the
+three. This gives the same contradiction with $1+x-y+\log_n 2$. Each cell must
+use both primes, so equality of the two lists propagates.
+\end{proof}
+
+% PP 8_prime_indices/2_many_colors.md#8_prime_indices/2_many_colors::lem::multiples
+\begin{lemma}\label{lem:multiples}
+On either left set let $r<s$ be its two main parameters, $S=\log_n s$. Every
+internal or partner row can be required to have degree divisible by $rs$, $cr$
+or $cs$. The corresponding assertion with $b$ replacing $c$ holds at the right
+sets when $z<0.496$ and $z+S\Le u$ for their common parameters.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Multiples of the index.} Write $T$ for the log size, $Z$ for
+the log index $q$ and set $K=(4.1-T-2Z)/9.5$. The left values are
+$(T,Z,K)=(x+y,z,H+(y-z)/9.5)$, the right ones $(x+z,y,H)$. In both cases
+\begin{equation*}
+  0.235<K<Z,\qquad T-Z<0.5<2H .
+\end{equation*}
+
+On the left use $u+2z<4-3u$ for the lower bound. On the right use $x+z-y\Le z$.
+
+Nonmultiples of $q$ are divisible by $rs$ as in Lemma~\ref{lem:two-primes}.
+Compare successive returns with the hypotheses of this lemma restored. Any old
+row of size divisible by $q$ leaves only such rows. Indeed its nonmultiple
+descendants have total divisible by $q$ and by the new $rs$, while $qrs>n^T$.
+Thus the number of rows of degree divisible by $q$ never decreases and
+increases whenever one splits. Write these degrees as $qw$.
+
+In each cell cut the smallest such $w$ whenever $W=\log_n w\Le K$. The case
+$w=1$ is excluded by comparison with a nonmultiple in the partner cell. For
+$w>1$ the full chain on a prime of $w$ costs $T+2Z+9.5K=4.1$ and
+$4.1-4.5K<3.05$. The minimum halves when cut.
+
+\textup{(2)} \emph{A prime cofactor.} Take a nonmultiple $t$ in the partner
+cell. Suppose $w$ is prime, different from $r,s$. Then $rsw\mid t$ by the
+common factor property. On the left use the target $D$ in
+Lemma~\ref{lem:sum-bound}. Removing $g$ leaves primes with combined exponent at
+least $H+K$. Hence
+\begin{equation*}
+  2(H+K)<1+y-z+\log_n2 ,
+\end{equation*}
+impossible since $2(H+K)=4H+2(y-z)/9.5$. On the right use the target $E$ as in
+Lemma~\ref{lem:two-primes}, since $K=H$ and $z<2H$.
+
+\textup{(3)} \emph{A composite cofactor.} Suppose $w$ misses $r,s$. Write
+$t=rsd$ with $\log_n t=U$ and $\log_n r=R$. Comparing $t$ with $qw$ gives
+$\gcd(t,qw)\Le d$, so
+\begin{equation*}
+  W\Le U+1-Z-2R-2S+\log_n2 .
+\end{equation*}
+
+Use a main cell in Lemma~\ref{lem:sum-bound}, whose parameters sum to $a$, to
+obtain $U\Le1+2S-Z-x+\log_n2$. Thus
+\begin{equation*}
+  W\Le 2-2Z-x-2H+2\log_n2 .
+\end{equation*}
+
+Use complementary levels on the smallest prime of $w$, which is below $q$ since
+$W/2<0.25<Z$. Thus all occurrences of that prime in $qw$ are in $w$.
+Repetitions at these returns cost at most $n^{T-Z-K}$ by step 1. Including the
+source, the two ordinary exponents are bounded by
+\begin{equation*}
+  2T+Z+5.75W-K,\qquad 2T+2Z+4.5W-K.
+\end{equation*}
+
+The second also pays for the Frobenius operations. In both cases
+\begin{equation*}
+  T\Le2x+y-H,\qquad Z\Ge y,\qquad K=H-(Z-y)/9.5 .
+\end{equation*}
+
+For $T$ use $x>H$ on the left, and $z+S\Le u$ with $S>H$ on the right.
+Substitute the bound on $W$ first. The coefficients of $Z-y$ become negative.
+Up to $O(1/\log n)$ the resulting bounds are
+\begin{equation*}
+  11.5-1.75x-8.5y-14.5H,\qquad
+  9-0.5x-5y-12H .
+\end{equation*}
+
+Use $H>(2.1+x)/9.5$. At fixed $u=x+y$ the two bounds increase with $x$, so take
+$x=y=u/2$. Both now decrease with $u$. At $u=82/115$ they are less than $4.097$
+and $3.937$, respectively. Thus all offending composite cofactors can be cut
+within budget.
+\end{proof}
+
+% PP 8_prime_indices/2_many_colors.md#8_prime_indices/2_many_colors::prop::many_colors
+\begin{proposition}\label{prop:many-colors}
+When $m\Ge4$, each type I stage yields an exit within its local budget, apart
+from the permutation cost of Lemma~\ref{lem:stage-cost}.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:main-lower} and Lemma~\ref{lem:two-primes} on the left. At
+$C$ use Lemma~\ref{lem:multiples} in the partner cell. Summing its rows gives
+$ab=i rs+c(Xr+Ys)$ with $i>0$ and $X,Y>0$ by reduction modulo $s,r$. In
+particular $z+S\Le u$, so
+\begin{equation*}
+  z\Le\min(2-2u,u-H)\Le (2-2H)/3<0.496 .
+\end{equation*}
+
+Now Lemma~\ref{lem:two-primes} and Lemma~\ref{lem:multiples} apply at both
+ends. These conditions are restored in the stated order after every split. Each
+cost in Lemma~\ref{lem:multiples} uses a monotone count or a smallest cofactor
+at returns to that step, even if another cell intervenes.
+
+We have $rs>n^{2H}>a$ and $24ac/b\Le24c<r^2$ for large $n$. This contradicts
+Lemma~\ref{lem:partner-sums}.
+\end{proof}
+
+\subsection{Counts for the three pairs of partners}
+
+Assume type I and two global colors. We give three consequences of the count
+equation. They use only the prime indices and the direction matrix.
+
+% PP 8_prime_indices/3_counts.md#8_prime_indices/3_counts::lem::negative_choice
+\begin{lemma}\label{lem:negative-choice}
+If $d_a<0$ then $d_b=d_c=1$. If $d_a=1$ at least one of $d_b,d_c$ is at most
+$-3$. For $q=b,c$ with $d_q=-j<0$ we have $j<2q/a$, and $j<q/a$ if only $d_a$
+is positive.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:signs}, Lemma~\ref{lem:unique} and Lemma~\ref{lem:parity}. A
+sole positive term in $d_a bc+d_b ac+d_c ab=1$ must be the largest size. If
+$d_a=1$ and $d_b,d_c$ are both signs, the only possible pair is $-1,-1$. This
+gives $(b-a)(c-a)=a^2+1$, impossible modulo four. For the last bounds divide
+the count equation by $abc$ and bound the positive terms.
+\end{proof}
+
+% PP 8_prime_indices/3_counts.md#8_prime_indices/3_counts::def::coefficients
+\begin{definition}\label{def:coefficients}
+At a designated source $F$ of index $q$, let $J$ run through all sets of the
+same index, including $F$. Write $e_J$ for the number of matchings in the cell
+$F,J$, counting the diagonal, so $e_J\in\{0,1\}$ and $e_{F'}=0$ at the partner.
+Let a positive integer $N$ divide all degrees in the cell which are
+nonmultiples of $q$ and greater than one. Write $i_J N$ for the sum of those
+degrees and $i=i_{F'}$. We use a common $N$ when using several cells at once.
+\end{definition}
+
+% PP 8_prime_indices/3_counts.md#8_prime_indices/3_counts::lem::diagonal_sign
+\begin{lemma}\label{lem:diagonal-sign}
+Suppose $d_q=-j<0$. Fix a set $F$ of this index and integers $D,b_J$ for all
+other sets of the index, with $q\nmid D$ and $D\beta_{FJ}\equiv b_J\bmod q$.
+Then
+\begin{equation*}
+  j\sum_{J\ne F} b_J^2\equiv D^2(2j-l_q+3)\bmod q.
+\end{equation*}
+
+If this holds as an integer equality, then $j=1$ and $l_q=3$. If in addition
+$D^2=o(q)$, all off-diagonal direction sums within this class are $\pm1\bmod
+q$.
+\end{lemma}
+
+\begin{proof}
+Order Definition~\ref{def:block-form} with $p=q$ first. Reducing the first
+class block of Lemma~\ref{lem:square} gives
+\begin{equation*}
+  j B_A^2\equiv(l_q-2j)I-LL^\top\bmod q ,
+\end{equation*}
+since $n\equiv 2+l_q T_q$ and $-jT_q\equiv1$ by Lemma~\ref{lem:unique}. Its
+diagonal entry at $F$ gives the congruence by skew symmetry. The row of $B_A$
+cannot vanish modulo $q$, since the off-diagonal entries of $LL^\top$ are among
+$\pm1,\pm3$ and $q>3$.
+
+An equality thus requires $2j-l_q+3>0$. By Lemma~\ref{lem:parity}, $j$ is odd
+and $l_q=3j+12b_q$, forcing $j=1$ and $l_q=3$. Write $b_1,b_2$ for the two
+numerators. Then $b_1^2+b_2^2=2D^2$. From the off-diagonal entry between the
+two corresponding sets,
+\begin{equation*}
+  b_1 b_2\equiv D^2 e\bmod q,\qquad e\in\{\pm1,\pm3\}.
+\end{equation*}
+
+If $D^2=o(q)$ this lifts since $|b_1 b_2|\Le D^2$. Thus both numerators have
+magnitude $|D|$. One more diagonal entry gives the square of the remaining
+direction sum equal to one modulo $q$.
+\end{proof}
+
+% PP 8_prime_indices/3_counts.md#8_prime_indices/3_counts::lem::negative_row
+\begin{lemma}\label{lem:negative-row}
+Suppose $d_q=-j<0$ and the same $N$ works for every $J$. Then $i>0$, $q\nmid
+iN$ and
+\begin{equation*}
+  i_J\equiv (1+j e_J)i\bmod q .
+\end{equation*}
+
+Put $D=ji$. There are integers $b_J$ with
+\begin{equation*}
+  D\beta_{FJ}\equiv b_J\bmod q,\quad |b_J|\Le e_JD+i_J,\quad
+  j\sum_{J\ne F} b_J^2\equiv D^2(2j-l_q+3)\bmod q.
+\end{equation*}
+
+For $j\Ge3$ this last congruence cannot hold as an integer equality. In
+particular $j\Ge3$ is impossible if
+\begin{equation*}
+  l_q\bigl(D^2+j\max_{J\ne F}(e_JD+i_J)^2\bigr)=o(q).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Modulo $q$ we have $T_q\equiv e_J+i_JN\equiv iN$ and $-jT_q\equiv1$ by
+Lemma~\ref{lem:unique}. This proves the first claims and gives $DN\equiv-1$. In
+the signed sum for $\beta_{FJ}$ every term comes from a color since the
+direction is retained. The signed matchings contribute at most $e_JD$ after
+scaling. Omit the multiples of $q$ and use $DN\equiv-1$ on all remaining terms.
+
+Apply Lemma~\ref{lem:diagonal-sign} with these numerators. Under the last bound
+both sides have magnitude $o(q)$, so the congruence would be an equality.
+\end{proof}
+
+% PP 8_prime_indices/3_counts.md#8_prime_indices/3_counts::lem::three_sums
+\begin{lemma}\label{lem:three-sums}
+Suppose the sums of the nonmultiples in the three partner cells of sizes
+$ab,ac,bc$ are divisible by a positive integer $N$. Write them as $iN,jN,kN$,
+respectively, using $k$ locally. Then $i,j,k$ are positive integers and
+\begin{equation*}
+  D=\frac{a(ci+bj)-ijN}{bc}\in\mathbb Z_{>0},\qquad
+  Dk+ij\equiv0\bmod a .
+\end{equation*}
+
+In particular, if $i\Le n/(ch)$ and $j\Le n/(bh)$, then
+\begin{equation*}
+  1\Le\frac{ij}a+\frac{2nk}{bch}\Le\frac{ij}a+\frac{2n}{Nh}.
+\end{equation*}
+
+The same holds after permuting the indices and their cells together.
+\end{lemma}
+
+\begin{proof}
+The sums cannot vanish as the corresponding indices do not divide the set
+sizes. Use $ab\equiv iN\bmod c$, $ac\equiv jN\bmod b$ for integrality, $iN\Le
+ab$ for positivity and $bc\equiv kN\bmod a$ for the congruence. Hence $Dk+ij\Ge
+a$. Bound $D$ from above by dropping the subtraction and use $kN\Le bc$.
+\end{proof}
+
+\subsection{A product of two primes in a partner cell}
+
+In Definition~\ref{def:main} take $m=2$. We record two ways of taking advantage
+of a row with degree a product of two primes. Here and below a local prime
+letter is independent of the field characteristic.
+
+% PP 8_prime_indices/4_products.md#8_prime_indices/4_products::def::product_row
+\begin{definition}\label{def:product-row}
+A row of degree $N=rs$ between partners of index $q=b$ or $c$ will be fixed
+during some of the cuts. Assume $r<s$ are primes smaller than $a$, and
+$U=\log_n N>\kappa$. Put $R=\log_n r$, $S=\log_n s$. A main parameter of the
+form $pt$, where $p=r$ or $s$, is said to belong to $p$. Write $P=\log_n p$ and
+$P_*$ for the logarithm of the other prime.
+\end{definition}
+
+% PP 8_prime_indices/4_products.md#8_prime_indices/4_products::lem::tail
+\begin{lemma}\label{lem:tail}
+At any return with such a row, in each of the four main cells every parameter
+belongs to just one of $r,s$ and both kinds occur. Write $V=\log_n t$. Then
+\begin{equation*}
+  P+V\Le x,\qquad P_*+V\Le1-y,\qquad
+  V\Le (1-U)/2<0.231 .
+\end{equation*}
+
+While the same row is fixed, consider cuts at returns with $0<V<R$. All
+composite $t$ and all prime $t$ with
+\begin{equation*}
+  x+L+P+9.5V\Le4.1,
+\end{equation*}
+can be removed within the local budget. If the caller makes $O(\log n)$
+successive choices of the fixed row the same local budget suffices.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Kinds.} Use the fixed row in either direction. At that
+source Lemma~\ref{lem:short-rows} and Lemma~\ref{lem:mixed-rows} give a common
+prime with every corresponding main degree. Since $N>a$, a parameter cannot
+contain both primes and has gcd $p$ with $N$. The mixed row estimate gives $q
+n^{P_*}t\Le n$. Add the resulting bound on $V$ to $P+V\Le x$. Both kinds occur
+by the parameter sum. In any refinement while the row stays fixed, a parameter
+belonging to $p$ leaves only parameters belonging to $p$. Otherwise the other
+kind would have total divisible by $N>a$.
+
+\textup{(2)} \emph{Counts.} Across such returns at most $n^{x-P}$ cuts can take
+place on parameters of this kind in a cell, by preservation of the two kinds
+and their total. For squares $t$ in $[B,2B)$ there are only $O(\sqrt B)$
+possible values. Cuts at any one value are disjoint since the parameters
+decrease strictly on refinement. Thus one may use $O(n^{x-P}/\sqrt B)$ cuts for
+squares in this interval.
+
+\textup{(3)} \emph{Costs.} Split $bpt$ on the side of size $ac$. The smallest
+prime in $t$ is below $p$ and $b$. In part 1 of Lemma~\ref{lem:factors}, if its
+logarithm is $l$ and its multiplicity $j$, then $(6.5+j)l\Le7.5V$ and
+$(2+j)l\Le3V$. Including the count in step 2, the ordinary exponent is at most
+$x+L+P+9.5V$ and the second is at most
+\begin{equation*}
+  x+L+P+5V\Le3+4V<4 .
+\end{equation*}
+
+For a nonsquare composite, $(6.5+j)l\Le3.75V$. Indeed for $j=1$ use $l\Le V/2$,
+for $j=2$ use $l\Le V/3$, and for $j\Ge3$ use $l\Le V/j$. For a square the
+bound is $4.25V$, with a saving of $V/2$ in the count up to a constant factor
+in the size. Grouping by dyadic intervals, both cases have ordinary exponent at
+most
+\begin{equation*}
+  x+L+P+5.75V\Le 3+4.75(0.231)<4.1 .
+\end{equation*}
+\end{proof}
+
+% PP 8_prime_indices/4_products.md#8_prime_indices/4_products::lem::ratio
+\begin{lemma}\label{lem:ratio}
+Suppose that in each of the three partner cells every nonmultiple has
+degree divisible by $N$ from Definition~\ref{def:product-row}. Then $U+S\Le1$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Writing the sums.} Suppose $Ns>n$. Since $s<a$ and $ac\Le
+n$, we have $N>c$ and $qN\Ge
+aN>sN>n$ for every index $q$. At any designated source of index $q$ a
+nonmultiple of degree $Nd$ exists
+in the partner cell. Every degree $qh$ there or in a mixed cell has $r$ or $s$
+dividing $h$. Otherwise $\gcd(qh,Nd)^2\Le hd$ and Lemma~\ref{lem:mixed-rows}
+gives $qN\Le n$. Each mixed parameter is at most $c<N$, so exactly one of $r,s$
+divides it. Thus we may write $j=A_jr+B_js$ for $j=a,b,c$ and
+\begin{equation*}
+  ab=iN+c(Xr+Ys),\qquad ac=i'N+b(X'r+Y's).
+\end{equation*}
+
+Use the cells between the unprimed sets for the three representations.
+Transpose the fixed row if necessary so that its source is unprimed. Both
+coefficients
+are positive in each since the sum is prime. We have $i,i'>0$.
+
+\textup{(2)} \emph{Two bounds.} For $j=b,c$, $B_aB_j/r\Le ac/(Ns)<1$. We claim
+$A_a A_j<s$ as well.
+
+If the fixed row starts at $C$, compare it with all main degrees $ch$ at $C$
+for which $r\mid h$. Each contributes $cs(h/r)$ to the sum in
+Lemma~\ref{lem:mixed-rows}, giving $cs A_a\Le n$. Since $A_j\Le c/r$ this
+suffices.
+
+If it starts at $D$, use both mixed cells there to get $bs A_a,bs A_c\Le n$.
+Use $A_b\Le b/r$ for $A_a A_b$, and $A_a\Le a/r$ for $A_a A_c$.
+
+\textup{(3)} \emph{Incompatible ratios.} Reduce the representation of $ab$
+modulo $s,r$ respectively. Thus $X A_c\equiv A_a A_b\bmod s$ and $Y B_c\equiv
+B_a B_b\bmod r$. Both left sides are at least their respective right sides by
+step 2. Substitute in $ab-c(Xr+Ys)=iN$ to obtain
+\begin{equation*}
+  0<i\Le-\frac{(A_aB_c-A_cB_a)(A_bB_c-A_cB_b)}{A_c B_c}.
+\end{equation*}
+
+Consequently $A_c/B_c$ lies strictly between the other two ratios. The
+representation of $ac$ gives the same conclusion for $A_b/B_b$, a
+contradiction.
+\end{proof}

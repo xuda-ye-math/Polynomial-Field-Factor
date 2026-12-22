@@ -1,0 +1,929 @@
+\section{Quadratic forms and divisibility}\label{sec:forms}
+
+The three cases in Definition~\ref{def:windows} leave a small
+number of representations of the same counts. We express each
+representation by a linear form in two primes. A congruence with a
+modulus larger than the coefficients forces an identity of forms.
+After excluding the three cases we compare an arbitrary main
+parameter with the degrees between partners.
+
+\subsection{Numerical bounds for the three cases}
+
+Keep Definition~\ref{def:windows}. In each case a large row occurs between $X$
+and $X'$ by Lemma~\ref{lem:second-range}. Also $d_a=1$ and $d_b,d_c<0$.
+
+% PP 13_forms/1_bounds.md#13_forms/1_bounds::lem::form_bounds
+\begin{lemma}\label{lem:form-bounds}
+In all three cases
+\begin{equation*}
+  f<0.102,\qquad z+2f-U<-0.0001,\qquad 4f<x.
+\end{equation*}
+
+In cases I and II,
+\begin{equation*}
+  2-3U<t-0.04,\qquad 3-4U<2t+w-0.04.
+\end{equation*}
+
+In case III,
+\begin{equation*}
+  \begin{gathered}
+  x>0.4922,\quad R>0.267,\quad t>0.221,\quad U<0.558,\\
+  f<0.0156,\quad 1-U-t-w<0.016 .
+  \end{gathered}
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Use the first nine $g_i$ of Lemma~\ref{lem:large-bounds}, now with $t$ the
+lesser extra exponent. The inequalities $g_6,g_8\Ge0$ follow from parameters
+containing $s$ and $v_1$, respectively. Add four nonnegative terms by
+Lemma~\ref{lem:tail} and
+Proposition~\ref{prop:simple-exit}, using a parameter with $v_2$ and one with
+$r$.
+\begin{equation*}
+  (g_{10},g_{11},g_{12},g_{13})=(w-t,x-R-w,1-U-2w,L+2R+9.5w-4.1).
+\end{equation*}
+
+For each case add only the corresponding quantities below.
+\begin{equation*}
+  \begin{aligned}
+  \mathrm{I}\quad&g_{14}=x+z+2U+5(U-t-w)-4,\\
+  \mathrm{II}\quad&g_{15}=2U+5S-3-y+x-g,\\
+  &g_{16}=11.5U-3.1-7.5x-8.5(y-x)-g-2S,\\
+  \mathrm{III}\quad&g_{17}=x+z+U+2(t+w)+7.5t-4.1 .
+  \end{aligned}
+\end{equation*}
+
+Apply Definition~\ref{def:bounds}, using $d$ for the multiplier. The first two
+rows concern case I, the next two case II, and the rest case III.
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$F$ & $d$ & Bound for $F$ & $A$ \\
+\midrule
+$z+2f-U$ & $2919$ & $< -0.02$ & $1863g_{1}+7243g_{3}+3377g_{6}+1830g_{8}+4401g_{9}+860g_{13}+1634g_{14}$ \\
+$3-4U-2t-w$ & $2907$ & $< -0.04$ & $3882g_{1}+2438g_{2}+6320g_{3}+1372g_{8}+612g_{9}+1066g_{13}+1444g_{14}$ \\
+$z+2f-U$ & $3279$ & $< -0.02$ & $8362g_{1}+6517g_{3}+11682g_{6}+1920g_{8}+560g_{15}+758g_{16}$ \\
+$3-4U-2t-w$ & $62301$ & $< -0.04$ & $138814g_{1}+61978g_{3}+76836g_{6}+21204g_{8}+6558g_{13}+16568g_{15}+17648g_{16}$ \\
+$-x$ & $529$ & $< -0.4922$ & $84g_{1}+84g_{3}+315g_{5}+437g_{6}+38g_{7}+92g_{11}+46g_{17}$ \\
+$-R$ & $361$ & $< -0.267$ & $122g_{1}+38g_{2}+84g_{3}+76g_{6}+38g_{7}+8g_{12}+8g_{17}$ \\
+$-t$ & $19$ & $< -0.221$ & $2g_{1}+2g_{3}+2g_{12}+2g_{17}$ \\
+$U$ & $19$ & $< 0.558$ & $42g_{1}+19g_{2}+23g_{3}+19g_{5}+38g_{6}+4g_{12}+4g_{17}$ \\
+$f$ & $529$ & $< 0.0156$ & $168g_{1}+168g_{3}+101g_{5}+345g_{6}+76g_{7}+184g_{11}+92g_{17}$ \\
+$1-U-t-w$ & $529$ & $< 0.016$ & $168g_{1}+168g_{3}+285g_{5}+76g_{7}+345g_{10}+92g_{17}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+
+Expanding gives the bounds. In case III use $z\Le1-x$ to get
+\begin{equation*}
+  z+2f-U<0.5078+2(0.0156)-62/115<-0.0001 .
+\end{equation*}
+
+For cases I and II, $2f<U-z-0.02<2/3-0.4436-0.02$ by
+Lemma~\ref{lem:large-bounds}. Also $U+t+w\Le1$ by the large partner row, so
+$2-3U-t\Le3-4U-2t-w$. In all three cases $4f<x$.
+\end{proof}
+
+\subsection{Three linear representations}
+
+Assume one of the cases in Definition~\ref{def:windows}. Consider $C,D,E$ and
+the three cells from them to their partners. In this subsection say a source
+has a large row if in its partner cell some nonmultiple has degree divisible by
+$NV$. This is consistent with Lemma~\ref{lem:large-list} at $C,D$.
+
+% PP 13_forms/2_linear.md#13_forms/2_linear::lem::two_sources
+\begin{lemma}\label{lem:two-sources}
+At least two of $C,D,E$ have a large row. Every parameter in each of the three
+mixed cells among $C,D,E$ has the form
+\begin{equation*}
+  p v_i e,\qquad p\in\{r,s\},\quad i\in\{1,2\},\quad e\in\mathbb Z_{>0},\quad e\Le n^f .
+\end{equation*}
+
+At a source with a large row, the same form holds for the cofactor of its index
+in any row whose degree is divisible by the index.
+\end{lemma}
+
+\begin{proof}
+For a large row, repeat Lemma~\ref{lem:multiple} with the local index $q_0\Ge
+a$. The same argument applies against any row of degree $q_0 h$. Indeed $q_0
+N>n$ by the present range and $q_0rV>n$ by Lemma~\ref{lem:large-bounds}. Then
+$e\Le n/(arv_1)=n^f<v_1$ by Lemma~\ref{lem:form-bounds}, so both factors are
+specified uniquely.
+
+The set $X$ has a large row. Suppose neither of the two others does. In the
+mixed cell from $X$ to each such $F$, both extra primes must occur since the
+sum is prime and exceeds both. Group the nonmultiples $Nd$ from $F$ to $F'$ by
+a missing $v_i$, using Proposition~\ref{prop:transferred}. When both are
+missing choose either group. Write $q_F$ for the index of $F$ and $p_*=N/p$. In
+each group compare with a reverse mixed row $q_F p v_i e$ containing the
+missing prime. The gcd is at most $pe$ and Lemma~\ref{lem:mixed-rows} gives
+\begin{equation*}
+  \sum d\Le n e/(q_F p_* v_i)\Le n^{2f} .
+\end{equation*}
+
+Write the two sizes with these groups as $A b_0,A c_0$, the size at $X$ as
+$b_0c_0$, and the sums of the nonmultiples as $Ni,Nj,Nh$ in this order. Thus
+$i,j\Le2n^{2f}$, $Nh\Le b_0c_0$. By Lemma~\ref{lem:three-sums},
+\begin{equation*}
+  1\Le\frac{ij}A+\frac{c_0 i+b_0j}{N}
+  \Le4n^{4f-x}+4n^{z+2f-U},
+\end{equation*}
+contrary to Lemma~\ref{lem:form-bounds}. Each mixed cell therefore has an
+endpoint with a large row.
+\end{proof}
+
+% PP 13_forms/2_linear.md#13_forms/2_linear::def::forms
+\begin{definition}\label{def:forms}
+Use variables $\xi,\eta$, with $\mathbf v=(v_1,v_2)$ their point of evaluation.
+Write $\operatorname{ht} F$ for the maximum absolute coefficient of a form, and
+\begin{equation*}
+  \|F\|=\sum_{ij}|F_{ij}|v_1^iv_2^j .
+\end{equation*}
+
+Form two vectors $\alpha,\lambda$ of three integral linear forms from the
+parameters of Lemma~\ref{lem:two-sources}. In the cell of parameter sum $d$ for
+$d=a,b,c$, collect each $rv_i e$ in $\alpha_d$ and each $sv_i e$ in $\lambda_d$
+by recording $e$ times the corresponding variable. In the cell of sum $a$, also
+record these contributions with their direction signs, obtaining $L_1,H_1$
+respectively. Write $\Delta$ for the signed sum of the parameters themselves.
+\end{definition}
+
+% PP 13_forms/2_linear.md#13_forms/2_linear::lem::linear_sizes
+\begin{lemma}\label{lem:linear-sizes}
+At $\mathbf v$,
+\begin{equation*}
+  (a,b,c)=r\alpha+s\lambda,\qquad \Delta=rL_1+sH_1,\qquad 0<|\Delta|\Le n^{g/2}<r .
+\end{equation*}
+
+All six unsigned values are positive and both signed values are nonzero. For
+$d=a,b,c$ we have
+\begin{equation*}
+  \|\alpha_d\|\Le d/r,\qquad \operatorname{ht}\alpha_d\Le d/(rv_1).
+\end{equation*}
+
+The same bounds hold for $L_1$ with $d=a$, and for $\lambda_d,H_1$ with $s$
+replacing $r$.
+\end{lemma}
+
+\begin{proof}
+Both $r,s$ occur in each representation since the sum is a prime larger than
+both. This gives the positivity and the coefficient estimates. By
+Lemma~\ref{lem:square} the mixed entry between $C$ and $D$ is
+$\sqrt{bc}\,\Delta$ with $\Delta$ odd, so $bc\Delta^2\Le n$. Use $g\Le 1-2x<2R$
+by Lemma~\ref{lem:large-bounds}. Neither signed value can vanish, since then
+$\Delta$ would be a multiple of $r$ or $s$.
+\end{proof}
+
+% PP 13_forms/2_linear.md#13_forms/2_linear::lem::heights
+\begin{lemma}\label{lem:heights}
+For either height above, the height of a product of two nonzero forms of
+bounded degrees is bounded above and below by constant multiples of the product
+of their heights. A nonzero integral form vanishing at $\mathbf v$ is divisible
+in $\mathbb Z[\xi,\eta]$ by $v_2\xi-v_1\eta$.
+\end{lemma}
+
+\begin{proof}
+For the weighted height first scale the variables by $v_1,v_2$. Normalize each
+of the two coefficient vectors to norm one. On this compact set the norm of the
+product is continuous and never zero. For divisibility use homogeneity, the
+rational root and Gauss's lemma, since the two primes are distinct.
+\end{proof}
+
+\subsection{The quadratic form of the count equation}
+
+We use the sign pattern in Lemma~\ref{lem:second-range}. The first fact below
+will also be useful when no extra primes are present.
+
+% PP 13_forms/3_quadratic.md#13_forms/3_quadratic::def::count_form
+\begin{definition}\label{def:count-form}
+When $d_a=1$, $d_b=-h_b<0$ and $d_c=-h_c<0$, put
+\begin{equation*}
+  Q(A,B,C)=BC-h_bAC-h_cAB .
+\end{equation*}
+
+Then $Q(a,b,c)=1$ by Lemma~\ref{lem:unique}, and $h_b<b/a$, $h_c<c/a$ by
+Lemma~\ref{lem:negative-choice}. For a nonzero integer $\delta$ put
+\begin{equation*}
+  Q_\delta(A,B,C,H)=\delta^2 Q(A,B,C)-H^2 .
+\end{equation*}
+\end{definition}
+
+% PP 13_forms/3_quadratic.md#13_forms/3_quadratic::lem::cone
+\begin{lemma}\label{lem:cone}
+If $Y,Y'$ have positive coordinates with $Q(Y),Q(Y')>0$, then
+\begin{equation*}
+  \sqrt{Q(Y+Y')}\Ge\sqrt{Q(Y)}+\sqrt{Q(Y')} .
+\end{equation*}
+
+A real subspace on which $Q_\delta$ vanishes has dimension at most one.
+\end{lemma}
+
+\begin{proof}
+Write $Q=(B-h_b A)(C-h_c A)-h_bh_c A^2$. For the indicated vectors both factors
+in the product are positive, since $Q>0$ implies each of $BC>h_bAC$ and
+$BC>h_cAB$. Taking the half sum and half difference of the factors writes $Q$
+as $t_0^2-\|w_0\|_2^2$ with $t_0>0$ there. Apply Cauchy--Schwarz to the
+Euclidean vectors
+\begin{equation*}
+  (w_0,\sqrt{Q(Y)}),\qquad (w'_0,\sqrt{Q(Y')}),
+\end{equation*}
+of lengths $t_0,t'_0$ and expand the square of the desired inequality. For
+$Q_\delta$ there is still only one positive square, and projection onto this
+coordinate is injective on the subspace.
+\end{proof}
+
+% PP 13_forms/3_quadratic.md#13_forms/3_quadratic::lem::not_zero
+\begin{lemma}\label{lem:not-zero}
+For the linear forms of Definition~\ref{def:forms} write
+$A=(\alpha,L_1)$ and $B=(\lambda,H_1)$. Put
+\begin{equation*}
+  P=Q_\Delta(A),\quad W=Q_\Delta(B),\quad I=Q_\Delta(A+B)-P-W .
+\end{equation*}
+
+At $\mathbf v$ there are integers $m_1,m_2$, not both zero, such that
+\begin{equation*}
+  P=m_1s,\qquad W=m_2r,\qquad I=-m_1r-m_2s .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:linear-sizes}, $Q_\Delta(rA+sB)=0$ at $\mathbf v$. Reduce
+$r^2P+rsI+s^2W=0$ modulo $s,r$ to get the three equalities. If $P=W=0$, then
+$Q(\alpha),Q(\lambda)$ at that point are positive integers because $L_1,H_1$
+are nonzero there. By Lemma~\ref{lem:cone},
+\begin{equation*}
+  1=\sqrt{Q(a,b,c)}\Ge r\sqrt{Q(\alpha)}+s\sqrt{Q(\lambda)}\Ge r+s ,
+\end{equation*}
+a contradiction.
+\end{proof}
+
+\subsection{A cubic in the first two cases}
+
+Assume case I or II of Definition~\ref{def:windows}. Use $P,W,I,m_1,m_2$ as in
+Lemma~\ref{lem:not-zero}. Values always refer to the point $\mathbf v$ of
+Definition~\ref{def:forms}.
+
+% PP 13_forms/4_cubic.md#13_forms/4_cubic::lem::cubic
+\begin{lemma}\label{lem:cubic}
+In the applicable row the integral cubic $Z_0$ is irreducible
+over the rationals.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Condition & $Z_0$ & Value \\
+\midrule
+$m_1m_2\ne0$ & $m_1 W\alpha_a+m_2 P\lambda_a$ & $m_1 m_2 a$ \\
+$m_1\ne0,\ m_2=0$ & $-I\alpha_a+P\lambda_a$ & $m_1 a$ \\
+$m_1=0,\ m_2\ne0$ & $W\alpha_a-I\lambda_a$ & $m_2 a$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+The values follow from Lemma~\ref{lem:linear-sizes} and
+Lemma~\ref{lem:not-zero}. For the weighted heights, use $\Delta^2bc\Le n$ and
+$h_b ac,h_c ab<bc$ in Definition~\ref{def:count-form}. Then
+\begin{equation*}
+  \begin{aligned}
+  \|P\|&\ll n/r^2,\qquad \|W\|\ll n/s^2,\qquad \|I\|\ll n/(rs),\\
+  |m_1|&\ll n/(r^2s),\qquad |m_2|\ll n/(rs^2).
+  \end{aligned}
+\end{equation*}
+
+The signed terms obey the same bounds since $a^2<bc$. With $\|\alpha_a\|\Le
+a/r$ and $\|\lambda_a\|\Le a/s$, this gives $\|Z_0\|\ll a n^{2-3U}$ in the
+first row. The last two rows also satisfy this since $r^2s,rs^2\Le n$ by
+Proposition~\ref{prop:transferred}.
+
+A factorization over the rationals into two positive degrees gives an integral
+one by Gauss's lemma. Both factors are homogeneous, by comparing lowest and
+highest degrees. One has a nonzero value divisible by $a$, hence norm at least
+$a$, and the other has norm at least $v_1$. By Lemma~\ref{lem:heights}, $a
+v_1\ll a n^{2-3U}$, contrary to Lemma~\ref{lem:form-bounds}.
+\end{proof}
+
+% PP 13_forms/4_cubic.md#13_forms/4_cubic::prop::no_cubic
+\begin{proposition}\label{prop:no-cubic}
+Cases I and II cannot occur.
+\end{proposition}
+
+\begin{proof}
+With the two vectors $A,B$ in Lemma~\ref{lem:not-zero} put $B_0=m_2 A+m_1 B$.
+The integral quadratic
+\begin{equation*}
+  Q_\Delta(B_0)=m_2^2P+m_1m_2 I+m_1^2 W,
+\end{equation*}
+vanishes at $\mathbf v$. By the bounds in Lemma~\ref{lem:cubic} its norm is
+$O(n^{3-4U})=o(v_1^2v_2)$ by Lemma~\ref{lem:form-bounds}. If nonzero, it has
+the factor $v_2\xi-v_1\eta$ of norm $2v_1v_2$ and a nonzero integral linear
+quotient of norm at least $v_1$. This contradicts Lemma~\ref{lem:heights}.
+
+Thus $Q_\Delta(B_0)$ vanishes identically. The two coefficient vectors of $B_0$
+span a real space of dimension at most one by Lemma~\ref{lem:cone}. They are
+integral, so there is a rational linear form $E_0$ dividing all four components
+of $B_0$. Take any nonzero linear form if both vectors vanish.
+
+\emph{Two nonzero coefficients.} If $m_1m_2\ne0$, modulo $E_0$ we have $m_2
+A=-m_1 B$, hence $m_2^2 P=m_1^2 W$. The first row of Lemma~\ref{lem:cubic}
+gives
+\begin{equation*}
+  m_2 Z_0\equiv m_1 W(m_2\alpha_a+m_1\lambda_a)\equiv0 .
+\end{equation*}
+
+\emph{One nonzero coefficient.} If only $m_1\ne0$, then $E_0$ divides all
+components of $B$, hence both $\lambda_a$ and $I$. If only $m_2\ne0$, it
+divides $\alpha_a$ and $I$.
+
+All three rows contradict irreducibility.
+\end{proof}
+
+\subsection{A second pair of signed forms in case III}
+
+Assume case III of Definition~\ref{def:windows} throughout this subsection. For
+the source $X$ of Lemma~\ref{lem:second-range}, write $|X|=aq_1$, with
+$\{q,q_1\}=\{b,c\}$. Thus $q=n^Z$, $q_1=n^{T-x}$. Keep $h_q=-d_q\Ge3$,
+$h_{q_1}=-d_{q_1}>0$ as in Definition~\ref{def:count-form}.
+
+% PP 13_forms/5_determinant.md#13_forms/5_determinant::def::small_coeff
+Put
+\begin{equation*}
+  A_*=1-Z-S-t,\quad B_*=T-U-t-w,\quad
+  D_*=U-x+A_*+B_* .
+\end{equation*}
+
+By Lemma~\ref{lem:form-bounds} and $Z\Le z\Le1-x$,
+\begin{equation*}
+  Z-x,\ g,\ A_*,\ B_*<0.016,\qquad D_*<0.098 .
+\end{equation*}
+
+Here $A_*\Le f$ and $B_*\Le1-U-t-w$. A representation $rL_0+sH_0$ by forms will
+always mean its value at $\mathbf v$.
+
+% PP 13_forms/5_determinant.md#13_forms/5_determinant::lem::second_forms
+\begin{lemma}\label{lem:second-forms}
+There are integral linear forms $L_0,H_0$ giving an integer $D=rL_0+sH_0$ with
+\begin{equation*}
+  \begin{aligned}
+  n^{U-Z}&\ll |D|\ll n^{D_*},\\
+  \operatorname{ht} L_0&\ll n^{T-x+B_*-R-t},\qquad
+  \operatorname{ht} H_0\ll n^{T-x+B_*-S-t}.
+  \end{aligned}
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Two sums.} For any other set $Y$ of index $q$, let
+$\epsilon_Y$ be its matching contribution to $\beta_{XY}$, including its sign,
+or zero if absent. Separate the degrees in the partner cell and the signed sums
+to all these sets as
+\begin{equation*}
+  \begin{aligned}
+  aq_1&=N(A_0+B_0V)+qZ_0,\\
+  \beta_{XY}-\epsilon_Y&=N(a_Y+b_YV)+qZ_Y .
+  \end{aligned}
+\end{equation*}
+
+The first coefficients count the small rows with their coefficients and signs
+as appropriate. The second count the large ones after division by $NV$. Thus
+$A_0,B_0>0$ by Lemma~\ref{lem:second-range}, and
+\begin{equation*}
+  A_0,\ |a_Y|\Le n^{A_*},\qquad B_0,\ |b_Y|\Le n^{B_*}.
+\end{equation*}
+
+For the first bounds use the sum in Lemma~\ref{lem:large-list} with a parameter
+belonging to $r$. For the second use the cell size.
+
+The remaining $Z_0,Z_Y$ are sums of cofactors of $q$, with signs in $Z_Y$. Each
+is $r$ times a linear form plus $s$ times another by
+Lemma~\ref{lem:two-sources}. Their respective heights are at most
+$n^{T-Z-R-t},n^{T-Z-S-t}$, by the same cell size bound before cancellations.
+
+\textup{(2)} \emph{Nonproportional coefficients.} By the count equation,
+\begin{equation*}
+  J_0=q_1-h_{q_1} a-h_qZ_0,\qquad 1=qJ_0-h_qN(A_0+B_0V).
+\end{equation*}
+
+Some $Y$ has $c_Y=B_0a_Y-A_0 b_Y\ne0$. Otherwise
+\begin{equation*}
+  h_q B_0\beta_{XY}\equiv h_q B_0\epsilon_Y-b_Y\bmod q,
+\end{equation*}
+for all such $Y$. Use Lemma~\ref{lem:diagonal-sign} with denominator $h_qB_0$,
+between $1$ and $O(n^{0.032})$ since $h_q<q/a$. Every numerator is
+$O(n^{0.032})$. Both sides of its congruence are $o(q)$ since $l_q\Le n^{1-T}$
+and
+\begin{equation*}
+  0.016+1-T+2(0.032)<Z,
+\end{equation*}
+by $T>2(0.4922)$ and $Z>0.4922$. Equality contradicts $h_q\Ge3$.
+
+\textup{(3)} \emph{Elimination.} Choose such a $Y$ and set
+\begin{equation*}
+  \begin{aligned}
+  D&=h_q B_0 Z_Y+b_Y J_0,\\
+  qD&=h_qB_0(\beta_{XY}-\epsilon_Y)+b_Y-h_q N c_Y .
+  \end{aligned}
+\end{equation*}
+
+The second line follows by substitution. The first two terms there are $o(N)$
+since $|\beta_{XY}|\Le\sqrt n$ by Lemma~\ref{lem:square} and
+$0.032+1/2<\kappa$. Since $1\Le |c_Y|\Le2n^{A_*+B_*}$, the bounds for $D$
+follow.
+
+Substitute the forms of step 1 and those for $q_1,a$ of
+Lemma~\ref{lem:linear-sizes} into the first line, using $h_q<q/a$,
+$h_{q_1}<q_1/a$. This gives exactly the asserted height bounds.
+\end{proof}
+
+\subsection{Lifting a quartic identity}
+
+Still in case III, take $L_1,H_1$ from Definition~\ref{def:forms} and
+$L_0,H_0,D$ from Lemma~\ref{lem:second-forms}. Here $D,\Delta$ are integers. We
+use the small coefficients twice, first on a quartic and then on its linear
+factors.
+
+% PP 13_forms/6_quartic.md#13_forms/6_quartic::def::determinant
+\begin{definition}\label{def:determinant}
+Set
+\begin{equation*}
+  M=L_1 H_0-H_1 L_0,\quad m_0=M(\mathbf v),\qquad
+  \Phi=\Delta H_0-DH_1,\quad\Psi=D L_1-\Delta L_0 .
+\end{equation*}
+
+Thus
+\begin{equation*}
+  \Phi(\mathbf v)=m_0r,\qquad\Psi(\mathbf v)=m_0s,\qquad
+  \Phi L_1+\Psi H_1=\Delta M .
+\end{equation*}
+\end{definition}
+
+% PP 13_forms/6_quartic.md#13_forms/6_quartic::lem::two_factors
+\begin{lemma}\label{lem:two-factors}
+We have $m_0\ne0$. The forms $\Phi,\Psi$ are not proportional and
+\begin{equation*}
+  \operatorname{ht}\Phi\ll n^{D_*+x-S-t},\qquad
+  \operatorname{ht}\Psi\ll n^{D_*+x-R-t}.
+\end{equation*}
+
+Both exponents are less than $0.102$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:form-bounds} with $T+Z=x+y+z$ to get
+\begin{equation*}
+  T-x+B_*-R-t+g/2-(U-Z)
+  \Le1+B_*-R-t-U<0 .
+\end{equation*}
+
+There is a fixed gap since $1+0.016-0.267-0.221-\kappa<-0.011$. Thus
+Lemma~\ref{lem:linear-sizes} and Lemma~\ref{lem:second-forms} give
+$\operatorname{ht}(\Delta L_0)=o(|D|)$ and likewise for $\Delta H_0$. The
+nonzero integral form $L_1$ shows that $\Psi$ is nonzero. The stated heights
+follow, since $x\Ge S+t$ and
+\begin{equation*}
+  D_*+x-R-t=U+A_*+B_*-R-t<0.558+0.032-0.267-0.221=0.102 .
+\end{equation*}
+
+If $m_0=0$, then $\Psi$ vanishes at $\mathbf v$, which requires height at least
+$v_2$ by Lemma~\ref{lem:heights}. So both values are nonzero. Proportionality
+would require some nonzero pair of corresponding coefficients in ratio $r/s$,
+impossible since both heights are less than $r$.
+\end{proof}
+
+% PP 13_forms/6_quartic.md#13_forms/6_quartic::lem::quartic
+\begin{lemma}\label{lem:quartic}
+For the vector of quadratic forms $Z_1=\Phi\alpha+\Psi\lambda$ one has the
+identity $Q(Z_1)=M^2$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:linear-sizes} and Lemma~\ref{lem:two-factors}, the component
+for $d=a,b,c$ has height at most a constant times
+\begin{equation*}
+  d n^{D_*+x-U-2t}=d n^{A_*+B_*-2t}.
+\end{equation*}
+
+Thus $\operatorname{ht} Q(Z_1)\ll n^{1+2(A_*+B_*)-4t}$ since $h_bac,h_cab\Le
+bc\Le n$. Also
+\begin{equation*}
+  \operatorname{ht} M\ll n^{T+B_*-U-2t}=n^{2B_*+w-t},
+\end{equation*}
+by Lemma~\ref{lem:second-forms}. Both $Q(Z_1)$ and $M^2$ have height $o(v_1)$,
+since
+\begin{equation*}
+  1+2(0.032)<5(0.221),\qquad
+  2(0.032+0.231-0.221)<0.221,
+\end{equation*}
+by Lemma~\ref{lem:tail} and Lemma~\ref{lem:form-bounds}. At $\mathbf v$,
+$Z_1=m_0(a,b,c)$, so the quartic difference vanishes there. By
+Lemma~\ref{lem:heights}, a nonzero difference would have height at least a
+constant times $v_2$.
+\end{proof}
+
+% PP 13_forms/6_quartic.md#13_forms/6_quartic::prop::no_quartic
+\begin{proposition}\label{prop:no-quartic}
+Case III cannot occur.
+\end{proposition}
+
+\begin{proof}
+Multiply Lemma~\ref{lem:quartic} by $\Delta^2$ and use the last identity of
+Definition~\ref{def:determinant}. Reduce modulo $\Psi$ and modulo $\Phi$,
+cancelling the other linear form by Lemma~\ref{lem:two-factors}. Over the
+rationals,
+\begin{equation*}
+  \Psi\mid\Delta^2 Q(\alpha)-L_1^2=P,\qquad
+  \Phi\mid\Delta^2 Q(\lambda)-H_1^2=W,
+\end{equation*}
+in the notation of Lemma~\ref{lem:not-zero}.
+
+If $P$ is nonzero, its height is $O(n^{1-2R-2t})$ by
+Lemma~\ref{lem:linear-sizes} and $\Delta^2 bc\Le n$. The content of $\Psi$ is
+smaller than $s$ by Lemma~\ref{lem:two-factors}. Its primitive part thus has a
+nonzero value divisible by $s$ at $\mathbf v$, giving height at least
+$s/(2v_2)$. By Gauss's lemma and Lemma~\ref{lem:heights} this gives
+$\operatorname{ht}P\gg n^{S-w}$. But
+\begin{equation*}
+  1-2R-2t+w-S<1-3(0.267)-2(0.221)+0.231<0 .
+\end{equation*}
+
+The same bound with $R,S$ interchanged applies to $W$ and the primitive part of
+$\Phi$, using the prime $r$. Thus both quadratics vanish, contradicting
+Lemma~\ref{lem:not-zero}.
+\end{proof}
+
+% PP 13_forms/6_quartic.md#13_forms/6_quartic::prop::small_exit
+\begin{proposition}\label{prop:small-exit}
+If $m=2$ and a nonmultiple of degree at most $n^{2/3}$ occurs between $C,C'$
+or $D,D'$, we can exit within the local budget.
+\end{proposition}
+
+\begin{proof}
+Restore Lemma~\ref{lem:main-lower} and use Proposition~\ref{prop:prime-exit}
+whenever a main cell has only prime parameters. The initial nonmultiple leaves
+a nonmultiple descendant within the same size bound. Apply
+Lemma~\ref{lem:tracked}, Lemma~\ref{lem:extra-only},
+Proposition~\ref{prop:transferred} and Proposition~\ref{prop:simple-exit}. Apply
+Lemma~\ref{lem:large-list}. For $x+U\Le1.0001$ choose the starting set
+by Lemma~\ref{lem:first-range} and charge each call by
+Lemma~\ref{lem:early-path}. For $x+U>1.0001$ use
+Lemma~\ref{lem:second-range} and Lemma~\ref{lem:late-path}, since
+Propositions~\ref{prop:no-cubic} and~\ref{prop:no-quartic} exclude
+all three cases of Definition~\ref{def:windows}. In either range
+follow the path by Lemmas~\ref{lem:next-target} and~\ref{lem:follow-target}.
+The history bounds apply per fixed $J$ and
+Lemma~\ref{lem:tracked} bounds its changes. Thus the calls must end in an exit.
+\end{proof}
+
+\subsection{Comparing a parameter with a partner row}
+
+From now on assume Definition~\ref{def:main} with $m=2$. At every return
+restore Lemma~\ref{lem:main-lower} and use Proposition~\ref{prop:prime-exit}
+and Proposition~\ref{prop:small-exit} if applicable. For brevity, use
+\emph{main parameter} for a parameter just in the cell between $C$ and $D$,
+counted with its multiplicity in the list of colors. Each exceeds $n^H$ as in
+Lemma~\ref{lem:main-lower}.
+
+% PP 14_divisibility/1_counts.md#14_divisibility/1_counts::def::mismatch
+\begin{definition}\label{def:mismatch}
+Take $F=C$ or $D$ of index $q=c$ or $b$, respectively. Let $t=n^U$ be a
+nonmultiple from $F$ to $F'$ and let the number of main parameters be $n^\rho$.
+A mismatch is a pair $(t,h)$ with $h$ a main parameter not dividing $t$. Write
+\begin{equation*}
+  h=n^A,\qquad g=\gcd(t,h)=n^P,\qquad v=h/g=n^V .
+\end{equation*}
+
+Here $U>2/3$ and $P=A-V$. At a return we first check all mismatches.
+\end{definition}
+
+% PP 14_divisibility/1_counts.md#14_divisibility/1_counts::lem::mismatch_bounds
+\begin{lemma}\label{lem:mismatch-bounds}
+For any such pair we have
+\begin{equation*}
+  1<g<t,\quad U+y-A+2V\Le1,\qquad V,\rho\Le(1+x-y-U)/2<1/6.
+\end{equation*}
+
+When cutting main colors we can charge $\rho$ for all repetitions, in addition
+to the source width.
+\end{lemma}
+
+\begin{proof}
+The mixed row has degree $qh$. Use Lemma~\ref{lem:short-rows} and $h<a<t$ for
+the first bounds. By Lemma~\ref{lem:mixed-rows},
+\begin{equation*}
+  (t/g)q v\Le n,\qquad
+  n^{2\rho}\Le a\sum_{h'}1/h'\Le a\sum_{h'} h'/\gcd(t,h')^2\Le an/(tq),
+\end{equation*}
+where $h'$ runs through the main list. Use $A\Le x$ for the bound on $V$. The
+number of main colors strictly increases at every cut of such a color. Group
+the calls by dyadic intervals for this number, or sum its reciprocals.
+\end{proof}
+
+% PP 14_divisibility/1_counts.md#14_divisibility/1_counts::lem::last_rows
+\begin{lemma}\label{lem:last-rows}
+Take any class of calls cutting a nonmultiple between the same two partners.
+Suppose $M$ nonmultiples occur there just before the last call of this class.
+Then the number of calls is
+\begin{equation*}
+  \widetilde O\bigl(M(1+\sqrt n/q)\bigr).
+\end{equation*}
+
+For any earlier call of the class, including the last one, the $M$ here
+satisfies
+\begin{equation*}
+  M\Le n^{1/3-\rho}.
+\end{equation*}
+
+Thus in the exponents for a split of $t$ we may charge
+\begin{equation*}
+  B=11/6-x-\rho,
+\end{equation*}
+for the source width and all repetitions combined, taking $\rho$ from a call
+with the most expensive single split. We can do this separately for the two
+costs.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Sets of descendants.} Map each cut row to the subset of the
+final $M$ nonmultiples that it contains. This subset is nonempty since degrees
+add. The subsets are disjoint or nested. There are at most $2M-1$ different
+ones. Indeed after adding all the singletons and the full set, the inclusion
+tree has at least two children per internal node.
+
+For a fixed subset the chosen rows form a decreasing chain. Group their degrees
+by dyadic intervals. At the last call in one interval the chosen row of degree
+$t_*$ has only siblings of degree $q w_i$ within the first row of the group.
+Any nonmultiple sibling would leave a final nonmultiple outside the fixed
+subset. Each earlier cut in the group accounts for at least one such sibling.
+As in Lemma~\ref{lem:chain-count},
+\begin{equation*}
+  \sum_i w_i\Le 2t_*/q,\qquad
+  \sum_i1/w_i\Le n/(q t_*),
+\end{equation*}
+by Lemma~\ref{lem:mixed-rows}. Cauchy--Schwarz gives the first bound.
+
+\textup{(2)} \emph{The smallest parameter.} At the final call take the smallest
+main parameter $h_0$. The main list only grows in length, so $h_0\Le a
+n^{-\rho}$ using any of the indicated calls. Compare $qh_0$ with all final
+nonmultiples by Lemma~\ref{lem:mixed-rows}. Since each gcd is at most $h_0$,
+\begin{equation*}
+  M n^{2/3}\Le\sum_{t'} t'\Le nh_0/q\Le n^{1-\rho}.
+\end{equation*}
+
+Now $1+\sqrt n/q\Le2 n^{1/2-x}$ and the source width is at most $n$, giving
+$B$.
+\end{proof}
+
+\subsection{Preliminary cuts for a mismatch}
+
+Each call retains all previous refinements. After a split restore the starting
+conditions of Definition~\ref{def:mismatch}. We use the same tests even on
+returns reached through other branches.
+
+% PP 14_divisibility/2_tests.md#14_divisibility/2_tests::lem::preliminary
+\begin{lemma}\label{lem:preliminary}
+We can require every mismatch to satisfy
+\begin{equation*}
+  \gcd(v,t)=1,\qquad v\text{ prime},\qquad
+  L+2A+7.5V+\rho>4.1 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{A shared prime.} If $\ell\mid\gcd(v,t)$ is prime, write $l=\log_n\ell$,
+$j=v_\ell(t)$. Then $(j+1)l\Le A\Le x$. Cut $t$ on $\ell$ by part 1 of
+Lemma~\ref{lem:factors}. Including $B$ of Lemma~\ref{lem:last-rows}, the two
+exponents are at most
+\begin{equation*}
+  11/6+2+1.5/6=49/12,\qquad 11/6+2=23/6 ,
+\end{equation*}
+using $U\Le1-2V$ and $l\Le V<1/6$ by Lemma~\ref{lem:mismatch-bounds}.
+
+\emph{Cutting the main color.} When $\gcd(v,t)=1$, use part 1 of
+Lemma~\ref{lem:factors} on the least prime of $v$ in the degree $bh$ from $D$.
+The prime has the same multiplicity in $bh$ as in $v$. Including the count in
+Lemma~\ref{lem:mismatch-bounds}, the ordinary exponent for prime $v$ is at most
+$L+2A+7.5V+\rho$.
+
+For composite $v$ replace $7.5V$ by $4.25V$, since $l\Le V/2$ and the full
+prime power has exponent at most $V$. This gives at most $3+4.25/6+1/6<4.1$.
+Both second exponents are at most $3+3/6+1/6<4$.
+\end{proof}
+
+% PP 14_divisibility/2_tests.md#14_divisibility/2_tests::lem::missed_prime
+\begin{lemma}\label{lem:missed-prime}
+At a remaining mismatch,
+\begin{equation*}
+  x>0.4208,\qquad V>0.1244,\qquad U<0.7412,\qquad B+3U<3.484 .
+\end{equation*}
+
+The degree $t$ has at least three prime factors counted with multiplicity.
+\end{lemma}
+
+\begin{proof}
+\emph{Sizes.} For $E=L+2A+7.5V+\rho$ use Lemma~\ref{lem:preliminary} and
+Lemma~\ref{lem:mismatch-bounds}. Since $L+2A\Le1+3x+y$,
+\begin{equation*}
+  4.1<E\Le1+3x+y+4.25(1/3+x-y)\Le29/12+4x .
+\end{equation*}
+
+The two bounds $E\Le3+7.5V+1/6$ and $E\Le3+4.25(1-U)$ give the next two claims.
+From $E>4.1$ we also get
+\begin{equation*}
+  B<17/6-4.1+2x+y+7.5V\Le10/3-4.1+2x+7.5V .
+\end{equation*}
+
+Use $U\Le1-2V$ for the last numerical claim.
+
+\emph{Two prime factors.} If $t=rs$ with $r<s$ prime, then $t>c$ since
+$z\Le1-y<0.5792$. The mixed cells from $F$ to the other two indices have
+parameters below $t$. Each parameter shares a prime with $t$ by
+Lemma~\ref{lem:mixed-rows}, and each cell has parameters of both kinds by its
+prime sum. In particular $r,s<a$. For a parameter $pv'$ there, with $p=r$ or
+$s$, comparison with $t$ gives $q(t/p)v'\Le n$.
+
+At either end of one of those mixed cells, a partner nonmultiple $w$ missing
+$p$ has gcd at most $v'$ with the local mixed degree. Thus
+\begin{equation*}
+  n\Ge w a p/v'\Ge w a q t/n>n,
+\end{equation*}
+since $\kappa+2x+U>2$ and $w>n^\kappa$ by Lemma~\ref{lem:short-rows}. Every
+partner nonmultiple at the three sources is therefore divisible by
+$t$. Hence Lemma~\ref{lem:ratio} yields $ts\Le n$, impossible since
+$t>n^{2/3}$. Prime powers were excluded by Lemma~\ref{lem:short-rows}.
+\end{proof}
+
+\subsection{Costs on the nonmultiple}
+
+Use Lemma~\ref{lem:preliminary} before any cut here. Let $l$ be the logarithm
+to base $n$ of the least prime factor of $t$.
+
+% PP 14_divisibility/3_costs.md#14_divisibility/3_costs::lem::mismatch_table
+\begin{lemma}\label{lem:mismatch-table}
+With $B$ as in Lemma~\ref{lem:last-rows}, the first three rows apply to every
+remaining mismatch. The last three also require
+\begin{equation*}
+  2l\Le U-P,\qquad B+2U+7.5l\Ge4.1 .
+\end{equation*}
+
+\par\medskip\noindent\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}rrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+$f$ & $D$ & Bound for $f$ & $G$ \\
+\midrule
+$B+2U+3.75P$ & $136$ & $< 4.076$ & $1066g_{1}+467g_{2}+607g_{3}+790g_{4}+270g_{6}+2g_{7}+140g_{9}$ \\
+$11/6-2x+4.375U$ & $136$ & $< 4.076$ & $743g_{1}+144g_{2}+284g_{3}+280g_{4}+525g_{6}+70g_{7}+140g_{9}$ \\
+$-P$ & $16$ & $< -0.254$ & $21g_{1}+4g_{3}+25g_{5}+15g_{6}+2g_{7}+8g_{8}+4g_{9}$ \\
+$-l$ & $6$ & $< -0.188$ & $17g_{1}+4g_{3}+g_{5}+17g_{6}+4g_{8}+4g_{9}+12g_{10}+4g_{11}$ \\
+$U-P-l$ & $240$ & $< 0.210$ & $325g_{1}+68g_{3}+89g_{5}+271g_{6}+18g_{7}+104g_{8}+68g_{9}+32g_{11}$ \\
+$4/3-\rho+2U+7.5l$ & $43$ & $< 4.063$ & $321g_{1}+70g_{3}+275g_{6}+g_{7}+115g_{8}+70g_{9}+255g_{10}+25g_{11}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup\par\medskip
+\end{lemma}
+
+\begin{proof}
+Use Definition~\ref{def:bounds} with $G$ for the combination and the following
+quantities, which are nonnegative by Lemma~\ref{lem:mismatch-bounds} and
+Lemma~\ref{lem:preliminary}, with the last two used only as stated.
+\begin{equation*}
+  \begin{aligned}
+  (g_1,\ldots,g_5)&=(y-x,z-y,1-y-z,x-A,U-2/3),\\
+  (g_6,g_7)&=(1+x-y-U-2V,1+x-y-U-2\rho),\\
+  (g_8,g_9)&=(1-U-y+A-2V,L+2A+7.5V+\rho-4.1),\\
+  (g_{10},g_{11})&=(U-P-2l,B+2U+7.5l-4.1).
+  \end{aligned}
+\end{equation*}
+
+Expansion gives the six bounds.
+\end{proof}
+
+\subsection{Divisibility between partners}
+
+Let $\ell=n^l$ be the least prime factor of $t$, of multiplicity $j$. Put
+$i=\lceil j/2\rceil$. After Lemma~\ref{lem:preliminary} use part 2 of
+Lemma~\ref{lem:factors} on $t$. With the count $B$ of
+Lemma~\ref{lem:last-rows}, the ordinary bounds are
+\begin{equation*}
+  B+2U+(6.5+i)l,\qquad B+3U+(2+i)l .
+\end{equation*}
+
+The second cost is at most $B+3U<3.484$ by Lemma~\ref{lem:missed-prime}, since
+$(2+i)l\Le U$ for at least three factors with at least two distinct primes.
+
+% PP 14_divisibility/4_exit.md#14_divisibility/4_exit::lem::triple_power
+\begin{lemma}\label{lem:triple-power}
+For $j\Ge3$, all such cuts of $t$ fit the local budget.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{At least five factors.} Then $(6.5+i)l\Le(11/6)U$ and
+$(2+i)l\Le(5/6)U$. For $j=3,4$ use $5l\Le U$, and for $j\Ge5$ use $(j+1)l\Le
+U$. Thus both ordinary bounds are at most
+\begin{equation*}
+  B+23U/6<10/3-4.1+1+23/6-V/6<4.1,
+\end{equation*}
+by Lemma~\ref{lem:missed-prime}.
+
+\textup{(2)} \emph{Four factors.} Write $t=\ell^3p$ with $p>\ell$ prime. If
+$l\Le0.15$, use $B+3U<3.484$. The two bounds are below $3.484-2/3+8.5(0.15)$
+and $3.484+4(0.15)$, respectively, both below $4.1$.
+
+If $l>0.15$, take a main parameter missing $\ell$. It must meet $t$, so it is
+$pw$. By Lemma~\ref{lem:mixed-rows},
+\begin{equation*}
+  q\ell^3 w\Le n,\qquad \log_n w<0.1292,\qquad
+  \log_n p=U-3l<0.2912 .
+\end{equation*}
+
+If $w>1$, the mismatch with $pw$ violates Lemma~\ref{lem:preliminary} since
+\begin{equation*}
+  2+2(0.421)+7.5(0.1292)+1/6<4.1 .
+\end{equation*}
+
+Thus $p$ itself is a main parameter.
+
+\textup{(3)} \emph{Counting with $p$.} Group these last calls by dyadic
+intervals $[p_0,2p_0)$ for $p$. At each group's last call the smallest
+parameter is at most $2p_0$, so step 2 of Lemma~\ref{lem:last-rows} gives $M\Le
+2p_0n^{1/3-x}$. We may use $11/6-2x+U-3l$ for $B$ in the ordinary
+costs. With $4l\Le U$ both bounds are at most
+\begin{equation*}
+  11/6-2x+4.375U<4.076,
+\end{equation*}
+by Lemma~\ref{lem:mismatch-table}.
+\end{proof}
+
+% PP 14_divisibility/4_exit.md#14_divisibility/4_exit::lem::changed_list
+\begin{lemma}\label{lem:changed-list}
+For $j\Le2$, all such cuts of $t$ also fit the local budget.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Tests.} Now $i=1$. Both $g$ and $t/g$ exceed one, and one
+has at least two prime factors. We have $P\Le x-V$ and $U-P\Le1-y-V$ by
+Lemma~\ref{lem:mismatch-bounds}. Thus $2l\Le1-y-V$. With the first bound for
+$B$ in Lemma~\ref{lem:missed-prime},
+\begin{equation*}
+  B+3U+3l<17/6-4.1+4.5+1.5y\Le239/60 .
+\end{equation*}
+
+If $2l\Le P$, the other ordinary bound fits by the first row of
+Lemma~\ref{lem:mismatch-table}. It remains to handle $2l\Le U-P$ and
+$B+2U+7.5l>4.1$.
+
+\textup{(2)} \emph{The shape of $t$.} By Lemma~\ref{lem:mismatch-table} we have
+\begin{equation*}
+  P>0.254,\qquad l>0.188,\qquad U-P-l<0.210 .
+\end{equation*}
+
+Since $P\Le x-V<0.3756<2l$ by Lemma~\ref{lem:missed-prime}, $g=p$ is prime.
+Thus $t=pD_0$ where $D_0=\ell\ell'$ has exactly two prime factors, possibly
+equal. Both have exponents between $0.188$ and $0.210$. In particular
+$p,D_0<q$.
+
+\textup{(3)} \emph{The list.} Every main parameter is either divisible by $p$
+or equal to $D_0$. Indeed, take $h'$ missing $p$. Then $g'=\gcd(t,h')$ is a
+nontrivial divisor of $D_0$ and $h'=g'v'$. If $g'$ has one prime factor, then
+$v'>1$ since $h'>n^H$ and $H\Ge2.1/9.5>0.210$. The comparison of $t$ with $qh'$
+gives
+\begin{equation*}
+  \log_n v'\Le1-y-P-l<0.138 .
+\end{equation*}
+
+This violates Lemma~\ref{lem:preliminary} since
+$2+2(0.210)+9.5(0.138)+1/6<4.1$. If $g'=D_0$, then $\log_n v'\Le x-2l<0.124$.
+By Lemma~\ref{lem:missed-prime} only $v'=1$ is possible.
+
+\textup{(4)} \emph{Repetitions.} Use step 1 of Lemma~\ref{lem:last-rows} for
+this last class of cuts, keeping the same subset of final nonmultiples. Two
+successive cuts for that subset have degrees $pD_0>p'D'_0$ congruent modulo
+$q$, since the removed parts consist of multiples of $q$. As all four factors
+are below $q$, we have $p\ne p'$ and $D_0\ne D'_0$.
+
+Now $pp'>n^{0.508}>a$, and the prime factors of either $D_0,D'_0$ are smaller
+than both $p,p'$. Thus the two main lists share no value. Every old main color
+must have split, doubling the number of main colors. This gives $O(\log n)$
+repetitions per subset. In place of $B$ we may therefore use $4/3-\rho$, and
+the last row of Lemma~\ref{lem:mismatch-table} proves the ordinary bound.
+\end{proof}
+
+% PP 14_divisibility/4_exit.md#14_divisibility/4_exit::prop::divides
+\begin{proposition}\label{prop:divides}
+For $m=2$ fix the original $C,D$ of Definition~\ref{def:main}. Within the local
+budget, at every return we may require every parameter between them to divide
+every nonmultiple from $C$ to $C'$ and from $D$ to $D'$.
+\end{proposition}
+
+\begin{proof}
+Scan the cells by Lemma~\ref{lem:decisions} and use Lemma~\ref{lem:preliminary}
+first. Any remaining mismatch gives a cut by Lemma~\ref{lem:triple-power} or
+Lemma~\ref{lem:changed-list}. The bounds of Lemma~\ref{lem:last-rows} hold over
+all calls of each class, including those separated by refinements elsewhere.
+Since each cut is strict, the process terminates or gives an exit.
+\end{proof}

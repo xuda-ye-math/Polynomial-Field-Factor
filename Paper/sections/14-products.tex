@@ -1,0 +1,1085 @@
+\section{Common prime divisors of the parameters}\label{sec:products}
+
+By Proposition~\ref{prop:divides} the least common multiple of the
+parameters between $C$ and $D$ divides all the relevant partner degrees
+on both sides. We follow one degree on each side through further
+refinements. The cost of changing these degrees depends on their
+common divisors with the parameters.
+
+\subsection{A row at each end}
+
+Take $m=2$ and use Proposition~\ref{prop:divides} from now on, restoring its
+conditions after each split. In particular a main parameter is still taken from
+the single cell between $C$ and $D$. At least one main parameter is composite
+by Proposition~\ref{prop:prime-exit}.
+
+% PP 15_mixed/1_tracking.md#15_mixed/1_tracking::def::three_lists
+\begin{definition}\label{def:three-lists}
+For each of the following pairs take the list of parameters with
+multiplicities.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Pair & Degrees & Sum \\
+\midrule
+$C,D$ & $ch,bh$ & $a$ \\
+$C,E$ & $cw,aw$ & $b$ \\
+$D,E$ & $bw,aw$ & $c$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Let $G,G_b$ denote the least common multiples of the first two lists. Write
+\begin{equation*}
+  \Lambda=\log_n G,\qquad H=\log_n h,\qquad H_0=(4.1-L)/9.5 .
+\end{equation*}
+
+Thus $H_0$ denotes the lower bound previously called $H$ in
+Lemma~\ref{lem:main-lower}, and $H>H_0\Ge2.1/9.5$. Each list has gcd one by
+Lemma~\ref{lem:mixed-rows}. A prime factor of any main parameter is less than
+$a$, so $\gcd(G,abc)=1$.
+
+For $F=C,D$ of index $q=c,b$ respectively, keep one nonmultiple of degree $t_F$
+from $F$ to its partner, following the rule of Lemma~\ref{lem:chain-count}.
+Call this the tracked row. Such a row exists since $q\nmid |F|$. We have $G\mid
+t_F$, $t_F>n^{2/3}$ by Proposition~\ref{prop:divides} and
+Proposition~\ref{prop:small-exit}. Use $Z=\log_n q$, $T=\log_n |F|$ and
+$U_F=\log_n t_F$.
+\end{definition}
+
+% PP 15_mixed/1_tracking.md#15_mixed/1_tracking::lem::tracking
+\begin{lemma}\label{lem:tracking}
+Use any of the following bounds on repetitions, with logarithmic factors and
+arbitrarily small exponent increases allowed.
+\begin{enumerate}
+\item Changes of $t_F$ cost the exponent $\max(0,1/2-Z)$ in repetitions. For
+$t_C$ write $\delta=\max(0,1/2-z)$. The exponent of any of the six source
+widths plus $\delta$ is at most one.
+\item With $t_C$ fixed, sizes dividing $t_C$ have $n^{o(1)}$ possible values.
+Thus to cut a main parameter $h$ we may add $x-H+\delta$ for repetitions. The
+same holds for an entry $w\mid t_C$ between $C,E$, with $y-\log_n w+\delta$.
+\item On returns with $qG>n$, a cut of the tracked row itself can use $1-U_F$
+for repetitions. In particular we can split it on any complete prime power
+$\ell^j\parallel t_F$ satisfying
+\begin{equation*}
+  (6.5+j)l\Le1.1,\qquad (2+j)l\Le1,\qquad l=\log_n\ell .
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Changing rows.} In a dyadic interval the first tracked row
+is kept as parent. At any return still in this interval there is just one
+nonmultiple descendant inside the parent. The proof of
+Lemma~\ref{lem:chain-count} therefore counts changes from other refinements as
+well. The width claim uses $y+z\Le1$ and $y\Le z$.
+
+\textup{(2)} \emph{Fixed size.} For the divisor bound, for any fixed
+$\epsilon_0>0$ each prime $p>2^{1/\epsilon_0}$ with exponent $j$ contributes
+$j+1\Le p^{\epsilon_0 j}$, and the smaller primes contribute only logarithmic
+powers. At fixed size, the selected colors are disjoint, since they split
+strictly. Use the sums $a,b$.
+
+\textup{(3)} \emph{Fixed main list.} With main colors unchanged, a nonmultiple
+has only nonmultiple descendants between such returns. The sum of its multiple
+descendants is divisible by $qG$ and hence zero. Thus a split of the tracked
+row at least halves the minimum. Group by dyadic intervals for the smallest
+main parameter $h_*$, which never increases. In each such interval the number
+of changes of main colors is $O(a/h_*)$ by their total. By
+Lemma~\ref{lem:mixed-rows},
+\begin{equation*}
+  q t_F/h_*\Le n,\qquad a/h_*\Le n/t_F .
+\end{equation*}
+
+This gives the stated allowance per call, using the largest cost in each
+interval. With part 1 of Lemma~\ref{lem:factors} the ordinary and second
+exponents are at most
+\begin{equation*}
+  T+1+U_F+1.1,\qquad T+1+U_F+1 ,
+\end{equation*}
+respectively.
+\end{proof}
+
+\subsection{The other two lists}
+
+Assume Definition~\ref{def:three-lists}. We give a test for the rows divisible
+by the local index, and two counting inequalities for the partner cells.
+
+% PP 15_mixed/2_other_rows.md#15_mixed/2_other_rows::lem::other_rows
+\begin{lemma}\label{lem:other-rows}
+At $F=C,D$ take all the rows of degree $qw$ in one of the cells from $F$ to $E$
+or $F'$. Suppose $\sum w\Le n^J$ and let $N$ denote their number. For $W=\log_n
+w$, put
+\begin{equation*}
+  d=w/\gcd(t_F,w),\qquad V_0=(1+J-Z-U_F)/2 .
+\end{equation*}
+
+For each such row
+\begin{equation*}
+  W\Ge U_F+Z-1,\qquad \log_n d\Le(1+W-Z-U_F)/2\Le V_0,\qquad N\Le n^{V_0}.
+\end{equation*}
+
+One can take $J=y$ at $C$ and $J=z$ at $D$.
+
+On returns with $qG>n$, if $V_0\Le11/85$ and every prime in $qt_F$ exceeds
+$n^{V_0}$, we can require $w\mid t_F$ throughout this cell. Still on returns
+with $qG>n$, for $d>1$ prime to $qt_F$, a cut is available at exponents
+\begin{equation*}
+  3+7.5\log_n d+\log_n N,\qquad
+  3+3\log_n d+\log_n N,
+\end{equation*}
+including repetitions.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:mixed-rows} to get
+\begin{equation*}
+  (t_F/\gcd(t_F,w)) qd\Le n,\quad
+  N^2\Le n^J\sum_w 1/w\Le n^J n/(q t_F).
+\end{equation*}
+
+The two choices of $J$ follow from the list sums and $|C|/c<b$, $|D|/b<c$.
+
+Between such returns the number $N$ cannot decrease. In a partner cell, all
+nonmultiple descendants of an old multiple have total degree divisible by $q$
+and by the \emph{new} $G$, so their total is zero. In a mixed cell use the
+parameter sum rule. A cut of $qw$ strictly increases $N$. When $d$ is prime to
+$qt_F$, its prime factors have their full multiplicities in $d$. Apply part 1
+of Lemma~\ref{lem:factors} to one of them and sum using $\log_n N$ as in
+Lemma~\ref{lem:mismatch-bounds}. The stated special case uses
+$3+8.5(11/85)=4.1$ and $3+4(11/85)<4$.
+\end{proof}
+
+% PP 15_mixed/2_other_rows.md#15_mixed/2_other_rows::lem::common_moduli
+\begin{lemma}\label{lem:common-moduli}
+For each $p=a,b,c$ let the sum of the nonmultiples in its partner cell be $H_p
+u_p$ with positive integer factors. Write
+\begin{equation*}
+  M=\operatorname{lcm}(H_a,H_b,H_c),\qquad B=H_a H_b H_c/M .
+\end{equation*}
+
+For any parameter $w$ between two of $C,D,E$,
+\begin{equation*}
+  B\Le3\min(abc,nw).
+\end{equation*}
+
+In particular if $H_b=H_c=G$ and $H_a\mid G$, then $B=G H_a$.
+\end{lemma}
+
+\begin{proof}
+Let $T_p=abc/p$. By the partner sum and Lemma~\ref{lem:mixed-rows},
+\begin{equation*}
+  u_p\Le T_p/H_p,\qquad
+  u_p\Le nw/(pH_p)\quad\text{at either end of the mixed row}.
+\end{equation*}
+
+Since $T_p\equiv H_pu_p\bmod p$,
+\begin{equation*}
+  0<\sum_p (M/H_p)T_p\prod_{j\ne p}u_j-M\prod_p u_p
+  \equiv0\bmod abc .
+\end{equation*}
+
+Indeed each positive term is at least the subtracted term, and modulo $p$ the
+other two positive terms vanish. At least one of the two factors $u_j$ in each
+term admits the mixed bound. Thus each term is at most $abc\min(abc,nw)/B$,
+proving the inequality.
+\end{proof}
+
+% PP 15_mixed/2_other_rows.md#15_mixed/2_other_rows::lem::two_moduli
+\begin{lemma}\label{lem:two-moduli}
+Let $r,s>1$ be coprime to each other and to $abc$. Suppose $rs$ divides all
+partner nonmultiples at $C,D$. Assume each main parameter and each cofactor $w$
+of a degree $cw$ or $bw$ in the corresponding partner cells is divisible by $r$
+or $s$. Then
+\begin{equation*}
+  a^2\Ge rs\min(r,s).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Group each summand by a divisor, breaking ties arbitrarily. Thus
+\begin{equation*}
+  a=Ar+Bs,\quad ab=i rs+c(Xr+Ys),\quad ac=j rs+b(X'r+Y's),
+\end{equation*}
+with nonnegative coefficients and $i,j>0$. The first coefficients $A,B$ are
+both positive by coprimality. Multiplying the last two equations and reducing
+modulo $s$ and $r$ gives $XX'\equiv A^2\bmod s$, $YY'\equiv B^2\bmod r$. If the
+conclusion fails, $A^2<s$ and $B^2<r$. Then
+\begin{equation*}
+  a^2>(Xr+Ys)(X'r+Y's)\Ge(r\sqrt{XX'}+s\sqrt{YY'})^2\Ge a^2 ,
+\end{equation*}
+a contradiction.
+\end{proof}
+
+\subsection{The possible main parameters}
+
+Use Definition~\ref{def:three-lists} and count prime factors with multiplicity.
+A semiprime is a product of two primes, possibly equal. All logarithms of sizes
+at this stage are to base $n$.
+
+% PP 15_mixed/3_factors.md#15_mixed/3_factors::def::thresholds
+Put
+\begin{equation*}
+  \beta=11/75,\qquad \alpha=11/85,\qquad
+  \pi_3=0.128,\qquad \pi_4=16/145,\qquad \pi_5=16/165 .
+\end{equation*}
+
+Thus $7.5\beta=8.5\alpha=1.1$ and $(6.5+2j)\pi_j=1.6$ for $3\Le j\Le5$.
+
+% PP 15_mixed/3_factors.md#15_mixed/3_factors::lem::factor_test
+\begin{lemma}\label{lem:factor-test}
+For every $\ell^j\parallel h$ write $l=\log_n\ell$, $i=\lceil j/2\rceil$.
+Within the local budget we can require
+\begin{equation*}
+  \begin{aligned}
+  1+2x+y+H+(6.5+j)l&>4.1,\\
+  \max\{1+2x+y+H+(6.5+i)l,\
+  1+2x+2y+2H+(2+i)l\}&>4.1 .
+  \end{aligned}
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+From $D$ split the degree $bh$. Since $h<a<b$, the prime $\ell$ has
+multiplicity $j$ and $\ell^2<bh$. Add $x-H+\delta$ by Lemma~\ref{lem:tracking}
+and use $x+z+2y+\delta\Le1+x+y$ in the two choices of Lemma~\ref{lem:factors}.
+Thus if either inequality fails we can pay the ordinary cost. For $l\Ge0.04$
+the second cost saves at least $4.5(0.04)$ from the corresponding first
+expression. For $l<0.04$ it is at most $2.5+2H+2l<4$ since $jl\Le H$.
+\end{proof}
+
+% PP 15_mixed/3_factors.md#15_mixed/3_factors::lem::main_shapes
+\begin{lemma}\label{lem:main-shapes}
+The remaining parameters have one of the following forms. Distinct letters for
+primes in one row denote distinct primes. Use capitals for their logarithms.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cc@{}}
+\toprule
+Parameter & Bounds \\
+\midrule
+$p$ & $P>H_0$ \\
+$p^2$ or $pr$ & logarithms of all prime factors exceed $\beta$ \\
+$p^3$ & $P>\pi_3$ \\
+$p^2r$ & $P>\alpha$, $R>\beta$ \\
+$prs$ & $P,R,S>\beta$ \\
+$p^3r$ & $1.1/9.5<P<R$, $R>\beta$ \\
+$p^4$ or $p^5$ & $P>\pi_4$ or $P>\pi_5$, respectively \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+The first bound comes from Definition~\ref{def:three-lists}. By
+Lemma~\ref{lem:factor-test}, for each factor $(6.5+j)l>1.1$, using
+$1+2x+y+H\Le3$. For a pure power we have $(6.5+2j)l>1.6$. For a square the
+second test at $l\Le\beta$ would have maximum at most
+\begin{equation*}
+  \max(2.5+9.5\beta,3+7\beta)<4.1 .
+\end{equation*}
+
+These give the individual bounds.
+
+For at least six factors take the smallest. Then $l\Le1/12$, $jl\Le H$ and the
+first test is at most $3.5+6.5/12<4.1$. With five factors and multiplicity of
+the least at most four it is at most $3+10.5/10<4.1$. With four factors and
+multiplicity of the least at most two it is at most $3+8.5/8<4.1$. This leaves
+the table.
+\end{proof}
+
+\subsection{A chain of semiprime parameters}
+
+We consider only main parameters in this subsection. The tests of
+Lemma~\ref{lem:factor-test} used the number of parameters of a
+given size. To treat a small semiprime we can follow a single chain inside the
+chosen color.
+
+% PP 15_mixed/4_semiprimes.md#15_mixed/4_semiprimes::def::semiprimes
+\begin{definition}\label{def:semiprimes}
+Put
+\begin{equation*}
+  H_1=\min\{0.390,(3.1-x-y)/5.75\},\qquad
+  H_2=\min\{H_1,(3.1-x-2y)/4.5\}.
+\end{equation*}
+
+A semiprime parameter is eligible if $H\Le H_1$ for a nonsquare or $H\Le H_2$
+for a square. Put $\sigma=42/115$ and $\sigma_0=16/45$. Thus $H_1\Ge\sigma$ and
+$H_2\Ge\sigma_0$.
+\end{definition}
+
+% PP 15_mixed/4_semiprimes.md#15_mixed/4_semiprimes::lem::eligible
+\begin{lemma}\label{lem:eligible}
+Every semiprime parameter satisfies
+\begin{equation*}
+  3y+4.75H>3.1\quad\text{or}\quad4y+3.5H>3.1 ,
+\end{equation*}
+where only the first alternative is needed for a nonsquare. In particular
+\begin{equation*}
+  x>21/55,\qquad H>0.314,\qquad z+H+H_0>1 .
+\end{equation*}
+
+All primes dividing an eligible parameter are smaller than $n^{H_0}$.
+\end{lemma}
+
+\begin{proof}
+For a nonsquare use the first test of Lemma~\ref{lem:factor-test} on the
+smaller factor, and for a square the second test. They give $2x+y+4.75H>3.1$ or
+$2x+2y+3.5H>3.1$. Using $H\Le x$, $y\Le1/2$ gives $x>21/55$. Using $x\Le
+y\Le1/2$ gives $H>0.314$. Furthermore
+\begin{equation*}
+  H+z>\min\{(3.1+1.75y)/4.75,(3.1-0.5y)/3.5\}
+  >1-2.1/9.5,
+\end{equation*}
+by $y\Ge x>21/55$.
+
+For eligibility we have $9.5H_0\Ge3.1-x-y\Ge5.75H$. A square now has the
+required property. For a nonsquare write $P$ for the logarithm of the smaller
+prime. By the first test,
+\begin{equation*}
+  7.5P>4.75H-x,\qquad H-P<(2.75H+x)/7.5<5.75H/9.5\Le H_0,
+\end{equation*}
+where $H>0.314$ and $x\Le1/2$ suffice.
+\end{proof}
+
+% PP 15_mixed/4_semiprimes.md#15_mixed/4_semiprimes::lem::next_semiprime
+\begin{lemma}\label{lem:next-semiprime}
+Cut an eligible main color and restore Lemma~\ref{lem:factor-test},
+Lemma~\ref{lem:main-shapes} and the preceding conditions. If $t_C$ is unchanged
+and there is no exit, an eligible descendant occurs.
+\end{lemma}
+
+\begin{proof}
+Let $h$ be the old parameter. Since $H\Le0.390$, the bounds of
+Lemma~\ref{lem:main-shapes} exclude descendants having at least four factors or
+three factors other than a cube. For instance $2\alpha+\beta>0.390$. A cube
+$p^3$ would give $H>3\pi_3=0.384$ and
+\begin{equation*}
+  (12.5/3)H>12.5P>3.1-2x-y\Ge5.75H-x,
+\end{equation*}
+by Lemma~\ref{lem:factor-test}. This gives $x>(19/12)H>1/2$, impossible.
+
+Suppose no descendant is eligible. The remaining parameters inside the old
+color are then primes and possibly squares $p^2$ with $H_2<2P<H\Le H_1$. All of
+them, and $h$, divide $t_C$. Each new prime parameter is coprime to $h$ by
+Lemma~\ref{lem:eligible}.
+
+\emph{A shared base.} If such a square occurs, $H_2=(3.1-x-2y)/4.5$ gives
+\begin{equation*}
+  z+3P> y+(3.1-x-2y)/3\Ge 3.1/3 .
+\end{equation*}
+
+If $p\mid h$, then $h=pr$ for a prime $r>p$. There must be another value $w$
+among the descendants since $p^2\nmid h$. It is coprime to $p^2r$. Indeed a
+prime parameter exceeds both primes of $h$, and a different square has base
+other than $p,r$ since $r^2>h$. Thus $p^2rw\mid t_C$. Comparing $cw$ with $t_C$
+by Lemma~\ref{lem:mixed-rows} gives $cp^2r\Le n$, impossible.
+
+\emph{Coprime values.} All remaining descendants are now coprime to $h$. The
+sum over all descendants is $h$. If all had a common value, that value would
+exceed one and divide $h$, a contradiction. Choose two different values $w,w'$.
+They are coprime to one another, since the bases of squares are below
+$n^{0.195}$ while prime parameters exceed $n^{H_0}$. Thus $hww'\mid t_C$.
+Comparing $cw$ with $t_C$ gives $chw'\Le n$, contrary to $z+H+H_0>1$ by
+Lemma~\ref{lem:eligible}.
+\end{proof}
+
+% PP 15_mixed/4_semiprimes.md#15_mixed/4_semiprimes::prop::semiprime_test
+\begin{proposition}\label{prop:semiprime-test}
+We may require $H>H_1$ for nonsquare semiprimes and $H>H_2$ for squares. Thus
+every semiprime satisfies
+\begin{equation*}
+  H>\sigma_0,\qquad y+H>0.8 ,
+\end{equation*}
+and every nonsquare semiprime has $H>\sigma$.
+\end{proposition}
+
+\begin{proof}
+Cut $bh$ from $D$, continuing within the chosen color by
+Lemma~\ref{lem:next-semiprime}. While $t_C$ is unchanged, parameters on the
+chain decrease strictly among divisors of $t_C$. By Lemma~\ref{lem:tracking} it
+suffices to add $\delta$ for repetitions.
+
+For a nonsquare use part 1 of Lemma~\ref{lem:factors} on the smaller prime. For
+a square use part 2. The ordinary bound is $1+x+y+5.75H$, with the additional
+bound $1+x+2y+4.5H$ to check for a square. These fit by eligibility. The second
+cost is at most $2+3.5(0.390)<4$.
+
+For the last claims use Lemma~\ref{lem:eligible}. We have
+$3y+4.75H\Le3.875(y+H)$ since $H\Le y$, and if $4y+3.5H>3.1$ then
+$4(y+H)>3.1+\sigma_0/2>3.2$.
+\end{proof}
+
+\subsection{A large parameter with a coprime partner}
+
+Maintain Definition~\ref{def:three-lists}, Lemma~\ref{lem:main-shapes} and
+Proposition~\ref{prop:semiprime-test}. We deal first with five factors, then
+with a cube times a prime, then with fourth powers, and finally with three
+factors other than a cube. This order will let us use uniform lower bounds on
+the prime factors on the third side.
+
+% PP 16_coprime/1_pair.md#16_coprime/1_pair::def::coprime
+\begin{definition}\label{def:coprime}
+Take coprime main parameters $h,h'$ with $h$ of the first available kind in the
+following order. Put $H'=\log_n h'$. For primes written in lower case use the
+corresponding upper case for their logarithms.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Order & $h$ & $f$ \\
+\midrule
+1 & $p^5$ & $11.5P$ \\
+2 & $p^3r$ with $p\ne r$ & $9.5P$ \\
+3 & $p^4$ & $10.5P$ \\
+4 & $p^2r$ with $p\ne r$ & $\min(8.5P,7.5R)$ \\
+4 & $prs$ with distinct primes & $7.5\min(P,R,S)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a pure power take the least base among parameters of that kind. Each pure
+power has a coprime partner since the main list has gcd one. If a preceding
+kind has no coprime partner, it cannot occur as $h'$.
+\end{definition}
+
+% PP 16_coprime/1_pair.md#16_coprime/1_pair::lem::exact_pair
+\begin{lemma}\label{lem:exact-pair}
+Within the local budget we may require
+\begin{equation*}
+  G=t_C=t_D=hh',\qquad 2\Lambda+f>3.1 .
+\end{equation*}
+
+In particular the following lower bounds are strict.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$h$ & $\Lambda$ & $x$ \\
+\midrule
+$p^5$ & $0.975$ & $0.4875$ \\
+$p^3r$ & $0.9905$ & $0.494$ \\
+$p^4$ & $0.89375$ & $0.4679$ \\
+$p^2r$ or $prs$ & $0.8718$ & $0.4618$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{A small quotient.} From Lemma~\ref{lem:factor-test},
+\begin{equation*}
+  3.1<3y+H+f .
+\end{equation*}
+
+For $p^2r$ we have $f\Le H/(2/8.5+1/7.5)=(255/94)H$. This bound holds for $prs$
+as $f\Le2.5H$. Thus $y+H>(3.1-(255/94-2)/2)/3>0.914$. For $p^j$ with $j=4,5$
+use $3(y+H)>3.1+(j-6.5)P$ with $P\Le1/(2j)$. For $p^3r$,
+\begin{equation*}
+  x\Ge H>3(1.1/9.5)+\beta>0.494,\qquad
+  P<(0.5-\beta)/3 .
+\end{equation*}
+
+Thus $y+H>0.914$ in all cases.
+
+For either tracked row, $hh'\mid t_F$ by Proposition~\ref{prop:divides}.
+Comparison with $qh'$ gives
+\begin{equation*}
+  t_F/(hh')\Le n/(qh)<n^{0.086}.
+\end{equation*}
+
+Every prime factor of a main parameter has exponent above $0.096$ by
+Lemma~\ref{lem:main-shapes}. Thus $G=hh'$ and the quotient is coprime to it.
+Since $y+\Lambda>0.914+H_0>1$, use Lemma~\ref{lem:tracking} part 3 on any
+nontrivial quotient, with increments at most $7.5(0.086),3(0.086)$.
+
+\textup{(2)} \emph{One more test.} Split $t_C=G$ on the indicated factor of $h$
+by part 1 of Lemma~\ref{lem:factors}. The width and repetitions have combined
+exponent at most one by Lemma~\ref{lem:tracking}. The second exponent is at
+most $3+5/6$ for a cube times a prime or a pure power in the table. For a
+triple, a factor attaining the minimum has $(2+j)l<1$ at multiplicity $j$ and
+exponent $l$, since $P<(0.5-\beta)/2$ for the doubled prime and
+$R\Le0.5-2\alpha$ for the other prime of $p^2r$. For $prs$ take the smallest
+prime.
+
+We obtain $2\Lambda+f>3.1$. For a pure power and for the triples use
+$\Lambda\Le2x$, $f\Le c_0 H\Le c_0 x$ with $c_0=11.5/5,10.5/4,255/94$
+respectively. Then $x>3.1/(4+c_0)$ and $\Lambda>(3.1-c_0/2)/2$. For $p^3r$ use
+the bounds on $x,P$ in step 1.
+\end{proof}
+
+\subsection{Requiring a missing divisor on the third side}
+
+With Definition~\ref{def:coprime} use the lower bounds and equalities of
+Lemma~\ref{lem:exact-pair}. We will use only one mixed list at $E$, namely the
+one with sum $b$.
+
+% PP 16_coprime/2_third.md#16_coprime/2_third::def::third_side
+\begin{definition}\label{def:third-side}
+Use $w=n^W$ for a parameter between $C$ and $E$, and $t=n^B$ for a nonmultiple
+between $E$ and $E'$. Say $t$ misses $w$ if $w\nmid t$. Write
+\begin{equation*}
+  g=\gcd(t,w),\qquad v=w/g,\qquad V=\log_n v .
+\end{equation*}
+\end{definition}
+
+% PP 16_coprime/2_third.md#16_coprime/2_third::lem::missing
+\begin{lemma}\label{lem:missing}
+We may require
+\begin{equation*}
+  w\mid G,\qquad 0.333<\Lambda+z-1\Le W\Le y\Le1/2 .
+\end{equation*}
+
+Then some $t$ must miss some $w$. For every $t,w$,
+\begin{equation*}
+  g>1,\qquad (t/g)av\Le n,\qquad B\Le1-x+W-2V .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:other-rows} at $C$ with $J=y$ and
+$V_0\Le(1-\Lambda)/2<0.065$. The factors of $G$ have exponents above $0.096$.
+The bounds on $W$ follow from Lemma~\ref{lem:other-rows} and
+Lemma~\ref{lem:exact-pair}. The comparisons at $E$ follow from
+Lemma~\ref{lem:mixed-rows} and Lemma~\ref{lem:short-rows}.
+
+Let $w_0$ be the smallest $w$. If all nonmultiples were divisible by $G_b$,
+then Lemma~\ref{lem:common-moduli} with $H_a=G_b\mid G$ and $H_b=H_c=G$ would
+give $G G_b\Le3nw_0$. For any prime $s$ dividing $G_b$ there is a $w$ missing
+$s$ by the gcd of the list. Thus $G_b/w_0\Ge G_b/w\Ge s$. There are at least
+two different such primes since all $w>1$ and the list has gcd one.
+
+\emph{A pure power $h=p^j$.} Every factor of $G$ has exponent at least $P$. For
+other powers of the same degree use the choice of base. Earlier kinds cannot be
+$h'$, and all other possible factors have exponent above $1/(2j)$ by
+Lemma~\ref{lem:main-shapes}. Now $\Lambda+\pi_j>1$ by a fixed margin by
+Lemma~\ref{lem:exact-pair}.
+\emph{A cube times a prime.} Use $\Lambda+0.096>1.08$.
+\emph{A triple.} Here at most one distinct prime factor of $G$ has exponent
+below $\alpha$, possible only when $h'$ is a cube by the order in
+Definition~\ref{def:coprime}. Hence $\log_n(G_b/w_0)\Ge\alpha$ and
+$\Lambda+\alpha>1.001$.
+
+In every case $G G_b>3nw_0$ for large $n$, a contradiction.
+\end{proof}
+
+% PP 16_coprime/2_third.md#16_coprime/2_third::lem::pure_powers
+\begin{lemma}\label{lem:pure-powers}
+The choice $h=p^j$, $j=4,5$, cannot persist.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Powers in $w$.} If $j=4$, eliminate multiplicities one and
+two of $p$ in $w$. If $j=5$, eliminate multiplicities one through four. Cut
+$cw$ from $C$ by part 1 of Lemma~\ref{lem:factors}. Since $w\mid t_C$, include
+$y-W+\delta$ for repetitions by Lemma~\ref{lem:tracking}. At multiplicity $i$
+the ordinary bound is
+\begin{equation*}
+  x+2y+2z+\delta+W+(6.5+i)P
+  \Le3+\max(8.5/8,10.5/10)<4.1 .
+\end{equation*}
+
+The second bound replaces $6.5$ by two and is below four.
+
+Some $w$ misses $p$ and must equal $h'$, since a proper divisor of $h'$ has
+exponent at most $H'-P<\Lambda+z-1$ by $(j+1)P+x>1$. Another $w$ misses some
+prime of $h'$, hence contains $p^{j-1}$. Thus $G_b\Ge G/p$.
+
+\textup{(2)} \emph{What a missed divisor implies.} If $w\nmid t$, then $V\Ge P$
+by Lemma~\ref{lem:missing}, and $B\Le1.5-x-2P$. If $p\nmid t$, comparison with
+the parameter containing $p^{j-1}$ gives
+\begin{equation*}
+  B\Le1.5-x-2(j-1)P<\kappa ,
+\end{equation*}
+impossible. If $p^j\mid t$ then $h'\nmid t$. Comparing with $h'$ gives
+$x+jP+P\Le1$, again impossible.
+
+\textup{(3)} \emph{A fixed threshold.} Group by $j$ and $p\in[p_0,2p_0)$ with
+$p_0$ dyadic. Follow a nonmultiple at $E$ below or at $n^{1.5-x}/p_0^2$ by
+Lemma~\ref{lem:chain-count} on these returns. There is one by
+Lemma~\ref{lem:missing} and step 2. This threshold is below $G_b$ because
+\begin{equation*}
+  \Lambda+x+P-1.5>0.05+(j/2-2.25)P,
+\end{equation*}
+by $2\Lambda+(6.5+j)P>3.1$ and $x\Ge jP$. The right side exceeds $0.018$,
+absorbing the dyadic factor. Thus every such selected row misses a divisor and
+has $p$ with multiplicity one to $j-1$. Its exponent is below $0.820$ by
+Lemma~\ref{lem:exact-pair} and $P>\pi_j$. Cut it on $p$ with part 1 of
+Lemma~\ref{lem:factors}. Including width and repetitions, both costs are at
+most
+\begin{equation*}
+  1.033+2(0.820)+\max(9.5/8,10.5/10)<4 .
+\end{equation*}
+
+This gives a strict cut whenever the case returns.
+\end{proof}
+
+\subsection{The two remaining kinds with coprime partners}
+
+Suppose $h$ is $p^3r$ or a noncube triple in Definition~\ref{def:coprime}.
+First use Lemma~\ref{lem:exact-pair} and Lemma~\ref{lem:missing}. We bound the
+cost of following a nonmultiple in the partner cell at $E$.
+
+% PP 16_coprime/3_mixed.md#16_coprime/3_mixed::lem::three_factors
+\begin{lemma}\label{lem:three-factors}
+The following bounds hold for each prime divisor of $G$, with $l$ its
+logarithm.
+\begin{equation*}
+  \begin{array}{c|ccc}
+  h & x & \Lambda & l\\ \hline
+  p^3r & >0.494 & >0.9905 & >0.1157\\
+  p^2r,\ prs & >0.4618 & >0.8718 & >0.128
+  \end{array}.
+\end{equation*}
+
+Every nonmultiple $t$ at $E$ in Definition~\ref{def:third-side} has at least
+three factors. If $t$ misses any $w$ then $B<0.783$.
+\end{lemma}
+
+\begin{proof}
+\emph{Prime sizes.} When $h=p^3r$, the partner $h'$ cannot be a fifth power by
+the order of selection. If it is a fourth power its base has exponent
+$H'/4>(0.9905-0.5)/4$. All other bounds follow from
+Lemma~\ref{lem:main-shapes}, Definition~\ref{def:coprime} and
+Lemma~\ref{lem:exact-pair}. For a missed divisor use $B\Le1.5-x-2V$ in
+Lemma~\ref{lem:missing} with $V$ at least the minimum exponent for the row of
+the table.
+
+\emph{Two factors.} If $t$ has only two factors, they are distinct. Both occur
+among the $w$ since every $w$ meets $t$ and their gcd is one. They cannot both
+divide $h$ or both divide $h'$, since $t>n^\kappa>a$. Write $A$ for the
+exponent of the factor from $h$. Take $w$ missing the other factor. Then
+$\log_n g=A$ and
+\begin{equation*}
+  B\Le1-x-W+2A\Le2-2x-\Lambda+2A
+  <0.45-2(H-A)+f/2 .
+\end{equation*}
+
+Here $W\Ge\Lambda+z-1$ and $2\Lambda+f>3.1$.
+
+For $p^3r$ we have $2(H-A)\Ge6P>f/2$, since $R>P$. For three distinct primes
+the least exponent is at most $(H-A)/2$, giving $f/2\Le1.875(H-A)$. For $p^2r$
+with $A=P$,
+\begin{equation*}
+  f/2=\min(4.25P,3.75R)\Le 2(P+R),
+\end{equation*}
+since $1/4.25+1/3.75>1/2$. With $A=R$ the excess $f/2-2(H-A)$ is at most
+$0.25P$ and $P<(0.5-\beta)/2<0.177$. Thus $B<0.45+0.25(0.177)<\kappa$ in every
+case, contradicting Lemma~\ref{lem:short-rows}.
+\end{proof}
+
+% PP 16_coprime/3_mixed.md#16_coprime/3_mixed::lem::third_cuts
+\begin{lemma}\label{lem:third-cuts}
+Every return in these two cases permits a cut within the cumulative local
+budget.
+\end{lemma}
+
+\begin{proof}
+Use two separate applications of Lemma~\ref{lem:chain-count} for nonmultiples
+at $E$. Each pays at most $1+0.5-x<1.039$ for width and repetitions, with no
+extra charge from changes of the pair.
+
+First cut all such rows with $B\Le0.68$. Use Lemma~\ref{lem:three-factors} and
+Lemma~\ref{lem:local-bounds} at both exponents at most $1.039+4.5(0.68)<4.1$,
+with the second below $1.039+3(0.68)<4$.
+
+Now use the threshold $B\Le0.783$. Such a row exists by Lemma~\ref{lem:missing}
+and Lemma~\ref{lem:three-factors}. It need not itself miss a divisor. Use part
+2 of Lemma~\ref{lem:factors} with least prime $\ell=n^l$ of multiplicity $j$.
+Put $i=\lceil j/2\rceil$. The ordinary bounds before the charge of $1.039$ are
+\begin{equation*}
+  2B+(6.5+i)l,\qquad 3B+(2+i)l .
+\end{equation*}
+
+The second cost is at most $1.039+3(0.783)<4$.
+
+\textup{(1)} \emph{At least four factors.} For $j\Le2$ the two ordinary bounds
+are at most $3.875B$. With at least five factors and $j\Ge3$ use $(23/6)B$ as
+in Lemma~\ref{lem:triple-power}. With $t=\ell^3s$ for a prime $s>\ell$, take a
+$w$ missing $\ell$. It must contain $s$. If $w=s$ then $3l<0.783-0.333$.
+Otherwise comparison gives $3l\Le1-x-V<1-0.4618-0.1157$. Thus $l<0.150$. The
+total is at most
+\begin{equation*}
+  1.039+\max\{3.875(0.783),2(0.783)+8.5(0.150),3(0.783)+4(0.150)\}<4.1 .
+\end{equation*}
+
+\textup{(2)} \emph{Three factors with a missed $w$.} Here $i=1$. If
+$g=\gcd(t,w)$ has at least two factors,
+\begin{equation*}
+  l\Le(W-V)/2<(0.5-0.1157)/2<0.193 .
+\end{equation*}
+
+If $g$ is prime, $l\Le(1-x-V)/2<0.206$ using the two rows of
+Lemma~\ref{lem:three-factors} separately. In this latter case $\log_n g\Le
+x-\beta$. Indeed a prime belonging to a composite $h$ or $h'$ leaves at least
+$\beta$ in the exponent of the remaining factors, by the bounds for semiprimes
+and the table. If $g=h'$ is itself a prime, $v$ must have a factor from $h$.
+For the triple case this would give $W>0.8718-0.5+\alpha>0.5$, and for $p^3r$
+it gives $W>0.9905-0.5+0.1157>0.5$.
+
+Thus for prime $g$ we also have $B\Le1-x+\log_n g-V<1-\beta-0.1157<0.738$. The
+ordinary cost is at most
+\begin{equation*}
+  1.039+\max\{2(0.783)+7.5(0.193),2(0.738)+7.5(0.206),3(0.783)+3(0.206)\}<4.1 .
+\end{equation*}
+
+\textup{(3)} \emph{Three factors with no missed $w$.} Choose another
+nonmultiple $t'$ missing some $w$ in the same state. Here $1<w/\gcd(t',w)\mid
+w\mid t$, so
+\begin{equation*}
+  0.68<\log_n t'\Le1.5-x-2l,\qquad l<0.18 .
+\end{equation*}
+
+Thus the numerical bound with $l<0.193$ in step 2 applies.
+\end{proof}
+
+% PP 16_coprime/3_mixed.md#16_coprime/3_mixed::prop::no_pair
+\begin{proposition}\label{prop:no-pair}
+Within the local budget the main list has no fourth or fifth powers. Any main
+parameter with at least three factors, other than a cube, must meet every main
+parameter.
+\end{proposition}
+
+\begin{proof}
+Choose by Definition~\ref{def:coprime}. Use Lemma~\ref{lem:exact-pair},
+Lemma~\ref{lem:missing}, then Lemma~\ref{lem:pure-powers} or
+Lemma~\ref{lem:third-cuts}. All histories are retained across changes of kind,
+and each call is a strict refinement or an exit. A remaining pure power of
+degree four or five would have a coprime partner.
+\end{proof}
+
+\subsection{A cube among the main parameters}
+
+Use Proposition~\ref{prop:no-pair}, keeping the tests of
+Lemma~\ref{lem:factor-test} and Proposition~\ref{prop:semiprime-test}. A cube
+always has a coprime partner. We first make both tracked rows equal to the
+product.
+
+% PP 17_cubes/1_exact.md#17_cubes/1_exact::lem::fourth_factor
+\begin{lemma}\label{lem:fourth-factor}
+If a parameter $p^3r$ with $p\ne r$ is still present, then every two main
+parameters share a prime, and no main parameter is a prime power. Every
+parameter containing $p$ has the form $p^3s$ for a prime $s$ distinct from $p$.
+\end{lemma}
+
+\begin{proof}
+Here $P<(0.5-\beta)/3<\pi_3<\alpha<\beta$, where $P=\log_n p$. By
+Lemma~\ref{lem:main-shapes} and Proposition~\ref{prop:no-pair} every parameter
+containing $p$ has the form $p^3s$, and each such parameter meets every other
+one. Those missing $p$ all contain $r$. A prime power meeting every parameter
+is impossible by their gcd.
+\end{proof}
+
+% PP 17_cubes/1_exact.md#17_cubes/1_exact::def::cube
+\begin{definition}\label{def:cube}
+Take a main parameter $p^3$ and a main parameter $h'$ coprime to it. By
+Proposition~\ref{prop:no-pair} and Lemma~\ref{lem:fourth-factor}, $h'$ is
+prime, a semiprime or another cube. Write $P=\log_n p$, $H'=\log_n h'$.
+\end{definition}
+
+% PP 17_cubes/1_exact.md#17_cubes/1_exact::lem::cube_exact
+\begin{lemma}\label{lem:cube-exact}
+Within the local budget we may assume
+\begin{equation*}
+  \begin{gathered}
+  t_C=t_D=G=p^3h',\qquad
+  2\Lambda+9.5P>3.1,\quad 3\Lambda+4P>3.1,\\
+  0.128<P\Le1/6,\qquad y+3P>0.865,\qquad y+4P>1,\\
+  \Lambda>0.811,\qquad x>0.4325,\qquad x+2P>0.720 .
+  \end{gathered}
+\end{equation*}
+
+If $h'$ is another cube, the tests hold for both bases.
+\end{lemma}
+
+\begin{proof}
+\emph{The quotient.} By Lemma~\ref{lem:factor-test} and
+Lemma~\ref{lem:main-shapes}, $P>0.128$ and
+\begin{equation*}
+  y\Ge3P,\qquad 3y+12.5P>3.1 .
+\end{equation*}
+
+The lower bounds for $y$ meet at $P=31/215$, giving the bounds for
+$y+3P$ and $y+4P$.
+
+At either source $F=C,D$ use Proposition~\ref{prop:divides} and compare with
+$qh'$ to get
+\begin{equation*}
+  p^3h'\mid t_F,\qquad t_F/(p^3h')\Le n/(qp^3)<\min(n^{0.135},p) .
+\end{equation*}
+
+If $h'$ is prime or semiprime, every prime divisor has logarithm above
+$0.135$ by Lemma~\ref{lem:main-shapes} and $H_0\Ge2.1/9.5$. Thus the quotient
+is prime to $h'$. For another cube interchange the bases to get the same
+conclusion. A new prime in
+$G$ with exponent below $0.135$ must occur at least twice in a main parameter,
+which would require exponent above $2(0.128)$ in the quotient. Thus $G=p^3h'$.
+We have $qG>n$ by $H'>H_0$. Use Lemma~\ref{lem:tracking} on a nontrivial
+quotient since $7.5(0.135)<1.1$ and $3(0.135)<1$.
+
+\emph{Testing $G$.} Apply both parts of Lemma~\ref{lem:factors} on $p$ in the
+tracked row at $C$. Source and repetitions have total exponent at most
+one and the second cost is at most $3+5/6$. An uncut row gives
+\begin{equation*}
+  2\Lambda+9.5P>3.1,\qquad
+  \max(2\Lambda+8.5P,3\Lambda+4P)>3.1 .
+\end{equation*}
+
+If the first term of the maximum exceeds $3.1$, then $\Lambda>4.5P$ since
+$P\Le1/6$, so the second also exceeds it.
+
+Consequently $\Lambda>(3.1-4/6)/3>0.811$. We have $x\Ge3P$ since $p^3<a$. Use
+$\Lambda\Le2x$ to get $4x+9.5P>3.1$. Their intersection at $P=31/215$ gives the
+last two bounds.
+\end{proof}
+
+% PP 17_cubes/1_exact.md#17_cubes/1_exact::lem::small_square
+\begin{lemma}\label{lem:small-square}
+For each parameter $w=n^W$ between $C$ and $E$ we can require
+\begin{equation*}
+  w\mid G,\qquad 1/6<\Lambda+z-1\Le W\Le y,\qquad w\ne p^2 .
+\end{equation*}
+
+If $h'$ is a cube we can exclude the square of its base as well.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:cube-exact} use Lemma~\ref{lem:other-rows} with $J=y$ and
+$V_0\Le(1-\Lambda)/2<0.095$, below all factor exponents. This gives
+divisibility and $W\Ge\Lambda+z-1$. It also bounds the number of colors by
+$n^{0.095}$. This number strictly increases at every cut in this cell.
+
+For $w=p^2$ use part 2 of Lemma~\ref{lem:factors} on $cp^2$. Since $z+3P\Le1$,
+\begin{equation*}
+  2z+11.5P\Le2+5.5P<3,\qquad 3z+9P\Le3 .
+\end{equation*}
+
+So the ordinary exponent including repetitions is at most $1+0.095+3<4.1$ and
+the second is at most $1+0.095+2z+7P<4$. The same count covers either cube.
+\end{proof}
+
+\subsection{The third side in the presence of a cube}
+
+Use the bounds of Lemma~\ref{lem:cube-exact} and Lemma~\ref{lem:small-square}.
+The letter $t=n^B$ denotes a nonmultiple in the partner cell from $E$. For
+every $w$ between $C$ and $E$, Lemma~\ref{lem:mixed-rows} and
+Lemma~\ref{lem:short-rows} give
+\begin{equation*}
+  g=\gcd(t,w)>1,\qquad B\Le1-x-W+2\log_n g .
+\end{equation*}
+
+If $H_a\mid G$ divides every such $t$, then $G H_a\Le3nw$ by
+Lemma~\ref{lem:common-moduli}.
+
+% PP 17_cubes/2_partners.md#17_cubes/2_partners::lem::other_cube
+\begin{lemma}\label{lem:other-cube}
+The coprime parameter $h'$ in Definition~\ref{def:cube} must be a semiprime.
+\end{lemma}
+
+\begin{proof}
+A $w$ missing $h'$ completely must be $p^3$, since $w=1,p,p^2$ are excluded. If
+$h'$ is a prime or a power of a prime, such a $w$ occurs by the gcd of the
+list. Comparing with $p^3$ shows that $p^2\mid t$ since otherwise
+$B\Le1-x-P<\kappa$ by Lemma~\ref{lem:cube-exact}.
+
+\emph{A prime.} A $w$ missing $p$ must then equal $h'$. Thus $h'\mid t$. Take
+$H_a=p^2h'$ and $w=h'$ to contradict $\Lambda+2P>0.811+2(0.128)>1$.
+\emph{Another cube $r^3$.} Use the same argument to get $r^2\mid t$. Adding the
+first tests of Lemma~\ref{lem:cube-exact} for the two bases gives
+\begin{equation*}
+  (4+9.5/3)\Lambda>6.2,\qquad \Lambda>37.2/43 .
+\end{equation*}
+
+Take $H_a=p^2r^2$ and $w=\min(p^3,r^3)$. Then $\log_n(G H_a/w)\Ge7\Lambda/6>1$
+by a fixed margin, again impossible.
+\end{proof}
+
+% PP 17_cubes/2_partners.md#17_cubes/2_partners::def::cube_pair
+\begin{definition}\label{def:cube-pair}
+Write $h'=rs$, $R=\log_n r\Le S=\log_n s$, allowing $r=s$. Both exponents
+exceed $\beta$ by Lemma~\ref{lem:main-shapes}, and $R+S>\sigma_0$ by
+Proposition~\ref{prop:semiprime-test}. Let
+\begin{equation*}
+  j_0=\min(2,\max_w v_p(w)),\qquad H_a=p^{j_0}rs .
+\end{equation*}
+\end{definition}
+
+% PP 17_cubes/2_partners.md#17_cubes/2_partners::lem::cube_third
+\begin{lemma}\label{lem:cube-third}
+The list of sum $b$ contains $rs$ and is contained in
+\begin{equation*}
+  \{rs,p^3,pr,ps,p^2r,p^2s\}.
+\end{equation*}
+
+We have $j_0\Ge1$. Any nonmultiple $t$ not divisible by $H_a$ has $B<0.780$.
+\end{lemma}
+
+\begin{proof}
+\emph{Possible parameters.} By Lemma~\ref{lem:small-square} and
+$z+3P+\min(R,S)>1$, $w$ cannot equal $r$ or $s$. The inequality
+$3P+\min(R,S)>1/2$ excludes any proper multiple of $p^3$. If $P+R+S\Le1/2$,
+then $3\Lambda+4P\Le1.5+10P$, so $P>0.16$ by Lemma~\ref{lem:cube-exact},
+contrary to $R+S>\sigma_0$. This proves the list. Its gcd is one, so $rs$ and
+an entry containing $p$ both occur.
+
+\emph{Missing factors.} If $rs\nmid t$, comparison with $rs$ gives
+\begin{equation*}
+  B\Le1-x+S-R\Le1-2R<0.707 .
+\end{equation*}
+
+If $p^{j_0}\nmid t$, the list cannot contain $p^3$ by the argument in
+Lemma~\ref{lem:other-cube}. For a parameter $p^2r$ or $p^2s$, write $A=R$ or
+$S$ accordingly. Then
+\begin{equation*}
+  B\Le1-x+A\Le1.5-x-2P<0.780,
+\end{equation*}
+since $2P+A\Le y$. If neither occurs, both $pr$ and $ps$ occur with $r\ne s$ by
+the gcd. Now $p\nmid t$, and comparison with $pr$ gives
+$B\Le1-x+R-P\Le1-x/2-P<0.656$.
+\end{proof}
+
+\subsection{Eliminating cube parameters}
+
+Keep $h'=rs$ and $H_a$ of Definition~\ref{def:cube-pair}. The preceding
+threshold will be used for the whole partner cell at $E$, so that the choice of
+parameters may change.
+
+% PP 17_cubes/3_exit.md#17_cubes/3_exit::lem::cube_cuts
+\begin{lemma}\label{lem:cube-cuts}
+At the partner cell from $E$ we can remove all nonmultiples $t=n^B$ with
+$B\Le0.780$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:chain-count} with that fixed threshold. The source width and
+repetitions have exponent at most $1.5-x<1.068$ by Lemma~\ref{lem:cube-exact}.
+Let $j=v_p(t)$.
+
+\emph{Positive multiplicity.} For $1\Le j\Le2$, use part 2 of
+Lemma~\ref{lem:factors} with $p$, since $2P<\kappa$. The ordinary bound before
+the source and repetition charge is at most
+\begin{equation*}
+  \max\{2(0.780)+7.5/6,3(0.780)+3/6\}.
+\end{equation*}
+
+For $j\Ge3$ we must have $rs\nmid t$, since $\Lambda>0.811$. Then $B<0.707$ by
+Lemma~\ref{lem:cube-third}, and $t$ has a prime factor from $rs$. Since
+$5P+\beta>0.707$ we get $j\Le4$. Now the ordinary bound is
+\begin{equation*}
+  \max\{2(0.707)+8.5/6,3(0.707)+4/6\}.
+\end{equation*}
+
+Both fit with $1.068$ added. The second exponent is at most
+$1.068+2(0.780)+4/6<4$.
+
+\emph{Zero multiplicity.} There is no $p^3$ in the list of sum $b$. By
+Lemma~\ref{lem:cube-third} and the gcd of the list, $r\ne s$ and there are
+entries $p^i r$ and $p^{i'}s$ with $i,i'\Ge1$. Thus $rs\mid t$. If a square of
+$p$ occurs in an entry, comparison with that entry gives $B\Le1-R-2P<0.598$.
+Here we used $x\Ge R+S$ and $R\Le S$. Otherwise $B<0.656$ by
+Lemma~\ref{lem:cube-third}. Thus $B<0.656$ in either case.
+
+Since $t>n^\kappa>rs$, it has at least three factors with at least two distinct
+ones. Use Lemma~\ref{lem:local-bounds} with ordinary exponent at most
+$1.068+4.5(0.656)<4.1$ and second at most $1.068+3(0.656)<4$.
+\end{proof}
+
+% PP 17_cubes/3_exit.md#17_cubes/3_exit::prop::no_cube
+\begin{proposition}\label{prop:no-cube}
+Within the local budget we can exclude prime cubes as main parameters.
+\end{proposition}
+
+\begin{proof}
+Starting with Lemma~\ref{lem:cube-exact} and Lemma~\ref{lem:small-square}, use
+Lemma~\ref{lem:other-cube} to obtain a semiprime partner. By
+Lemma~\ref{lem:cube-third} and Lemma~\ref{lem:cube-cuts} every nonmultiple at
+the partner cell from $E$ is divisible by $H_a$. Thus $GH_a\Le3nw$ for every
+parameter in the list of sum $b$ by Lemma~\ref{lem:common-moduli}.
+
+If $j_0=2$, take $w=rs$ to contradict $\Lambda+2P>0.811+2(0.128)>1$. Otherwise
+the list consists of $rs,pr,ps$, with all three values present and $r\ne s$.
+
+Cut $cpr$ on $p$ from $C$ if $2.5+8.5P+R\Le4.1$. By Lemma~\ref{lem:tracking},
+including $y-P-R+\delta$ repetitions in the exponent gives the ordinary bound
+\begin{equation*}
+  x+2y+2z+\delta+8.5P+R\Le2.5+8.5P+R .
+\end{equation*}
+
+The second exponent is at most $2.5+P+R+3P\Le3.5$. If the bound for this cut
+fails then
+\begin{equation*}
+  1.6<8.5P+R\Le4.25(2P+R+S)-3.75(R+S) .
+\end{equation*}
+
+Hence $2P+R+S>0.690$ since $R+S>16/45$. Take the least of the three entries for
+$w$. Then
+\begin{equation*}
+  \log_n(GH_a/w)=\Lambda+\max(P,R,S)
+  \Ge1.5(2P+R+S)>1.035 .
+\end{equation*}
+
+This contradicts $GH_a\Le3nw$ for large $n$. All cuts use histories retained
+through this branch by Lemma~\ref{lem:tracking} and
+Lemma~\ref{lem:chain-count}.
+\end{proof}
+
+\subsection{Pairwise intersection of the main parameters}
+
+We combine the cases of a cube, a triple and a cube times a prime.
+
+% PP 17_cubes/4_intersection.md#17_cubes/4_intersection::prop::intersecting
+\begin{proposition}\label{prop:intersecting}
+If any main parameter has at least three prime factors, every two main
+parameters share a prime. All parameters then have at least two distinct prime
+factors, and every semiprime parameter has exponent $H>\sigma$.
+\end{proposition}
+
+\begin{proof}
+After Proposition~\ref{prop:no-cube} use Lemma~\ref{lem:fourth-factor} if some
+parameter is a cube times another prime. Otherwise there is a noncube triple
+$h$ and every triple meets all entries by Proposition~\ref{prop:no-pair}.
+
+\emph{A single prime.} A main parameter that is a prime $s$ has $S=\log_n
+s>H_0>0.221$ and must divide $h$. A triple of distinct primes has every prime
+exponent below $0.5-2\beta$ by Lemma~\ref{lem:main-shapes}. Thus $h=p^2s$, with
+$P<(0.5-0.221)/2<\beta$. A parameter missing $s$ exists. It must contain $p$,
+hence has the form $p^2r$ by Lemma~\ref{lem:main-shapes}. But it misses the
+prime parameter $s$.
+
+\emph{Two coprime semiprimes.} Suppose $d,e$ are such a pair. Every prime in
+$h$ has exponent above $\beta$, since otherwise $h=p^2r$ with $P\Le\beta$ and
+both semiprimes would contain $r$. Each of $d,e$ meets $h$ in only one factor,
+since a product of two factors of $h$ has exponent below $0.5-\beta<\sigma_0$
+by Proposition~\ref{prop:semiprime-test}.
+
+Consequently $sde\mid G$ for some prime $s$ of $h$. This prime occurs with
+multiplicity one in some main parameter. Indeed if it occurs twice in $h$ then
+$h=s^2r$ and one of $d,e$ contains it exactly once. Put $z_0=\min(z,1/2)$. By
+Lemma~\ref{lem:factor-test} applied at multiplicity one,
+\begin{equation*}
+  S=\log_n s>(3.1-4z_0)/7.5 .
+\end{equation*}
+
+We have $z_0>0.4608$. For three distinct primes use the least factor in
+Lemma~\ref{lem:factor-test} to get $3.1<6.5z_0$. For $p^2r$ use $R\Le x-2P$ on
+the single factor to get $3.1<11.5z_0-15\beta$.
+
+Now Proposition~\ref{prop:semiprime-test} gives
+\begin{equation*}
+  z+S+\log_n e>
+  z_0+\frac{3.1-4z_0}{7.5}+
+  \min\Bigl\{0.390,\frac{3.1-2z_0}{5.75},\frac{3.1-3z_0}{4.5}\Bigr\}>1 .
+\end{equation*}
+
+Each affine expression exceeds one at $0.4608$ and $1/2$. But $se\mid t_C/d$,
+and comparison with $cd$ gives $ct_C/d\Le n$ by Lemma~\ref{lem:mixed-rows}.
+This is impossible.
+
+Thus the list intersects pairwise. It has gcd one, excluding all prime powers.
+The final bound follows from Proposition~\ref{prop:semiprime-test}.
+\end{proof}

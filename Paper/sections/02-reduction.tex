@@ -1,0 +1,410 @@
+\section{Reduction to split polynomials}\label{sec:reduction}
+
+We make the reduction before any squarefree decomposition.
+A primary factor can have zero derivative and still contributes exactly
+one dimension to the fixed algebra. The arithmetic needed to find that
+algebra also applies to the rings used for the root queries.
+
+\subsection{Arithmetic in a tower}
+
+% PP 1_arithmetic/1_model.md#1_arithmetic/1_model::def::tower
+\begin{definition}\label{def:tower}
+A \emph{monic tower} starts at $\mathbb F_p$ and adjoins a fixed
+number of variables successively, each modulo a monic polynomial of
+positive degree over the preceding algebra. The
+standard monomials with each exponent below the corresponding degree form a
+basis. Write $w$ for its size, the absolute dimension. There is no separability
+assumption.
+\end{definition}
+
+% PP 1_arithmetic/1_model.md#1_arithmetic/1_model::lem::arithmetic
+\begin{lemma}\label{lem:arithmetic}
+Multiplication, monic reduction of a product and unit inversion in a field
+presented by a monic tower cost $\widetilde O(wM)$ bits. Multiplication and
+monic reduction have the same bound with nilpotents. In either case a polynomial product or division by a monic polynomial costs
+$\widetilde O(hwM)$ bits for input lengths at most $h$. Over a field so
+presented the same estimate holds for division, extended gcd, evaluation at $h$
+points and interpolation at $h$ distinct points.
+\end{lemma}
+
+\begin{proof}
+\emph{Products.} Before reduction, each variable has fewer than twice as many
+coefficients as in the input. Pack the coefficient box by mixed radices, with
+room for the product degrees. For integer lifting use slots of
+$2M+O(\log(2hw))$ bits. Fast integer
+multiplication~\citep[Theorem~1.1]{HarveyHoeven} and unpacking cost $\widetilde
+O(hwM)$. Reduce the coefficients of the last variable in the preceding algebra
+before dividing by its monic equation. The reversed monic divisor has constant term one. Power series inversion by
+precision doubling therefore gives quasi-linear division at any length. Induction over the fixed number
+of levels proves the claim.
+
+\emph{Inverses.} At the bottom use the fast integer extended gcd
+algorithm~\citep[Sections~1.6.3 and 2.5]{BrentZimmermann}. At a field level use
+polynomial extended gcd.
+
+For the field algorithms, the half-gcd recursion, product trees and remainder
+trees give the stated length dependence~\citep[Chapters~9--11]{MCA}.
+\end{proof}
+
+% PP 1_arithmetic/1_model.md#1_arithmetic/1_model::lem::elimination
+\begin{lemma}\label{lem:elimination}
+Under Assumption~\ref{as:multiplication}, work over a field of
+characteristic $p$. Greedy independent columns in a prescribed order,
+supporting rows, the inverse
+of the resulting square minor, a kernel basis and the determinant in the square
+case cost $\widetilde O_\omega(v^\omega)$ field operations and zero tests in
+dimensions at most $v$.
+\end{lemma}
+
+\begin{proof}
+Process half the columns first. Use the chosen minor to eliminate their span
+from the remaining columns, then recurse on the residual rows. The next minor
+is a Schur complement. The block inverse formula and the product formula for
+the determinant, with the row and column signs, supply the updated data.
+
+At width $u$ the products cost $\widetilde O_\omega(vu^{\omega-1})$ by blocking
+rows. The cost at depth $j$ is $\widetilde O_\omega(v^\omega 2^{-j(\omega-2)})$
+up to rounding. Sum over $j$ using $\omega>2$. Each remaining column has a
+unique expression in the selected columns, found from the supporting rows. The
+corresponding relations form a kernel basis.
+\end{proof}
+
+\subsection{Substitution and Frobenius}
+
+In this section and the next, $\delta>0$ is arbitrary and fixed. Allow constants
+depending on $\delta$, the number of variables and the height of the tower.
+
+% PP 1_arithmetic/2_substitution.md#1_arithmetic/2_substitution::lem::grid
+\begin{lemma}\label{lem:grid}
+For $L\Ge2$ one can supply $L$ distinct elements of a field over $\mathbb F_p$
+of degree $O(\log L)$, in a power basis, in $\widetilde O(LM)$ bits.
+\end{lemma}
+
+\begin{proof}
+If $p\Ge L$, take consecutive residues. Otherwise $M=O(\log L)$. In odd
+characteristic find a nonsquare by enumerating the prime field. In a field of
+order $1\bmod 4$ the square root of a nonsquare generates a quadratic extension
+and has nonsquare norm, hence is again a nonsquare. If $p\equiv3\bmod4$, first
+adjoin $i$ with $i^2=-1$. Some $c+i$ has nonsquare norm $c^2+1$, since
+$(v-c)(v+c)=1$ has only $p-1$ solutions. Test all $c$.
+
+In characteristic two find an element $a$ of trace one by testing a basis. The
+trace polynomial has degree less than the field size and is nonzero. Adjoin a
+root of $X^2+X+a$, which has no root in the current field. In either
+characteristic double the degree until the field has at least $L$
+elements. After each doubling pass to the power basis of the new root. It
+generates the whole field since every proper subfield lies in the preceding
+field. Linear dependence of its powers gives its equation. All degrees are
+logarithmic, so ordinary linear algebra and
+enumeration of $L$ coefficient vectors fit the bound.
+\end{proof}
+
+% PP 1_arithmetic/2_substitution.md#1_arithmetic/2_substitution::lem::substitution
+\begin{lemma}\label{lem:substitution}
+Let $W$ bound both the coefficient box volume of a dense polynomial over
+$\mathbb F_p$ in a fixed number of variables and the absolute dimension of a
+target tower. Evaluation at given tower elements costs
+\begin{equation*}
+  \widetilde O_\delta(W^{1+\delta}M)\quad\text{bits}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{Digits.} Use the reduction to small grids of \citet{KedlayaUmans}. Take
+$W\Ge2$. Let $k$ bound both the number of input variables and the tower height.
+Choose a fixed integer $t>(k+4)/\delta$ and put $B=\lceil W^{1/t}\rceil$. For
+each input length $m$ replace an exponent by its $\lceil\log_B m\rceil$ digits.
+The resulting polynomial $A$ has individual degrees below $B$ in $s\Le t+k$
+variables. Its box has size at most $WB^k$. A constant requires no
+substitution. Compute the required powers of the arguments by squaring.
+
+\emph{A single interpolation.} Write $n_i$ for the tower degrees. Regard the
+reduced arguments as polynomials in the tower variables. Before quotient
+reduction their substitution in $A$ has degrees less than $sBn_i$ in those
+variables. Encode by mixed radices $sBn_i$, so the result is a univariate
+polynomial of length at most
+\begin{equation*}
+  L=\prod_i(sBn_i)=O_{k,t}(WB^k).
+\end{equation*}
+
+At $L$ points from Lemma~\ref{lem:grid} evaluate the encoded arguments,
+evaluate $A$ at the resulting tuples, and interpolate. The coefficients of the
+result lie in the prime field. Decode and reduce from the top of the tower,
+first reducing each coefficient in the lower algebra. By
+Lemma~\ref{lem:arithmetic} the univariate operations and the reductions cost
+$\widetilde O(LM)$. A tower of height zero needs only one scalar evaluation.
+
+\emph{Integer evaluation.} Lift coefficients and coordinates to nonnegative
+integers. For an auxiliary interpolation field use polynomials in its power
+basis variable of degree $O(\log L)$. A formal output has degree $O_{k,t}(B\log
+L)$ in that variable. Its coefficient bit lengths are at most
+\begin{equation*}
+  (sB+1)M+s\log_2 B+O_{k,t}\bigl(B\log\log(4L)\bigr),
+\end{equation*}
+by expanding at most $B^s$ products. Encode the variable by a power of two with
+a slot larger than this bound. The integer outputs have at most $\widetilde
+O_{k,t}(B^2 M)$ bits. Decoding and reduction recover the field values. For
+prime field coordinates the same bound applies directly.
+
+\emph{Two reductions.} Take consecutive primes whose product exceeds the output
+bound in magnitude. The prime number theorem and a sieve give at most
+$\widetilde O_{k,t}(B^2 M)$ primes of size at most $\widetilde O_{k,t}(B^2 M)$.
+Reduce all inputs by remainder trees. In each resulting problem the coordinates
+and coefficients have $O_{k,t}(\log(2WM))$ bits. Taking nonnegative
+representatives again, the new integer outputs have $\widetilde O_{k,t}(B)$
+bits. Thus a second reduction uses $\widetilde O_{k,t}(B)$ primes of size
+$\widetilde O_{k,t}(B)$.
+
+For each second prime $a$, evaluate on the whole grid $\mathbb F_a^s$. Apply
+Horner's rule on one axis at a time. Each such pass costs at most
+$O(sB\max(a,B)^s)$ field operations, since the other axes have length at most
+$\max(a,B)$. Retrieve the requested entries by their coordinates. As $s$ is
+fixed, this costs $\widetilde O_{k,t}(WB^{k+1})$ bits per grid, including the
+lookups.
+
+The inputs and requested values total $O_{k,t}(WB^k)$ entries. They occupy
+$\widetilde O_{k,t}(WB^{k+2}M)$ bits after the first reduction. The second uses
+at most $\widetilde O_{k,t}(WB^{k+3}M)$ bits over all first primes. Reduction
+and reconstruction by product trees cost quasi-linear time in these lengths.
+The total is
+\begin{equation*}
+  \widetilde O_{k,t}(WB^{k+4}M)=\widetilde O_\delta(W^{1+\delta}M).
+\end{equation*}
+
+The second reduction keeps the power of $M$ outside the grid size equal to one.
+\end{proof}
+
+% PP 1_arithmetic/2_substitution.md#1_arithmetic/2_substitution::lem::Frobenius
+\begin{lemma}\label{lem:Frobenius}
+For $j\Ge0$, raising one element to $p^j$ in absolute dimension $w$ costs
+\begin{equation*}
+  \widetilde O_\delta\bigl(w^{1+\delta}M^2\log(2+j)\bigr)\quad\text{bits}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Compute the $p$th powers of the tower generators by binary powering. The
+Frobenius endomorphism is determined by these images even in a nonreduced ring.
+Compose images by Lemma~\ref{lem:substitution}, doubling the iterate and
+accumulating the requested binary powers. Apply the resulting map to the given
+element. The case $j=0$ is the identity.
+\end{proof}
+
+% PP 1_arithmetic/2_substitution.md#1_arithmetic/2_substitution::lem::sums
+\begin{lemma}\label{lem:sums}
+For integers $v\Ge1$ and $a\Ge0$, put $Q=p^v$ and
+\begin{equation*}
+  S_a(Q)=\sum_{i<a} Q^i,\qquad H_a(Q)=\frac{S_a(Q)-a}{Q-1}=\sum_{i<a} S_i(Q),
+\end{equation*}
+where sums start at zero. At $Q=1$ use the polynomial given by the last sum.
+One can compute $x^{S_a(Q)}$, $x^{H_a(Q)}$ and $\sum_{i<a}x^{Q^i}$ within
+$\widetilde O_\delta(w^{1+\delta}M^2)$ bits for polynomially bounded $a,v$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:Frobenius} with the identities
+\begin{equation*}
+  S_{a+c}=S_a+Q^a S_c,\qquad H_{a+c}=H_a+cS_a+Q^a H_c.
+\end{equation*}
+
+Starting at $S_0=H_0=0$, $S_1=1$, $H_1=0$, double and append one digit as
+needed. For the additive sum replace products by sums in the first identity.
+Power zero means the multiplicative identity even at zero.
+\end{proof}
+
+\subsection{The fixed algebra and multiplicities}
+
+Work over the given field $F$. The fixed algebra separates primary factors
+before any multiplicities are removed.
+
+% PP 1_arithmetic/3_reduction.md#1_arithmetic/3_reduction::def::query
+\begin{definition}\label{def:query}
+A \emph{split query} of size $n\Ge1$ asks for all the roots of a monic
+squarefree polynomial
+of degree $n$ which splits over $F$. A proper split returns any nonconstant
+proper factor.
+\end{definition}
+
+% PP 1_arithmetic/3_reduction.md#1_arithmetic/3_reduction::lem::queries
+\begin{lemma}\label{lem:queries}
+If $g$ has $s>0$ distinct monic irreducible factors, complete factorization
+reduces to queries of size at most $s$ and total size at most $2(s-1)$. A
+constant needs no queries. For any fixed $\delta>0$ the remaining bit cost is
+\begin{equation*}
+  \widetilde O_\delta\bigl(d^4 eM+(de)^{1+\delta}M^2\bigr)\quad\text{bits}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{Fixed space.} Record the leading coefficient and divide it out. A
+constant is finished. Write $G$ for the monic polynomial. In $F[X]/(G)$ form
+the matrix of $z\mapsto z^q$ by computing $X^q$ once by
+Lemma~\ref{lem:Frobenius} and then its consecutive powers by
+Lemma~\ref{lem:arithmetic}. Find a basis of the fixed space by ordinary
+elimination. On each local factor $F[X]/(P^a)$ a fixed element reduces modulo
+$P$ to a scalar in $F$. Its difference from that scalar is both nilpotent and
+fixed, hence zero. The Chinese remainder theorem identifies the fixed algebra
+with one copy of $F$ per distinct $P$.
+
+\emph{Partition.} At a current product $H$ of primary factors reduce the
+original basis modulo $H$. The images still span all tuples of scalars on those
+factors. If all images are constant there is exactly one primary factor.
+Otherwise choose a nonconstant image $z$. Find the first linear dependence of
+$1,z,z^2,\ldots$ by incremental elimination. The monic relation of least degree
+is the product of $T-c$ over the distinct coordinate values $c$. Query this
+split polynomial. For each returned $c$, the polynomial $\gcd(H,z-c)$ is
+precisely the product of the full primary factors carrying $c$, because the
+other differences are units there.
+
+The leaves correspond to the $s$ primary factors. The outdegree $n$ at each
+internal node equals its query size, so $2\Le n\Le s$. Counting edges for $I$
+internal nodes gives
+\begin{equation}\label{eq:arity}
+  \sum n=s-1+I,\qquad I\Le s-1,\qquad \sum n\Le2(s-1).
+\end{equation}
+
+Count repeated calls separately. There are at most $2d$ nodes. Reductions of
+the old basis, powers, gcds and elimination at a node take $\widetilde O(d^3)$
+field operations.
+
+\emph{Leaves.} For $H=P^a$ find the largest $p^j$ dividing every positive
+exponent with nonzero coefficient. Write $a=p^v m$ with
+$p\nmid m$. If $Q$ is obtained by raising the coefficients of $P$ to $p^v$,
+then
+\begin{equation*}
+  H(X)=B(X^{p^v}),\qquad B=Q^m,\qquad \gcd(B,B')=Q^{m-1}.
+\end{equation*}
+
+Indeed $Q$ is separable and $m$ is nonzero in $F$. Hence $B'\ne0$, which forces
+$j=v$. Contract the exponents of $H$ by $p^j$ to get $B$ and take
+$B/\gcd(B,B')=Q$.
+
+Apply the $p^h$ power to its coefficients, where $0\Le h<e$ and
+$h+j\equiv0\bmod e$, and return $\deg H/\deg P$ as multiplicity. There are
+$O(d)$ coefficients over all leaves. Their cost by Lemma~\ref{lem:Frobenius}
+and that of the initial power fit the second term.
+\end{proof}
+
+% PP 1_arithmetic/3_reduction.md#1_arithmetic/3_reduction::lem::enumeration
+\begin{lemma}\label{lem:enumeration}
+For any fixed $C\Ge1$, if $q\Le Cd^3$, all queries in Lemma~\ref{lem:queries}
+can be answered in $\widetilde O(d^4 eM)$ bits.
+\end{lemma}
+
+\begin{proof}
+A constant needs no work here. Otherwise enumerate all coefficient tuples in
+the power basis of $F$. Starting the Horner accumulator at zero costs $n+1$
+steps per point for a degree $n$ query. With $s$ leaves and $I$ internal nodes
+as in Lemma~\ref{lem:queries}, the total number of steps is
+\begin{equation*}
+  q\sum(n+1)=q(s-1+2I)\Le3q(s-1)\Le3Cd^4.
+\end{equation*}
+
+Each step costs $\widetilde O(eM)$ bits by Lemma~\ref{lem:arithmetic}, which
+also covers generating the next tuple and testing the answer.
+\end{proof}
+
+\subsection{Computation with unknown roots}
+
+A calculation with roots of a split polynomial has one component for each root.
+The coefficients of a polynomial in the next variable may already depend on
+earlier roots.
+
+% PP 1_arithmetic/4_products.md#1_arithmetic/4_products::def::family
+\begin{definition}\label{def:family}
+A \emph{family} starts with a field $K$ given by a monic tower over $F$.
+Adjoin a fixed number of variables successively. Each defining polynomial
+is monic, has the same positive degree in every preceding component and
+splits into distinct linear factors over $K$ there. Each variable ranges over
+its roots over the preceding tuple. The
+product of the degrees of these variables is the width. Each component is $K$.
+\end{definition}
+
+% PP 1_arithmetic/4_products.md#1_arithmetic/4_products::lem::tests
+\begin{lemma}\label{lem:tests}
+A field calculation whose branches use zero tests can be run over a family
+until completion or the first disagreement in any zero test, including tests
+internal to gcd and inversion. For absolute dimension $w$ each scalar operation
+or test costs $\widetilde O(wM)$ bits. An interruption returns a proper split
+of a defining polynomial over the shorter family.
+\end{lemma}
+
+\begin{proof}
+Products use Lemma~\ref{lem:arithmetic}. At the last variable take the monic
+gcd of the tested element with the defining polynomial. Execute the field gcd
+algorithm over the shorter family, stopping on any disagreement there. A full
+gcd means zero everywhere, a constant gcd gives an inverse by the extended
+algorithm, and an intermediate degree gives a proper split. All surviving
+branches have the same leading positions and the same degree bounds. At a field
+level the unit tests are ordinary field tests. By induction each level costs
+its degree times the shorter cost up to logarithms. The height is bounded.
+
+An identically zero element may also be recognized by its array of
+coefficients.
+\end{proof}
+
+% PP 1_arithmetic/4_products.md#1_arithmetic/4_products::lem::masks
+\begin{lemma}\label{lem:masks}
+Let $A$ represent the preceding variables and let $P\in A[T]$ define the last
+variable, of degree $n$. A test $v=0$ modulo $P$ can return its indicator,
+viewed as an idempotent modulo $P$, and its integer count in each preceding
+component. A split of a preceding variable is an allowed outcome at any
+internal test, even for equal final counts. Unequal counts force such a split.
+The cost is $\widetilde O(wM)$ bits with $w$ the full dimension. The same
+applies to computing the product over the last coordinate of any given values,
+allowing a split in a preceding variable.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:tests} for scalar operations over $A$. Compute
+$D=\gcd(P,v)$, the count being $\deg D$. Solve the two congruences for the
+indicator, equal to one modulo $D$ and zero modulo $P/D$. Conversely the
+selected factor of an indicator $E$ is $\gcd(P,1-E)$. The product of values is
+the resultant of the monic $P$ and the element, found by the fast Euclidean
+algorithm with leading factors and signs~\citep[Chapters~9--11]{MCA}.
+\end{proof}
+
+% PP 1_arithmetic/4_products.md#1_arithmetic/4_products::lem::trace_one
+\begin{lemma}\label{lem:trace-one}
+The element $c=Z^{e-1}/b'(Z)$ of $F$ has absolute trace one.
+\end{lemma}
+
+\begin{proof}
+Lagrange interpolation of $T^{e-1}$ at the roots of $b$ gives the assertion on
+comparing leading coefficients. The roots are the Frobenius conjugates of $Z$.
+\end{proof}
+
+% PP 1_arithmetic/4_products.md#1_arithmetic/4_products::lem::characteristic
+\begin{lemma}\label{lem:characteristic}
+For a query of size $n$ with $p\mid n$ one can find a proper split, also over a
+preceding family of copies of $F$, within
+\begin{equation*}
+  \widetilde O_\delta\bigl(w^{1+\delta}M^2+n w M\bigr)\quad\text{bits},
+\end{equation*}
+where $w$ includes the query variable. A split of a preceding variable is an
+allowed outcome.
+\end{lemma}
+
+\begin{proof}
+With $P$ the query polynomial, form $cT^{n-1}/P'(T)$ modulo $P$, with $c$ from
+Lemma~\ref{lem:trace-one}. The sum over the roots equals $c$ by the same
+interpolation identity. Apply the absolute trace coordinatewise by
+Lemma~\ref{lem:sums}. These prime field values sum to one and therefore cannot
+all agree, since $p\mid n$. Test the $p\Le n$ residues by
+Lemma~\ref{lem:masks}.
+\end{proof}
+
+% PP 1_arithmetic/4_products.md#1_arithmetic/4_products::lem::extension
+\begin{lemma}\label{lem:extension}
+One may extend $K$ by an explicitly given field extension in a family. A monic
+factor selected over this field of a polynomial originally split over $K$ has
+coefficients in the original algebra, provided it is selected separately in
+each original component.
+\end{lemma}
+
+\begin{proof}
+Extending the field commutes with finite products. In each component a monic
+factor is the product over a subset of the old linear factors. Its coefficients
+lie in $K$. In the standard monomial basis, read the constant coordinate of the
+added field variables.
+\end{proof}

@@ -1,0 +1,842 @@
+\section{Intersecting lists and transfer of divisibility}\label{sec:transfer}
+
+If a main parameter has three or more prime factors, the main list
+is intersecting by Proposition~\ref{prop:intersecting}. For each prime in its
+least common multiple, some entry omits that prime since the list
+has gcd one. We use the resulting
+short lists to extend the divisibility conditions from a chosen
+partner to other sets of the same index.
+
+\subsection{Intersecting lists containing a triple}
+
+We now assume the case of Proposition~\ref{prop:intersecting} with at least
+three factors in some main parameter. As in Definition~\ref{def:three-lists},
+$G$ is the least common multiple of the main parameters, and $t_C,t_D$ are the
+two tracked partner degrees. All factor counts include multiplicities.
+
+% PP 18_intersection/1_data.md#18_intersection/1_data::def::intersection
+\begin{definition}\label{def:intersection}
+The entries meet pairwise and have gcd one. A parameter has two, three or four
+factors, and at least one parameter has three or more. Each parameter has at
+least two distinct prime divisors. Each semiprime has
+logarithm greater than $\sigma=42/115$. The only possible
+four-factor parameter is $p^3r$ with distinct primes. We call a parameter with
+three factors a \emph{triple} in this calculation.
+
+Write
+\begin{equation*}
+  b_1(x)=\frac{2.6-3x}{7.5},\qquad b_2(x)=\frac{2.6-3x}{8.5}.
+\end{equation*}
+
+If a prime occurs with multiplicity one or two in an entry then its logarithm
+exceeds $b_1(x)\Ge\beta$ or $b_2(x)\Ge\alpha$, respectively, by
+Lemma~\ref{lem:factor-test}. Every triple has logarithm above $0.4309$, since
+as in Lemma~\ref{lem:exact-pair} the least of its increments $(6.5+j)l$ is at
+most $(255/94)H$, and $(1+255/94)H>1.6$.
+\end{definition}
+
+% PP 18_intersection/1_data.md#18_intersection/1_data::def::transfer_data
+\begin{definition}\label{def:transfer-data}
+Put $U=U_C$. We will obtain the following conditions.
+\begin{enumerate}
+\item We have $x>0.472$. The list contains a triple $h_*$, and $G$ has at least
+four factors.
+\item The tracked degree $t_C$ has at least five factors and $U>0.805$. For
+every prime $\ell\mid t_C$ with $l=\log_n\ell$,
+\begin{equation*}
+  l>0.1157,\qquad x+U-l>1 .
+\end{equation*}
+
+\item If $t_C$ has just five factors, either any two distinct primes in $t_C$
+have product at most $a$, or every prime $\ell$ in it has multiplicity $j\Le2$
+and satisfies
+\begin{equation*}
+  2U+(6.5+j)l>3.1 .
+\end{equation*}
+
+\end{enumerate}
+We will normally also obtain a main parameter $\bar h$ for which
+\begin{equation*}
+  3x+2\log_n(G/\bar h)>2.01 .
+\end{equation*}
+
+In the exception the main list has exactly four distinct parameter values, all
+triples, with multiplicities allowed.
+\end{definition}
+
+% PP 18_intersection/1_data.md#18_intersection/1_data::lem::full_test
+\begin{lemma}\label{lem:full-test}
+At $C$ we can impose $2U_C+(6.5+j)l>3.1$ for every $\ell^j\parallel t_C$. We
+can use the same test at $D$ on any class of returns where the tracked row at
+$D$ changes only a power of $\log n$ times.
+\end{lemma}
+
+\begin{proof}
+Use part 1 of Lemma~\ref{lem:factors}. Width and repetitions together have
+exponent at most one by Lemma~\ref{lem:tracking} or the stated condition. For
+$l\Ge0.04$ the second cost saves at least $4.5(0.04)$ from the first. If
+$l<0.04$, then $\ell$ does not divide $G$ by Lemma~\ref{lem:main-shapes}. Thus
+$jl\Le1-\Lambda$, and the second cost is at most $3+0.08+1-\Lambda<4$ since
+$\Lambda>H_0\Ge2.1/9.5$.
+\end{proof}
+
+\subsection{Two lists with a repeated prime}
+
+Assume Definition~\ref{def:intersection} and apply Lemma~\ref{lem:full-test} at
+$C$. The following two shapes each give a parameter with a sufficiently large
+quotient in $G$.
+
+% PP 18_intersection/2_repeated.md#18_intersection/2_repeated::lem::fourth_list
+\begin{lemma}\label{lem:fourth-list}
+If there is a main entry $p^3r$, the three conditions in
+Definition~\ref{def:transfer-data} and the inequality for $\bar h$ all hold.
+\end{lemma}
+
+\begin{proof}
+\emph{The entries.} By Lemma~\ref{lem:main-shapes} and
+Lemma~\ref{lem:factor-test},
+\begin{equation*}
+  0.1157<1.1/9.5<P<(0.5-\beta)/3<0.118,\qquad x>0.494 .
+\end{equation*}
+
+Every entry containing $p$ has form $p^3s$ by Lemma~\ref{lem:fourth-factor}.
+Take one missing $r$. Then $r,s$ have logarithms in $(\beta,0.153)$.
+
+Each entry missing $p$ contains $r,s$ by pairwise intersection. Two factors
+would be too small since $0.306<\sigma$. Four factors would require a tripled
+prime with logarithm below $0.118$, impossible with $r,s$. Thus every such
+entry is a triple. Choose one for $h_*$. Each $p^3v$ has $v\mid h_*$ since it
+meets $h_*$. In particular all prime factors of $G$ have logarithm above
+$0.1157$ and below $0.207$, since $0.5-2\beta<0.207$ bounds the third factor in
+a triple containing $r,s$.
+
+\emph{The row.} We have $p^3 h_*\mid G$, so $G$ has at least six factors. Take
+$\bar h=h_*$. The last inequality of Definition~\ref{def:transfer-data} follows
+from $3x+6P>2.01$.
+
+Comparison with $ch_*$ gives
+\begin{equation*}
+  U-\Lambda\Le1-x-3P<0.159 .
+\end{equation*}
+
+Thus $p$ has multiplicity at most four in $t_C$. By Lemma~\ref{lem:full-test},
+$2U+10.5P>3.1$, giving $U>0.930$. Any prime factor outside $G$ has $jl<0.159$
+and $(6.5+j)l>1.1$, so $j=1$ and $l>\beta$. This proves all three conditions.
+\end{proof}
+
+% PP 18_intersection/2_repeated.md#18_intersection/2_repeated::lem::three_entries
+\begin{lemma}\label{lem:three-entries}
+If $p^2r,p^2s,rs$ all occur, with $p,r,s$ distinct, then
+Definition~\ref{def:transfer-data} holds including the inequality for $\bar h$.
+\end{lemma}
+
+\begin{proof}
+Let $T=R+S$. Then $T>\sigma$, $T\Le2x-4P$, so $b_2(x)<P<(1-\sigma)/4<0.159$.
+Comparing $t_C$ with $crs$ gives
+\begin{equation*}
+  U\Le1-z+T\Le1+x-4P,\qquad
+  U-3P-T\Le1-x-3P<0.5-3\alpha<0.112 .
+\end{equation*}
+
+For the penultimate inequality maximize $1-x-3b_2(x)$ at $x=1/2$.
+
+Since $p^2rs\mid t_C$, the multiplicity of $p$ is at least two. It cannot equal
+two since $2U+8.5P\Le2+2x+0.5P<3.1$, contrary to Lemma~\ref{lem:full-test}. The
+quotient by $p^3rs$ has logarithm below $0.112$, hence is coprime to $p^3rs$.
+Any prime factor of a nontrivial quotient would violate
+Lemma~\ref{lem:full-test}, since $7.5(0.112)<1.1$.
+
+Thus $t_C=p^3rs$ and $U\Le2x-P$. Lemma~\ref{lem:full-test} on $p$
+gives $4x+7.5P>3.1$, so $P>\beta$. Hence
+\begin{equation*}
+  x>2\beta+\sigma/2>0.4759,\qquad U>3\beta+\sigma>0.805,\qquad
+  R,S\Le x-2P<0.207 .
+\end{equation*}
+
+This proves the three conditions with $h_*=p^2r$. With $\bar h=rs$ we also have
+$3x+2\log_n(G/\bar h)\Ge3x+4P>2.01$.
+\end{proof}
+
+\subsection{The remaining intersecting lists}
+
+Assume Definition~\ref{def:intersection}, with neither the entry in
+Lemma~\ref{lem:fourth-list} nor the three entries of
+Lemma~\ref{lem:three-entries}. All parameters now have either two or three
+factors.
+
+% PP 18_intersection/3_cases.md#18_intersection/3_cases::lem::three_cases
+\begin{lemma}\label{lem:three-cases}
+We have $x>26/55>0.472$. There are three cases.
+\begin{enumerate}
+\item \emph{At least five factors of $G$.} There is a triple $h_*$ with
+$\log_n(G/h_*)>2b_1(x)$.
+\item \emph{Four factors of $G$ and a semiprime $h'$.} Every factor of $G$ has
+logarithm above $b_1(x)$. For any triple $h_*$, $G=h_*s$ with $s$ a prime not
+dividing $h_*$. The semiprime contains $s$ and one prime of $h_*$.
+\item \emph{Four factors of $G$ and no semiprime.} The factors are distinct
+primes and all four triple divisors occur.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A triple of distinct primes has all three logarithms above $b_1(x)$. Otherwise
+all supports are two-element sets. A pairwise intersecting family of pairs with
+empty total intersection consists of the three edges of a triangle. Indeed two
+edges sharing a vertex force the third edge to avoid that vertex, and no other
+pair meets all three.
+
+If some prime $p$ in that triangle never occurs singly, the entries on its two
+edges are $p^2r,p^2s$. The opposite edge cannot carry $rs$ by assumption, so it
+carries $r^2s$ or $rs^2$. Both primes occur singly elsewhere. Thus in every
+case there is a triple with all logarithms above $b_1(x)$. It gives $x>3b_1(x)$
+and hence $x>26/55$.
+
+\textup{(1)} \emph{At least five factors.} If $P\Le b_1(x)$ for some prime $p$
+of $G$, take $h_*=p^2r$. An entry with three distinct primes avoids $p$,
+contains $r$, and contributes two further factors with logarithms above
+$b_1(x)$. If no such entry exists, the opposite edge of the triangle gives two
+such further factors beyond $h_*$ by the preceding triangle argument. This
+proves case 1 when there is such a $p$, and rules it out in the four-factor
+cases. If all logarithms exceed $b_1(x)$, the bound in case 1 holds for any
+triple.
+
+\textup{(2)} \emph{Four factors with a semiprime.} In the remaining cases all
+prime logarithms exceed $b_1(x)\Ge\beta$. Any
+two-factor divisor of a triple $h_*$ has logarithm below
+$0.5-\beta<\sigma$, so cannot be a semiprime entry. If $G=h_*$, all entries
+would equal $h_*$, contrary to the gcd condition. Thus $G$ has at least
+four factors. With four, any semiprime entry must contain the prime
+$G/h_*$, which is new since the semiprime is squarefree.
+
+\textup{(3)} \emph{Four triple divisors.} Any repeated prime in $G$ would occur
+in all triple divisors. With four distinct primes, omitting one of the four
+triple divisors would also leave a common prime.
+\end{proof}
+
+% PP 18_intersection/3_cases.md#18_intersection/3_cases::lem::first_two
+\begin{lemma}\label{lem:first-two}
+Cases 1 and 2 of Lemma~\ref{lem:three-cases} give
+Definition~\ref{def:transfer-data} including the inequality for $\bar h$.
+\end{lemma}
+
+\begin{proof}
+Use $\bar h=h_*$ in case 1 and $\bar h=h'$ in case 2. In both,
+\begin{equation*}
+  3x+2\log_n(G/\bar h)>3x+4b_1(x)>2.01,
+\end{equation*}
+by $x>26/55$. Apply Lemma~\ref{lem:full-test} throughout.
+
+\emph{At least five factors.} Here $\Lambda>0.4309+2\beta>0.724$. Thus
+$U-\Lambda<0.276$. An outside prime of multiplicity $j$ in $t_C$ has
+$(6.5+j)l>1.1$ and $jl<0.276$, giving $j\Le2$ and $l>\alpha$. An inside prime
+occurs at most twice in $G$, and $0.276<3\alpha$, so its multiplicity in $t_C$
+is at most four.
+
+With at least six factors take the smallest in Lemma~\ref{lem:full-test} to get
+$U>3.1/(2+10.5/6)>0.826$. With only five we have $t_C=G$. The least factor of
+$h_*$ has logarithm at most $1/6$ and multiplicity at most two. Thus
+$U>(3.1-8.5/6)/2>0.841$.
+
+For $\ell\mid h_*$ we have $U-l>2\alpha+2\beta$. For other primes $\ell\mid
+t_C$, $U-l>0.4309+\alpha$ since $G/h_*$ contains at least two factors. These
+give the remaining bound $x+U-l>1$.
+
+\emph{Four factors with a semiprime.} Write $t_C=Gv$, $V=\log_n v$. Compare
+with $ch'$ in Lemma~\ref{lem:mixed-rows} to get
+\begin{equation*}
+  V\Le1-z-\log_n(G/h')<1-x-2b_1(x)<0.213 .
+\end{equation*}
+
+For composite $v$ the least prime has logarithm below $\beta$, hence occurs
+only in $v$. Its increment is at most $4.25V<1.1$, contradicting
+Lemma~\ref{lem:full-test}. A prime $v$ must have $V>\beta$ by the same test
+since every factor of $G$ has logarithm above $\beta$.
+
+If $v=1$, then $\Lambda<2x-\beta$ by the overlap of $h_*,h'$. Cut $t_C$ on the
+least prime of $h_*$ by part 2 of Lemma~\ref{lem:factors}, of multiplicity at
+most two. Including Lemma~\ref{lem:tracking}, the ordinary bound is
+\begin{equation*}
+  1+\max\{2(0.854)+7.5/6,3(0.854)+3/6\}<4.1 .
+\end{equation*}
+
+The second bound is at most $1+2(0.854)+3/6<4$.
+
+Thus $t_C$ has exactly five factors and $U>\sigma+3\beta>0.805$, $U-l>4\beta$.
+A factor of multiplicity three requires $h_*=p^2r$, $G=p^2rs$, $v=p$. An entry
+missing $p$ must be $rs$. An entry missing $r$ is $ps$ since $p^2s$ is excluded
+by the assumption on Lemma~\ref{lem:three-entries}. Thus all three pairwise
+products are below $a$. In the other cases all multiplicities are at most two.
+\end{proof}
+
+\subsection{Products omitting one prime}
+
+The last case of Lemma~\ref{lem:three-cases} has four distinct primes. We give
+the count of changes for either three or four primes since we will use both.
+
+% PP 18_intersection/4_complements.md#18_intersection/4_complements::def::complements
+\begin{definition}\label{def:complements}
+Suppose $G=p_1\cdots p_d$ for increasing primes, $d=3$ or $4$, and the distinct
+main entries are precisely
+\begin{equation*}
+  h_i=G/p_i,\qquad 1\Le i\Le d.
+\end{equation*}
+
+Write $P_i=\log_n p_i$. Assume $P_i>\beta$, $\log_n h_i>\sigma$ and
+$y+\Lambda>1$.
+\end{definition}
+
+% PP 18_intersection/4_complements.md#18_intersection/4_complements::lem::complement_count
+\begin{lemma}\label{lem:complement-count}
+Over returns of this kind with fixed $d$, main colors change only $O(\log^2 n)$
+times. Each tracked row changes only $O(\log^3 n)$ times.
+\end{lemma}
+
+\begin{proof}
+On two such returns, each old parameter is a sum of new ones, with all
+coefficients below $n^{0.5-\sigma}<n^\beta$. Also $P_i<x-\beta<\sigma$ since
+$d\Ge3$.
+
+\textup{(1)} \emph{Two common values.} Their least common multiple is $G$ on
+both returns. Hence the lists of distinct values coincide. Reducing the
+expression of each old parameter modulo each prime forces all coefficients
+except the one on that value to vanish. Thus nothing has split.
+\textup{(2)} \emph{No common value.} The minimum decreases at least by half,
+using the descendants of an old minimum.
+\textup{(3)} \emph{One common value.} Write it as $h_0=r_1\cdots r_{d-1}$, with
+$v,v'$ the old and new omitted primes. In the new expression for $v h_0/r_i$
+reduce modulo $r_j$ for $j\ne i$. Only $h_0$ and $v'h_0/r_i$ can occur. Hence
+\begin{equation*}
+  v=A_i r_i+B_i v',\qquad B_i\Ge1 .
+\end{equation*}
+
+Positivity uses primality of $v$. If every $B_i=1$, then $h_0\mid v-v'$
+although $v,v'<h_0$. Otherwise $v'\Le v/2$, halving $G$.
+
+The minimum never increases. Between its halvings, step 3 can apply only
+$O(\log n)$ times since $G\Le n$. With main colors unchanged and $qG>n$, each
+tracked row changes by halvings as in Lemma~\ref{lem:tracking}.
+\end{proof}
+
+% PP 18_intersection/4_complements.md#18_intersection/4_complements::lem::four_complements
+\begin{lemma}\label{lem:four-complements}
+Case 3 of Lemma~\ref{lem:three-cases} satisfies
+Definition~\ref{def:complements} with $d=4$. We may impose
+Definition~\ref{def:transfer-data} and, on both tracked rows,
+\begin{equation*}
+  \begin{gathered}
+  0.6095<\Lambda<4x/3,\qquad
+  \beta<P_i<x-2\beta,\qquad U_F>0.8875,\qquad U_F-\Lambda<0.370 .
+  \end{gathered}
+\end{equation*}
+
+Each prime of $t_F$ outside $G$ has multiplicity $j\Le3$. If $j=1$, its
+logarithm $l$ exceeds $\beta$. If $j=2$ then $l>0.1413$, and if $j=3$ then
+$0.1157<l<0.124$.
+\end{lemma}
+
+\begin{proof}
+\emph{Four parameters.} Apply Lemma~\ref{lem:factor-test} to the least factor
+of each $h_i$ to obtain $\log_n h_i>(2.6-2x)/3.5$. Thus
+\begin{equation*}
+  4x/3>\Lambda=\frac13\sum_i\log_n h_i>(8/21)(2.6-2x)\Ge12.8/21>0.6095 .
+\end{equation*}
+
+All factors occur singly, giving the bounds on $P_i$. We have $y+\Lambda>1$ by
+Lemma~\ref{lem:three-cases}, so Lemma~\ref{lem:complement-count} applies.
+
+\emph{The remaining quotient.} Compare with $qh_4$ at either end. Then
+\begin{equation*}
+  R=U_F-\Lambda\Le1-Z-P_4\Le1-x-\Lambda/4<0.370,
+\end{equation*}
+using the preceding linear lower bound on $\Lambda$ and $x>26/55$. Since
+$R<3\beta$, at least two of the original primes still occur singly. The smaller
+of these has exponent at most $P_3<(0.5-\beta)/2$, since $p_2p_3p_4<a$. Hence
+Lemma~\ref{lem:full-test} gives $2U_F>3.1-7.5(0.5-\beta)/2=1.775$.
+
+\emph{Extra primes.} By Lemma~\ref{lem:full-test} an extra prime has
+$(6.5+j)l>1.1$ and $jl\Le R$, excluding $j\Ge4$ since $2.625(0.370)<1.1$. For
+$j=1,2,3$ we have respectively $l>\beta,\alpha,1.1/9.5$. For $j=2,3$ the
+quotient $t_F/G$ equals $\ell^j$, as $R-2\alpha<0.112$ leaves no room for
+another factor. With $j=2$ the test gives $12.5l>3.1-2\Lambda>3.1-4/3$. For
+$j=3$ use $l\Le R/3$.
+
+Every $t_F$ has at least five factors since $U_F>\Lambda$. For five, all
+multiplicities are at most two. We have $x+U_F-l>1$ since external primes leave
+at least $\Lambda$ and the original ones have $P_i<0.207$. This proves the
+three conditions.
+\end{proof}
+
+% PP 18_intersection/4_complements.md#18_intersection/4_complements::prop::transfer_ready
+\begin{proposition}\label{prop:transfer-ready}
+Within the local budget the three conditions of
+Definition~\ref{def:transfer-data} hold. Either the final inequality there
+holds for some $\bar h$, or we have the full conclusion of
+Lemma~\ref{lem:four-complements}.
+\end{proposition}
+
+\begin{proof}
+Run Lemma~\ref{lem:full-test} at $C$. Apply Lemma~\ref{lem:fourth-list} and
+Lemma~\ref{lem:three-entries} when possible. Otherwise use
+Lemma~\ref{lem:three-cases}, followed by Lemma~\ref{lem:first-two} or
+Lemma~\ref{lem:four-complements}. The latter case uses
+Lemma~\ref{lem:full-test} also at $D$, justified separately by
+Lemma~\ref{lem:complement-count}. Each repetition estimate holds on its own
+subsequence of returns.
+\end{proof}
+
+\subsection{From a tracked degree to all target sets}
+
+Restore Proposition~\ref{prop:transfer-ready}. In particular $U=\log_n
+t_C>0.805$, $x>0.472$, and $t_C$ has at least five prime factors. We first
+control the list from $C$ to $E$, then use it at $E$.
+
+% PP 19_transfer/1_comparisons.md#19_transfer/1_comparisons::def::targets
+\begin{definition}\label{def:targets}
+In this and later cases use the following cells. At each source $F=C,D,E$ of
+index $q$ use a list of parameters $w=n^W$ in a mixed cell at $F$, with degree
+$qw$ there. Write $K$ for its least common multiple. Examine nonmultiples
+$t=n^B$ of degree greater than one in the indicated cells.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Source & Mixed pair giving $w$ & $K$ & Target sets for $t$ \\
+\midrule
+$C,D$ & $C,D$ & $G$ & All of the source index, including the source \\
+$E$ & $C,E$ & $G_b$ & $E$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The diagonal and matchings are excluded. The bounds $t>\sqrt n$ throughout and
+$B>\kappa$ at $E$ are from Lemma~\ref{lem:short-rows}.
+\end{definition}
+
+% PP 19_transfer/1_comparisons.md#19_transfer/1_comparisons::lem::target_list
+\begin{lemma}\label{lem:target-list}
+At each of the three sources we can require
+\begin{equation*}
+  w\mid t_C,\qquad U+z-1\Le W\Le 1/2,\qquad
+  \ell\parallel w\ \Longrightarrow\ \log_n\ell>\beta .
+\end{equation*}
+
+Every entry has at least two prime factors. Thus $K$ has at least three prime
+factors.
+\end{lemma}
+
+\begin{proof}
+For the main list use Proposition~\ref{prop:divides},
+Lemma~\ref{lem:factor-test} and comparison with the tracked row at $C$. For the
+list between $C,E$, use Lemma~\ref{lem:other-rows} at $C$ with $J=y$. Here
+$cG>n$ since $G$ contains a triple with logarithm above $0.4309$ by
+Definition~\ref{def:intersection} and at least one other factor with logarithm
+above $0.1157$. We have $V_0\Le(1-U)/2<0.098$.
+
+In this second list cut $cw$ on a single factor $\ell$ of logarithm
+$l\Le\beta$. With the count $y-W+\delta$ in Lemma~\ref{lem:tracking} the
+ordinary bound is
+\begin{equation*}
+  x+2y+2z+\delta+W+7.5l\Le3+7.5\beta=4.1 .
+\end{equation*}
+
+The second cost replaces $7.5$ by three. Each entry is greater than one by the
+lower bound on $W$, and cannot be a prime by $x+U-l>1$ in
+Definition~\ref{def:transfer-data}. If $K$ had only two factors every entry
+would equal $K$, contrary to the gcd of the list.
+\end{proof}
+
+% PP 19_transfer/1_comparisons.md#19_transfer/1_comparisons::lem::target_size
+\begin{lemma}\label{lem:target-size}
+The examined degrees have at least three prime factors and are not prime
+powers.
+\end{lemma}
+
+\begin{proof}
+Each $t$ shares a prime with each $w$ since the gcd with $qw$ is the gcd with
+$w$, and $t\cdot qw>n$ by Lemma~\ref{lem:short-rows}. Use
+Lemma~\ref{lem:mixed-rows} and the gcd of the list to exclude a prime power.
+For any comparison write $g=\gcd(t,w)$, $V=\log_n(w/g)$. Then
+\begin{equation*}
+  B\Le1-\log_n q+W-2V .
+\end{equation*}
+
+\emph{At $C,D$.} Take the triple $h_*$ in Definition~\ref{def:transfer-data}.
+All its factors have logarithms above $\alpha$. If $g$ for this entry contained
+at most one factor, then $B\Le1-4\alpha<1/2$ since $W\Le x$. Thus $t$ contains
+at least two factors from the triple. If it had only two, $B\Le x-\alpha$, also
+impossible.
+
+\emph{At $E$.} Suppose $t$ has just two factors. Both occur among the $w$ by
+the gcd condition, so $t\mid t_C$ by Lemma~\ref{lem:target-list}. If $t_C$ has
+at least six factors,
+\begin{equation*}
+  B<1-4(0.1157)<\kappa .
+\end{equation*}
+
+If $t_C$ has five, the first option in part 3 of
+Definition~\ref{def:transfer-data} is also impossible since $t>a$.
+
+In the remaining case $t$ shares a factor with $h_*$. Otherwise $t\mid
+t_C/h_*$, giving $ct\Le n$ by comparison with $ch_*$ at $C$, contrary to
+$z+\kappa>1$. Let the shared factor have logarithm $A$. Take a $w$ in the list
+of sum $b$ missing the other factor of $t$. Thus $\log_n g=A$, and by
+Lemma~\ref{lem:target-list},
+\begin{equation*}
+  B\Le1-x-W+2A\Le2-2x-U+2A .
+\end{equation*}
+
+Of the two remaining factors in $h_*$ take the smaller logarithm $P\Le1/4$, so
+$2P\Le x-A$. Its multiplicity in $t_C$ is at most two. Hence $2U+8.5P>3.1$ by
+Definition~\ref{def:transfer-data}. Thus
+\begin{equation*}
+  U+4P>1.55-0.25P\Ge1.4875,\qquad
+  B\Le2-U-4P<\kappa ,
+\end{equation*}
+impossible.
+\end{proof}
+
+\subsection{Three thresholds for divisibility}
+
+Use the sources and targets of Definition~\ref{def:targets}. We seek $K\mid t$
+for all the examined degrees, including those between the source and another
+set of the same index which may already carry a matching.
+
+% PP 19_transfer/2_thresholds.md#19_transfer/2_thresholds::lem::many_chains
+\begin{lemma}\label{lem:many-chains}
+At a fixed designated source $F$ of prime index $q=n^Z$ one can use
+Lemma~\ref{lem:chain-count} in every cell to sets of the same index, with one
+fixed degree threshold per test. The combined charge in exponents for
+repetitions, source and all targets is at most
+\begin{equation*}
+  1+\max(0,1/2-Z).
+\end{equation*}
+
+This applies to a test on any subsequence of returns. After a threshold test is
+started, a qualifying descendant below or at that threshold must be affordable
+whenever that test is resumed.
+\end{lemma}
+
+\begin{proof}
+The first matching can interrupt the chain. Ignore it thereafter and start a
+fresh chain on the remaining colors if needed. Any new matching would give an
+exit by Lemma~\ref{lem:stage-cost}. The proof of Lemma~\ref{lem:chain-count} is
+unchanged away from the matching since no tracked parent there contains it.
+Multiply the count by the source size and number of target sets, whose product
+is at most $n$.
+\end{proof}
+
+% PP 19_transfer/2_thresholds.md#19_transfer/2_thresholds::lem::five_factors
+\begin{lemma}\label{lem:five-factors}
+For a degree $t=n^B$ with at least five factors and at least two different
+primes, part 2 of Lemma~\ref{lem:factors} on the least prime gives exponents at
+most $23B/6,3B$ before the source and repetitions.
+\end{lemma}
+
+\begin{proof}
+For multiplicity at most two use $l\Le B/5$ and $i=1$. Otherwise
+$(6.5+i)l\Le11B/6$ and $(2+i)l\Le5B/6$ as in Lemma~\ref{lem:triple-power}.
+\end{proof}
+
+% PP 19_transfer/2_thresholds.md#19_transfer/2_thresholds::prop::target_divisibility
+\begin{proposition}\label{prop:target-divisibility}
+Within the local budget we may require $K\mid t$ for all the cells of
+Definition~\ref{def:targets}.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)} \emph{A missing factor.} Use Lemma~\ref{lem:target-list} and
+Lemma~\ref{lem:target-size}. If $w\nmid t$, write $g=\gcd(t,w)$ and
+$V=\log_n(w/g)$. Then
+\begin{equation*}
+  V>0.1157,\qquad B\Le1.5-x-2V<0.797 .
+\end{equation*}
+
+If also $B>0.740$, then $V<(1.5-0.472-0.740)/2=0.144<\beta$. Thus $w/g$ is a
+single prime. It must occur at least twice in $w$ by
+Lemma~\ref{lem:target-list}, so it divides $t$ too.
+
+\textup{(2)} \emph{Selecting tests.} Keep three separate histories per cell for
+the following classes of returns, in the given order. At the first failure of
+divisibility in a class, start the test to cut nonmultiples up to its indicated
+threshold for $B$. On later returns to that class continue the same test, even
+if the selected row has become divisible by the current $K$.
+\begin{itemize}
+\item If $K$ has three factors and $\log_n K>0.68$, use $0.68$. In this case
+every entry has two factors. Indeed if an entry were $K$ then $\log_n K\Le1/2$.
+The gcd condition forces three distinct primes with all three pairwise products
+present. Each prime exponent exceeds $0.68-0.5=0.18$, so failure implies
+$B<1.5-0.472-2(0.18)<0.68$.
+\item Otherwise if every prime of $K$ has exponent at least $\beta$, use
+$0.740$. Step 1 excludes a larger failure.
+\item Otherwise use $0.797$. For $B>0.740$, even a divisible row in this class
+contains a prime of logarithm below $\beta$.
+\end{itemize}
+
+\textup{(3)} \emph{Charges.} By Lemma~\ref{lem:many-chains} add at most $1.028$
+to each estimate below. Use the least factor of $t$, of logarithm $l$. The
+second cost is always at most $1.028+3(0.797)<4$ including that charge.
+
+For $B\Le0.68$ use Lemma~\ref{lem:local-bounds} with ordinary total at most
+$1.028+4.5(0.68)<4.1$. For $0.68<B\Le0.740$ a row with exactly three factors
+must miss some $w$. Indeed divisibility would give $t=K$ in the first class,
+above its threshold. At least one of $g,t/g$ has two factors. Their logarithms
+are at most $0.5-V$ and $1-x-V$ by Lemma~\ref{lem:mixed-rows}, so $l<0.207$.
+Use Lemma~\ref{lem:factors} or Lemma~\ref{lem:power-cost} to get a total at
+most
+\begin{equation*}
+  1.028+\max\{2(0.740)+7.5(0.207),3(0.740)+3(0.207),4.125(0.740)\}<4.1 .
+\end{equation*}
+
+In the top range $0.740<B\Le0.797$, $l<\beta$ by steps 1 and 2. With at most
+four factors its multiplicity is at most three. Otherwise use
+Lemma~\ref{lem:five-factors}. The total is at most
+\begin{equation*}
+  1.028+\max\{2(0.797)+8.5\beta,3(0.797)+4\beta,(23/6)(0.797)\}<4.1 .
+\end{equation*}
+
+All tests therefore fit even when their input lists change.
+\end{proof}
+
+\subsection{Summing over all targets of one index}
+
+The use of every same-index target allows a single sum of degrees in the
+diagonal congruence. This removes a factor equal to the number of sets.
+
+% PP 19_transfer/3_total.md#19_transfer/3_total::lem::negative_total
+\begin{lemma}\label{lem:negative-total}
+Suppose $d_q=-j<0$ and a common divisor $N$ works in
+Definition~\ref{def:coefficients} for every target of index $q$. Put
+$I=\sum_{J\ne F} i_J$. If $j I^2=o(q)$ then $j=1$, $l_q=3$, and the
+off-diagonal direction sums between sets of this index are all $\pm1\bmod q$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:negative-row} we have $I\Ge i\Ge1$. For $J\ne F$ we have
+$i_J\Le I$ and $(1+j e_J)i\Le2j I=o(q)$. Thus the congruence of that lemma
+gives equality. Consequently
+\begin{equation*}
+  (l_q-1)i\Le I,\qquad D=ji,\qquad
+  |b_J|\Le e_JD+i_J\Le2i_J .
+\end{equation*}
+
+By Lemma~\ref{lem:parity}, $l_q\Ge3j$. In Lemma~\ref{lem:diagonal-sign} the
+left side is at most $4jI^2$. The right side has magnitude $O(l_q j^2 i^2)=O(j
+I^2)$ as well. This lifts the congruence to an equality with $D^2=o(q)$. The
+result follows.
+\end{proof}
+
+% PP 19_transfer/3_total.md#19_transfer/3_total::lem::positive_pass
+\begin{lemma}\label{lem:positive-pass}
+After Proposition~\ref{prop:target-divisibility} all tests at positive indices
+pass and
+\begin{equation*}
+  d_a=1,\qquad d_b,d_c<0 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Take a designated source $C,D,E$ at a positive index $q$, with list and $K$ as
+in Definition~\ref{def:targets}. Some $w$ is a proper divisor of $K$ since the
+list has gcd one. By Lemma~\ref{lem:target-list} and
+Definition~\ref{def:transfer-data} every prime factor of $K/w$ has exponent
+above $0.1157$. If there were any internal nonmultiple,
+Lemma~\ref{lem:positive-test} would give
+\begin{equation*}
+  q^2 K\Le nw,\qquad 2x+0.1157\Le1,
+\end{equation*}
+impossible since $x>0.472$. Thus the direction tests pass. Two positive indices
+are impossible by Lemma~\ref{lem:positives}, since $x+4u\Ge9x$. Apply
+Lemma~\ref{lem:negative-choice}.
+\end{proof}
+
+% PP 19_transfer/3_total.md#19_transfer/3_total::lem::large_quotient
+\begin{lemma}\label{lem:large-quotient}
+Suppose $x>0.45$, $d_a=1$, $d_b,d_c<0$ and the test at $a$ passes, as in
+Lemma~\ref{lem:positive-pass}. Take $F=C$ or $D$ and its index $q=n^Z$. Suppose
+a number $N$ divides all nonmatching nonmultiples to every set of index $q$,
+and $h\mid N$ is the cofactor of any degree $qh$ at $F$. For any fixed
+$\epsilon_0>0$ it is impossible to have
+\begin{equation*}
+  3x+2s\Ge2+\epsilon_0,\qquad s=\log_n(N/h).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Write $d_q=-j$. Compare the row of degree $qh$ with the indicated nonmultiples
+at all targets other than $F$. By Lemma~\ref{lem:mixed-rows} and
+Lemma~\ref{lem:negative-choice}, the sum $I$ in Lemma~\ref{lem:negative-total}
+satisfies
+\begin{equation*}
+  I\Le nh/(q N)=n^{1-Z-s},\qquad
+  j I^2/q\Le n^{2-x-2Z-2s}=o(1).
+\end{equation*}
+
+Thus $j=1$, $l_q=3$ and all direction sums at $q$ have the required signs. The
+same signs hold at $a$ by hypothesis. In Definition~\ref{def:sign-data} take
+$p=a$, $v=q$, $\eta=-1$. All three gaps follow from $x>0.45$ since
+$3x+2u,x+3u\Ge7x$ and $4x+3y+2z\Ge9x$. This contradicts
+Proposition~\ref{prop:sign-obstruction}.
+\end{proof}
+
+% PP 19_transfer/3_total.md#19_transfer/3_total::lem::last_triples
+\begin{lemma}\label{lem:last-triples}
+The only intersecting case that may remain after these tests is the case of
+Lemma~\ref{lem:four-complements}.
+\end{lemma}
+
+\begin{proof}
+Use Proposition~\ref{prop:transfer-ready},
+Proposition~\ref{prop:target-divisibility} and Lemma~\ref{lem:positive-pass}.
+With $N=G$, $F=C$, the last inequality of Definition~\ref{def:transfer-data} is
+impossible by Lemma~\ref{lem:large-quotient}.
+\end{proof}
+
+\subsection{The four remaining triples}
+
+By Lemma~\ref{lem:last-triples} it remains to consider the four complementary
+products. We first give a count which applies to other lists of complementary
+products as well.
+
+% PP 19_transfer/4_four.md#19_transfer/4_four::lem::product_counts
+\begin{lemma}\label{lem:product-counts}
+Let $G=p_1\cdots p_d$ for $d=3$ or $4$ distinct primes in increasing order,
+and put $h_i=G/p_i$. Let $t_1,t_2$ be partner nonmultiples at $C,D$
+respectively. Suppose all
+partner nonmultiples at these two sets have degree divisible by $G$, with
+\begin{equation*}
+  p_1\min(t_1,t_2)>n .
+\end{equation*}
+
+The following three requirements cannot hold together.
+\begin{itemize}
+\item Each mixed list in Definition~\ref{def:three-lists} consists of the
+$h_i$, all present.
+\item Every multiple of $c$ in the partner cell at $C$ has degree $ch_i$ for
+some $i$.
+\item Every multiple of $b$ in the partner cell at $D$ has degree $bh_i$ for
+some $i$.
+\end{itemize}
+
+The same result holds if entries $h_i$ in the list between $D,E$ can be
+replaced by $h_i d'$ with $d'$ coprime to $t_2$, counting the entry $d'$ times.
+\end{lemma}
+
+\begin{proof}
+Use the multiplicities $A_i,B_i,C_i$ of $h_i$ for the three lists in their
+displayed order, taking any indicated weights. Write
+\begin{equation*}
+  \begin{gathered}
+  a=\sum A_i h_i,\qquad b=\sum B_i h_i,\qquad c=\sum C_i h_i ,\\
+  ac=jG+b\sum X_i h_i,\qquad ab=kG+c\sum Y_i h_i,
+  \end{gathered}
+\end{equation*}
+with $j,k>0$ from the partner nonmultiples. Reducing the last two identities
+modulo $p_i$ and cancelling $h_i^2$ gives
+\begin{equation*}
+  A_i C_i\equiv B_i X_i,\qquad A_i B_i\equiv C_i Y_i\bmod p_i .
+\end{equation*}
+
+By Lemma~\ref{lem:mixed-rows} at $D$, both $C_i,X_i\Le nh_i/(bt_2)$ since
+$h_i\mid t_2$. A weighted entry contributes $d'$ times as much by coprimality.
+With $A_i,B_i\Le b/h_i$, each side of the first congruence is at most
+$n/t_2<p_i$. Likewise at $C$ use $B_i,Y_i\Le nh_i/(ct_1)$ with $A_i,C_i\Le
+c/h_i$ in the second congruence. Thus both lift. All $A_i,B_i,C_i$ are
+positive, so $X_iY_i=A_i^2$. But
+\begin{equation*}
+  a^2>\Bigl(\sum X_i h_i\Bigr)\Bigl(\sum Y_i h_i\Bigr)
+  \Ge\Bigl(\sum A_i h_i\Bigr)^2=a^2,
+\end{equation*}
+by Cauchy--Schwarz.
+\end{proof}
+
+% PP 19_transfer/4_four.md#19_transfer/4_four::lem::extra_product
+\begin{lemma}\label{lem:extra-product}
+Assume Lemma~\ref{lem:four-complements},
+Proposition~\ref{prop:target-divisibility} and Lemma~\ref{lem:positive-pass}.
+At either $F=C,D$ every row of degree $qw$ from $F$ to $E$ or $F'$ can be
+required to have $w\mid G$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)} \emph{Divisors of $t_F$.} By Lemma~\ref{lem:other-rows} with
+$J=z$,
+\begin{equation*}
+  V_0<(1+0.528-0.472-0.8875)/2<0.085 .
+\end{equation*}
+
+Thus we may assume $w\mid t_F$. For an extra prime $\ell\nmid G$ with
+$\ell^i\parallel w$ cut $qw$ on $\ell$ if $i=1$ and $l\Le\beta$, or if $i=2$
+and $l\Le0.125$.
+
+By Lemma~\ref{lem:complement-count} the tracked row changes only a power of
+$\log n$ times. With it fixed, $w$ has $n^{o(1)}$ possibilities. If the target
+size is $n^{T'}$, use $T'-Z-W$ for repetitions at a fixed value $w=n^W$. The
+source plus twice the row exponent plus this count is
+\begin{equation*}
+  T+T'+Z+W\Le3,
+\end{equation*}
+since $qw\Le n^{T'}$. Thus in Lemma~\ref{lem:factors} the ordinary total is at
+most $3+\max(7.5\beta,8.5(0.125))\Le4.1$ and the second total is below four.
+The prime $\ell$ is different from $q$ since it divides $t_F$.
+
+\textup{(2)} \emph{Transferring an extra factor.} Suppose now $w\nmid G$, and
+put $N=\operatorname{lcm}(G,w)$. By step 1,
+\begin{equation*}
+  \log_n(N/G)>\beta .
+\end{equation*}
+
+Indeed a repeated original prime contributes at least $P_1$, and an outside
+prime either occurs singly above the threshold or contributes at least
+$2(0.1157)$.
+
+For any examined nonmultiple $t=n^B$ at $F$ missing $w$, write
+$V=\log_n(w/\gcd(t,w))$. By Lemma~\ref{lem:mixed-rows} and $W\Le z$,
+\begin{equation*}
+  B\Le 2-2x-2V .
+\end{equation*}
+
+We have $V\Ge0.14$. Otherwise by Lemma~\ref{lem:four-complements} the missing
+part can only be one copy of an outside prime $\ell$ with multiplicity three in
+$t_F$. By step 1, $w$ contains all three copies. Thus $B\Ge\Lambda+2l$ since
+$G\mid t$. This contradicts
+\begin{equation*}
+  2x+\Lambda+4l>2(0.472)+0.6095+4(0.1157)>2 .
+\end{equation*}
+
+Hence $B<0.776$. Cut all examined nonmultiples up to this bound by
+Lemma~\ref{lem:many-chains}. For exactly four factors $t=G$ and $B<2/3$.
+Otherwise use Lemma~\ref{lem:five-factors}. The ordinary total is at most
+\begin{equation*}
+  1.028+\max\{4.125(2/3),(23/6)(0.776)\}<4.1 ,
+\end{equation*}
+by Lemma~\ref{lem:power-cost}, and the second total is at most
+$1.028+3(0.776)<4$.
+
+\textup{(3)} \emph{A contradiction.} Now $N$ divides every examined degree at
+this source. Take $h=h_4$ in Lemma~\ref{lem:large-quotient}. We have
+\begin{equation*}
+  3x+2\log_n(N/h_4)>3(0.472)+2\beta+0.6095/2>2.01,
+\end{equation*}
+since $P_4\Ge\Lambda/4$. This proves the claim.
+\end{proof}
+
+% PP 19_transfer/4_four.md#19_transfer/4_four::prop::no_triples
+\begin{proposition}\label{prop:no-triples}
+We can require all main parameters to be primes or semiprimes.
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{prop:intersecting} if any parameter has at least three
+prime factors. Use Lemma~\ref{lem:last-triples} to reach the four products,
+then Lemma~\ref{lem:extra-product} at both sources. For each remaining $w$
+there,
+\begin{equation*}
+  x-\beta<U_F+Z-1\Le W\Le z<0.528<\Lambda,
+\end{equation*}
+by Lemma~\ref{lem:four-complements} and Lemma~\ref{lem:other-rows}. Every
+product of two factors of $G$ lies in a main triple and has exponent below
+$x-\beta$. Thus $w\mid G$ forces $w=h_i$ for some $i$. The gcd of each mixed
+list requires all four entries. Use Lemma~\ref{lem:product-counts} with
+$t_1=t_C,t_2=t_D$, since $0.8875+\beta>1$. This excludes the final case.
+\end{proof}
