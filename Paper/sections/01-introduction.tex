@@ -101,12 +101,20 @@ to the number of distinct factors, even when $g$ has high multiplicities.
 \citet{KedlayaUmans} obtain fast randomized factorization by modular
 composition and multivariate evaluation. We use their digit expansion
 and small grids to evaluate in towers, keeping the dependence on $M$
-separate. For prime fields the first theorem of \citet{OpenAI} gives
-an unconditional deterministic polynomial bound. We use the pair
-orientations, cyclic cover and lattice of divisors at infinity from
-that work over the given extension field. To bound the cost of the
-auxiliary fields in terms of $r,e,M$, we use the conditional prime
-bound of \citet{GrenieMolteni}. This is where Assumption~\ref{as:RH}
+separate.
+
+For prime fields, Theorem~1.1 of \citet{OpenAI} gives an unconditional
+deterministic polynomial bound. \citet[Theorem~1.1 and Remark~1.2]{Tang}
+obtains a deterministic polynomial bound for complete factorization
+over arbitrary finite fields. Tang uses a zero-free half-plane for
+Dedekind zeta functions to supply the auxiliary primes required by
+\citet[Theorem~1.2]{OpenAI}.
+
+The bound \eqref{eq:main} makes the dependence on $d,r,e$ and $M$
+explicit. We use OpenAI's pair orientations, cyclic cover and lattice
+of divisors at infinity directly over $F$. To bound the
+cost of the auxiliary fields in terms of $r,e,M$, we use the conditional
+prime bound of \citet{GrenieMolteni}. This is where Assumption~\ref{as:RH}
 enters.
 
 It suffices to find one proper factor on a set of $n>1$ roots with a

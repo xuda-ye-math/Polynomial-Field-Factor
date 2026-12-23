@@ -17,6 +17,8 @@ $$
 
 The output includes the leading coefficient and all multiplicities. Since $r\le d$, the two degree exponents are at most $\alpha(\omega)+\epsilon$ and $6+\epsilon$. When the available exponents approach $\frac94$ from above, choosing $\omega-\frac94<\epsilon/2$ and using allowance $\epsilon/2$ gives $6.1+\epsilon$ and $6+\epsilon$. See [input](1_arithmetic/1_model.md#1_arithmetic/1_model::def::input) and [time](1_arithmetic/1_model.md#1_arithmetic/1_model::def::time) for the representation and the suppressed logarithms.
 
+[Tang](references.md#references::ref::Tang) obtains a deterministic polynomial bound for complete factorization over arbitrary finite fields. The bound above gives explicit exponents in terms of the degree, the number of distinct factors, the extension degree and the bit length of the characteristic.
+
 ## Where the exponents enter
 
 The fixed algebra reduces the input to split squarefree polynomials of total size at most $2r$ by [queries](1_arithmetic/3_reduction.md#1_arithmetic/3_reduction::lem::queries). At a regular node, finding **one** proper factor suffices for the balanced recursion in [balance](1_arithmetic/8_tournaments.md#1_arithmetic/8_tournaments::lem::balance). The task is therefore to pay for [proper_split](28_factorization/2_split.md#28_factorization/2_split::prop::proper_split) at a node with $n$ roots.
@@ -369,7 +371,7 @@ Each module number gives the chapter and the file within it. R denotes a citatio
 | [R](references.md) | References | `ref::Harvey_van_der_Hoeven`, `ref::Hanaki_Uno` | None |
 | [1.1](1_arithmetic/1_model.md) | Input and bit costs | `def::input`, `lem::elimination` | R |
 | [1.2](1_arithmetic/2_substitution.md) | Substitution and Frobenius | `lem::grid`, `lem::sums` | R, 1.1 |
-| [1.3](1_arithmetic/3_reduction.md) | Reduction to split polynomials | `def::query`, `lem::queries`, `lem::enumeration` | 1.1, 1.2 |
+| [1.3](1_arithmetic/3_reduction.md) | Reduction to split polynomials | `def::query`, `lem::queries`, `lem::enumeration` | R, 1.1, 1.2 |
 | [1.4](1_arithmetic/4_products.md) | Computation with unknown roots | `def::family`, `lem::extension` | R, 1.1, 1.2, 1.3 |
 | [1.5](1_arithmetic/5_powers.md) | Roots of promised powers | `def::primary`, `lem::cofactor`, `lem::choices` | 1.1, 1.2, 1.4 |
 | [1.6](1_arithmetic/6_fields.md) | Auxiliary fields | `lem::periods`, `lem::quadratic`, `lem::field_table` | R, 1.1, 1.2, 1.3, 1.4, 1.5 |

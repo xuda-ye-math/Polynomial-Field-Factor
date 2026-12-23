@@ -36,6 +36,12 @@ OpenAI, [Deterministic Polynomial Factorization over Prime Fields](https://githu
 
 ---
 
+<a id="references::ref::Tang"></a>`ref::Tang`
+
+Qiyue Tang, [Deterministic Polynomial-Time Factorization over Finite Fields](https://hexagonmath.org/2611.00135v3), Hexagon preprint 2611.00135v3, 2026. The [polynomial-time bound](https://hexagonmath.org/pdf/2611.00135v3#page=2) (Th. 1.1 and Remark 1.2) uses a prime-field algorithm and a zero-free half-plane for Dedekind zeta functions. The [reduction by absolute Frobenius](https://hexagonmath.org/pdf/2611.00135v3#page=4) (Prop. 3.1) gives split squarefree polynomials over the prime field.
+
+---
+
 <a id="references::ref::Grenie_Molteni"></a>`ref::Grenie_Molteni`
 
 Loïc Grenié and Giuseppe Molteni, [Conditional upper bound for the $k$-th prime ideal with given Artin symbol](https://arxiv.org/html/1906.01994v2), main theorem in §1, with $k=0$. The base field is $\mathbb Q$ here. In the proof the zeta function used for the zero estimates is that of the top field.

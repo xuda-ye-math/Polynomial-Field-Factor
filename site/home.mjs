@@ -13,6 +13,7 @@ export function home({title,github,web,tex,sections,pages,modules,index,theorem}
   const pdf=n=>'Paper/main.pdf#page='+sections[n-1].page;
   const rh=pp('1_arithmetic/1_model::as::RH'), mm=pp('1_arithmetic/1_model::as::multiplication');
   const anth='https://github.com/anthropics/crypto-notes/tree/main/notes/000182-polynomial-factoring-under-grh';
+  const tang='https://hexagonmath.org/2611.00135v3';
   const prior='https://github.com/openai/math/tree/main/preprints/Deterministic-Polynomial-Factorization-over-Prime-Fields-October-4-2026';
   const desc=t('A research draft on deterministic polynomial-time factorization over finite fields under a Dedekind zeta hypothesis, with searchable modular proofs.','在指定的 Dedekind ζ 函数满足黎曼假设的条件下，确定性地在多项式时间内分解有限域上的一元多项式。附分章证明与依赖索引。');
   const nav=(link,label,icon,cls="")=>`<a class="${cls}" href="${link}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${label}</a>`;
@@ -117,6 +118,7 @@ export function home({title,github,web,tex,sections,pages,modules,index,theorem}
 </section>
 <section id="about">
   <div class="section-head"><h2>${t('About this draft','关于这份研究稿')}</h2><a href="mailto:ye481@purdue.edu">ye481@purdue.edu ↗</a></div>
+  <p id="tang">${t(String.raw`<a href="${tang}">Qiyue Tang</a> obtained a deterministic polynomial-time bound for complete factorization over arbitrary finite fields. Tang reduces the problem to the prime field. Our <a href="${pp('1_arithmetic/3_reduction::lem::queries')}">reduction</a> keeps the root-finding queries over $\mathbb F_q$ and bounds their total degree in terms of the number of distinct factors. See <a href="${pp('references::ref::Tang')}">Tang’s Theorem 1.1 and Proposition 3.1</a>.`,String.raw`<a href="${tang}">Qiyue Tang</a> 已给出任意有限域上完全分解的确定性多项式时间上界。Tang 将问题归约到素域。本文的<a href="${pp('1_arithmetic/3_reduction::lem::queries')}">归约</a>在原域 $\mathbb F_q$ 上求根，并用不同不可约因子的个数控制所有求根问题的次数之和。参见 <a href="${pp('references::ref::Tang')}">Tang 的定理 1.1 和命题 3.1</a>。`)}</p>
   <p>${t(String.raw`This work was completed by <strong>GPT-6.3 Astra</strong>, entirely independently of <a href="${anth}">Anthropic’s work</a>. Their degree parameter $n$ is our $d$ for degrees at least three. Their bound under GRH is $d^{O(\log\log d)}(\log q)^{O(1)}$. Our polynomial bound uses the cyclic-cover approach of the <a href="${prior}">OpenAI prime-field preprint</a>.`,String.raw`本工作由 <strong>GPT-6.3 Astra</strong> 完成，与 <a href="${anth}">Anthropic 的工作</a>完全独立。对于次数至少为三的多项式，对方的次数参数 $n$ 对应本文的 $d$。他们在 GRH 下得到的界为 $d^{O(\log\log d)}(\log q)^{O(1)}$。本文采用 <a href="${prior}">OpenAI 素域分解预印本</a>中的循环覆盖方法，得到多项式时间上界。`)}</p>
   <p>${t(`We have paused formalization due to limited time and computing resources. The full complexity bound has yet to be formally verified. If you would like to check the argument or help with formalization, contact <a href="mailto:ye481@purdue.edu">ye481@purdue.edu</a>.`,`受时间和计算资源所限，形式化工作暂缓，完整的复杂度上界尚未完成形式化验证。有兴趣核查证明或参与形式化的读者请联系 <a href="mailto:ye481@purdue.edu">ye481@purdue.edu</a>。`)}</p>
 </section>
