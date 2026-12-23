@@ -88,8 +88,8 @@ export function home({title,github,web,tex,sections,pages,modules,index,theorem}
   <div class="bounds">
     <article><div class="tag"><span>${t('Prime fields','素域')}</span><a href="${pdf(1)}">${t('Theorem 1','定理 1')} ↗</a></div>
       <h3>${t(String.raw`Factoring over $\mathbb F_p$`,String.raw`$\mathbb F_p$ 上的分解`)}</h3>
-      <div class="formula">$$\widetilde O_\varepsilon\bigl(d^{6.1+\varepsilon}M^2\bigr)$$</div>
-      <p>${t(String.raw`Here $e=1$. A sharper bound separates the two powers of $M$ as $\widetilde O_\varepsilon(d^{6.1+\varepsilon}M+d^{6+\varepsilon}M^2)$.`,String.raw`此时 $e=1$。分别估计含 $M$ 和 $M^2$ 的两项可得更精细的界 $\widetilde O_\varepsilon(d^{6.1+\varepsilon}M+d^{6+\varepsilon}M^2)$。`)}</p>
+      <div class="formula">$$\widetilde O_\varepsilon\bigl(d^{6.1+\varepsilon}M+d^{6+\varepsilon}M^2\bigr)$$</div>
+      <p>${t(String.raw`Here $e=1$. Each coefficient is a residue modulo $p$ represented by $M$ bits.`,String.raw`此时 $e=1$。每个系数都是模 $p$ 的剩余类，用 $M$ 位表示。`)}</p>
       <a class="jump" href="${pp('1_arithmetic/1_model')}">${t('Input and bit costs','输入与位费用')} →</a>
     </article>
     <article><div class="tag"><span>${t('General finite fields','一般有限域')}</span><a href="${pdf(19)}">${t('Section 19','第 19 节')} ↗</a></div>
